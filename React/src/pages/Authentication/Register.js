@@ -160,8 +160,7 @@ class Register extends Component {
                             </div>
 
                             <div className="mt-4 d-grid">
-                              <button
-                                className="btn btn-primary btn-block"
+                              <button className="btn btn-primary btn-block"
                                 type="submit"
                               >
                                 Register

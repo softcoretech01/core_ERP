@@ -14,7 +14,7 @@ import CarouselPage from "./CarouselPage";
 export default class Register2 extends Component {
   render() {
      //meta title
-     document.title="Register 2 | BTG Gas & Dashboard Template";
+     document.title="Register 2 | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div>
@@ -158,8 +158,7 @@ export default class Register2 extends Component {
                                 </div>
 
                                 <div className="mt-3 d-grid">
-                                  <button
-                                    className="btn btn-primary btn-block"
+                                  <button className="btn btn-primary btn-block"
                                     type="submit"
                                   >
                                     {" "}

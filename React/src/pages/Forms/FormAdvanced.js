@@ -407,7 +407,7 @@ class FormAdvanced extends Component {
   render() {
 
     //meta title
-    document.title = "Form Advanced | BTG Gas & Dashboard Template";
+    document.title = "Form Advanced | BTG Gas & Overview Template";
 
     const { selectedGroup } = this.state
     const { selectedMulti } = this.state
@@ -1390,8 +1390,7 @@ class FormAdvanced extends Component {
                                 }}
                               />
                               <div className="input-group-append">
-                                <button
-                                  type="button"
+                                <button type="button"
                                   className="btn btn-outline-secondary docs-datepicker-trigger"
                                   disabled
                                 >
@@ -1429,8 +1428,7 @@ class FormAdvanced extends Component {
                           <div className="docs-actions">
                             <div className="input-group mb-3">
                               <div className="input-group-prepend">
-                                <button
-                                  type="button"
+                                <button type="button"
                                   className="btn btn-primary"
                                   onClick={() => this.getDateMethod()}
                                 >
@@ -1444,8 +1442,7 @@ class FormAdvanced extends Component {
                             </div>
                             <div className="input-group mb-3">
                               <div className="input-group-prepend">
-                                <button
-                                  type="button"
+                                <button type="button"
                                   className="btn btn-primary"
                                   onClick={() => this.getDateFormateMethod()}
                                 >
@@ -1459,8 +1456,7 @@ class FormAdvanced extends Component {
                             </div>
                             <div className="input-group mb-3">
                               <div className="input-group-prepend">
-                                <button
-                                  type="button"
+                                <button type="button"
                                   className="btn btn-primary"
                                   onClick={() => this.getMonthMethod()}
                                 >
@@ -1476,8 +1472,7 @@ class FormAdvanced extends Component {
                             </div>
                             <div className="input-group mb-3">
                               <div className="input-group-prepend">
-                                <button
-                                  type="button"
+                                <button type="button"
                                   className="btn btn-primary"
                                   onClick={() => this.getMonthShortMethod()}
                                 >
@@ -1493,8 +1488,7 @@ class FormAdvanced extends Component {
                             </div>
                             <div className="input-group mb-3">
                               <div className="input-group-prepend">
-                                <button
-                                  type="button"
+                                <button type="button"
                                   className="btn btn-primary"
                                   onClick={() => this.getDayMethod()}
                                 >
@@ -1510,8 +1504,7 @@ class FormAdvanced extends Component {
                             </div>
                             <div className="input-group mb-3">
                               <div className="input-group-prepend">
-                                <button
-                                  type="button"
+                                <button type="button"
                                   className="btn btn-primary"
                                   onClick={() => this.getDayShort()}
                                 >
@@ -1527,8 +1520,7 @@ class FormAdvanced extends Component {
                             </div>
                             <div className="input-group mb-3">
                               <div className="input-group-prepend">
-                                <button
-                                  type="button"
+                                <button type="button"
                                   className="btn btn-primary"
                                   onClick={() => this.getDayMin()}
                                 >
@@ -1543,15 +1535,13 @@ class FormAdvanced extends Component {
                               />
                             </div>
                             <div className="btn-group mb-3 d-flex" role="group">
-                              <button
-                                type="button"
+                              <button type="button"
                                 className="btn btn-primary"
                                 onClick={() => this.picks()}
                               >
                                 Pick
                               </button>
-                              <button
-                                type="button"
+                              <button type="button"
                                 className="btn btn-primary"
                                 onClick={() => this.resentValue()}
                               >

@@ -108,7 +108,8 @@ def get_db_connection_sync():
         user=os.getenv('DB_USER'),
         password=os.getenv('DB_PASSWORD'),
         database=DB_NAME_FINANCE,
-        ssl_disabled=True 
+        port=int(os.getenv('DB_PORT')),
+        ssl_disabled=False 
     )
 
 # --------------------------------------------------

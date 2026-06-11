@@ -83,14 +83,14 @@ const GLCode = () => {
                                     <Row className="mb-3">
                                         <Col md="3">
                                             <FormGroup>
-                                                <Label>GL Code Category</Label>
+                                                <Label>GL Code Group</Label>
                                                 <Input
                                                     type="select"
                                                     name="glCodeCategory"
                                                     value={formData.glCodeCategory}
                                                     onChange={handleChange}
                                                 >
-                                                    <option value="">-- Select Category --</option>
+                                                    <option value="">-- Select Group --</option>
                                                     <option value="Revenue">Revenue</option>
                                                     <option value="Expense">Expense</option>
                                                     <option value="Asset">Asset</option>
@@ -132,13 +132,13 @@ const GLCode = () => {
                                         </Col>
                                         <Col md="3">
                                             <FormGroup>
-                                                <Label>GL Description</Label>
+                                                <Label>GL Details</Label>
                                                 <Input
                                                     type="text"
                                                     name="glDescription"
                                                     value={formData.glDescription}
                                                     onChange={handleChange}
-                                                    placeholder="Enter GL Description"
+                                                    placeholder="Enter GL Details"
                                                 />
                                             </FormGroup>
                                         </Col>

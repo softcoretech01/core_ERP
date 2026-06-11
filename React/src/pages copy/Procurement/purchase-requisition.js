@@ -107,8 +107,8 @@ const ManagePurchaseRequistion = () => {
     useEffect(() => {
         const customerData = getCustomers();
         const initialSwitchStates = {};
-        customerData.forEach(customer => {
-            initialSwitchStates[customer.Code] = customer.Active === 1;
+        customerData.forEach(client => {
+            initialSwitchStates[client.Code] = client.Active === 1;
         });
         setSwitchStates(initialSwitchStates);
     }, []);
@@ -145,9 +145,7 @@ const ManagePurchaseRequistion = () => {
         return (
             <div className="row align-items-center g-3 clear-spa">
                 <div className="col-12 col-lg-6">
-                    <Button className="btn btn-danger btn-label" >
-                        <i className="mdi mdi-filter-off label-icon" /> Clear
-                    </Button>
+                    <Button className="btn btn-danger "  title="Clear"><i className="bx bx-x font-size-16 align-middle"></i></Button>
                 </div>
                 <div className="col-12 col-lg-3 text-end">
                     <span className="me-4">
@@ -218,11 +216,11 @@ const ManagePurchaseRequistion = () => {
         }));
 
         setCustomers(prevCustomers =>
-            prevCustomers.map(customer =>
-                customer.Code === selectedRow.Code ? { ...customer, Active: newStatus ? 1 : 0 } : customer
+            prevCustomers.map(client =>
+                client.Code === selectedRow.Code ? { ...client, Active: newStatus ? 1 : 0 } : client
             )
         );
-        console.log(`Customer ${selectedRow.Code} Active Status:`, newStatus ? 1 : 0);
+        console.log(`Client ${selectedRow.Code} Active Status:`, newStatus ? 1 : 0);
         setIsModalOpen(false);
     };
 
@@ -281,29 +279,20 @@ const ManagePurchaseRequistion = () => {
                                     className="col-12 col-lg-8 text-end"
                                 >
                                     <div className="d-flex justify-content-end gap-2 align-items-center h-100">
-                                        <button
-                                            type="button"
+                                        <button type="button"
                                             className="btn btn-info"
-                                        >
-                                            <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i>{" "}
-                                            Search
-                                        </button>
-                                        <button
-                                            type="button"
+                                         title="{" "}
+                                            Search><i className="bx bx-search-alt font-size-16 align-middle"></i></button>
+                                        <button type="button"
                                             className="btn btn-danger"
-                                        >
-                                            <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>{" "}
-                                            Cancel
-                                        </button>
-                                        <button
-                                            type="button"
+                                         title="{" "}
+                                            Cancel><i className="bx bx-x-circle font-size-16 align-middle"></i></button>
+                                        <button type="button"
                                             className="btn btn-secondary"
-                                        >
+                                         title="{" "}
                                             {" "}
-                                            <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i>{" "}
-                                            Export
-                                        </button>
-                                        <button type="button" className="btn btn-success" onClick={linkAddPurchaseRequisition}><i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>New</button>
+                                            Export><i className="bx bx-export font-size-16 align-middle"></i></button>
+                                        <button type="button" className="btn btn-success btn-icon" onClick={linkAddPurchaseRequisition} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                                     </div>
                                 </div>
                             </div>
@@ -399,8 +388,7 @@ const ManagePurchaseRequistion = () => {
                                     Yes
                                 </Button>
                                 <Button color="danger" size="lg" className="btn btn-danger" onClick={() => setIsModalOpen(false)}>
-                                    Cancel
-                                </Button>
+                                    Cancel><i className="bx bx-x-circle font-size-16 align-middle"></i></Button>
                             </div>
                         </Col>
                     </Row>

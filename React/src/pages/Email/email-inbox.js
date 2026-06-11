@@ -101,7 +101,7 @@ class EmailInbox extends Component {
   render() {
 
     //meta title
-    document.title = "Inbox | BTG Gas & Dashboard Template";
+    document.title = "Inbox | BTG Gas & Overview Template";
 
     const { inboxmails, starredmails, importantmails, draftmails, sentmails, trashmails } = this.props;
 
@@ -334,9 +334,7 @@ class EmailInbox extends Component {
                       >
                         Close
                       </Button>
-                      <Button type="button" color="primary">
-                        Send <i className="fab fa-telegram-plane ms-1"></i>
-                      </Button>
+                      <button type="button"  color="primary" title="Send" className="btn-icon"><i className="fab fa-telegram-plane"></i></button>
                     </ModalFooter>
                   </div>
                 </Modal>

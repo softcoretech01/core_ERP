@@ -20,7 +20,7 @@ class InvoicesList extends Component {
 
   render() {
     //meta title
-    document.title = "Invoice List | BTG Gas & Dashboard Template";
+    document.title = "Invoice List | BTG Gas & Overview Template";
 
     const { invoices } = this.props;
     return (

@@ -70,7 +70,7 @@ class UiLightbox extends Component {
   render() {
 
     //meta title
-    document.title = "Lightbox | BTG Gas & Dashboard Template";
+    document.title = "Lightbox | BTG Gas & Overview Template";
 
     const { photoIndex } = this.state;
 
@@ -421,8 +421,7 @@ class UiLightbox extends Component {
                           <Row>
                             <Col lg={12}>
                               <div className="text-end">
-                                <button
-                                  type="submit"
+                                <button type="submit"
                                   className="btn btn-primary"
                                 >
                                   Submit

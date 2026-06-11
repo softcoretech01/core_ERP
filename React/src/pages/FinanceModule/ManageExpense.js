@@ -307,9 +307,9 @@ const ManageExpense = () => {
   const renderHeader = () => (
     <div className="row align-items-center g-3">
       <div className="col-12 col-lg-6">
-        <Button className="btn btn-danger btn-label" onClick={clearFilter} >
-          <i className="mdi mdi-filter-off label-icon" /> Clear
-        </Button>
+        <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
       </div>
       <div className="col-12 col-lg-3 text-end">
         <span className="me-4"><Tag value="S" severity="danger" /> Saved</span>
@@ -392,39 +392,26 @@ const ManageExpense = () => {
           </Col>
 
           <Col className="d-flex justify-content-end gap-1 align-items-center">
-            <button
-              type="button"
+            <button type="button"
               className="btn btn-info"
               onClick={() => fetchExpenses(true)}
             >
               <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i>
               Search
             </button>
-            <button
-              type="button"
-              className="btn btn-danger"
+            <button type="button"
+              className="btn btn-danger btn-icon"
               onClick={handleCancelFilters}
-            >
-              <i className="bx bx-x-circle label-icon font-size-16 align-middle me-2"></i>
-              Cancel
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary"
+             title="Cancel"><i className="bx bx-x-circle label-icon font-size-16 align-middle"></i></button>
+            <button type="button"
+              className="btn btn-secondary btn-icon"
               onClick={exportToExcel}
-            >
-              <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i>
-              Export
-            </button>
-            <button
-              type="button"
-              className="btn btn-success"
+             title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
+            <button type="button"
+              className="btn btn-success btn-icon"
               onClick={dAddOrder}
               disabled={isSubmitting}
-            >
-              <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>
-              New
-            </button>
+             title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
           </Col>
         </Row>
 
@@ -456,8 +443,8 @@ const ManageExpense = () => {
                   <Column field="expDate" header="Date" body={(d) => format(new Date(d.expDate || d.ExpDate), "dd-MMM-yyyy")} className="text-center" sortable />
                   <Column field="voucherNo" header="Reference" className="text-center" sortable />
                   <Column field="dailyVoucher" header="PCV No" className="text-left" sortable />
-                  <Column field="expenseDescription" header="Description" className="text-left" sortable />
-                  <Column field="amount" header="Amount" body={(d) => Number(d.amount).toLocaleString('en-US', {
+                  <Column field="expenseDescription" header="Details" className="text-left" sortable />
+                  <Column field="amount" header="Value" body={(d) => Number(d.amount).toLocaleString('en-US', {
                     style: 'decimal', minimumFractionDigits: 2
                   })} className="text-end" />
                   <Column field="status" header="Status" className="text-center" body={statusBodyTemplate} sortable />

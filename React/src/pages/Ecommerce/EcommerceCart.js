@@ -81,7 +81,7 @@ class EcommerceCart extends Component {
   render() {
 
     //meta title
-    document.title = "Cart | BTG Gas & Dashboard Template";
+    document.title = "Cart | BTG Gas & Overview Template";
     
     const {
       cartData: { orderSummary },
@@ -101,8 +101,8 @@ class EcommerceCart extends Component {
                       <Table className="table align-middle mb-0 table-nowrap">
                         <thead className="thead-light">
                           <tr>
-                            <th>Product</th>
-                            <th>Product Desc</th>
+                            <th>Item</th>
+                            <th>Item Desc</th>
                             <th>Price</th>
                             <th>Quantity</th>
                             <th colSpan="2">Total</th>

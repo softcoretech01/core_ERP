@@ -512,7 +512,7 @@ const DiscussionList = () => {
   </div>
           <table class="info-table">
             <tr>
-              <td class="label">Category Type</td><td>${detail.header?.claimcategory || ''}</td>
+              <td class="label">Group Type</td><td>${detail.header?.claimcategory || ''}</td>
               <td class="label">Application Date</td><td>${detail.header?.ApplicationDatevw || ''}</td>
             </tr>
             <tr>
@@ -559,8 +559,8 @@ const DiscussionList = () => {
               <tr>
                 <th>#</th>
                 <th>Claim Type</th>
-                <th>Description</th>
-                <th>Amount</th>
+                <th>Details</th>
+                <th>Value</th>
                 <th>Expense Date</th>
                 <th>Purpose</th>
               </tr>
@@ -572,7 +572,7 @@ const DiscussionList = () => {
         `;
 
         const remarksSection = `
-          <div class="section-title">Remarks</div>
+          <div class="section-title">Notes</div>
           <div class="remarks-box">
             ${detail.header?.Remarks || ''}
           </div>
@@ -695,9 +695,9 @@ const DiscussionList = () => {
         return (
             <div className="row align-items-center g-3 clear-spa">
                 <div className="col-12 col-lg-6">
-                    <Button className="btn btn-danger btn-label" onClick={clearFilter} >
-                        <i className="mdi mdi-filter-off label-icon" /> Clear
-                    </Button>
+                    <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
                 </div>
 
                 <div className="col-12 col-lg-3">
@@ -969,8 +969,8 @@ const DiscussionList = () => {
 
 
                                     <div className={`col-12 col-lg-12 d-flex justify-content-end flex-wrap gap-2`} >
-                                        <button type="button" className="btn btn-danger" onClick={cancelFilter}><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel</button>
-                                        <button type="button" className="btn btn-secondary" onClick={exportToExcel}> <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i> Export</button>
+                                        <button type="button" className="btn btn-danger btn-icon" onClick={cancelFilter} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                        <button type="button" className="btn btn-secondary btn-icon" onClick={exportToExcel} title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
 
 
 
@@ -1004,9 +1004,9 @@ const DiscussionList = () => {
                                             <tr>
                                                 <th>System Seq. No.</th>
                                                 <th>SO Date</th>
-                                                <th>Customer Name</th>
+                                                <th>Client Name</th>
                                                 <th>Gas Code</th>
-                                                <th>Gas Description</th>
+                                                <th>Gas Details</th>
                                                 <th>Qty</th>
                                                 <th>Delivery Address</th>
                                                 <th>Delivery Instruction</th>
@@ -1050,7 +1050,7 @@ const DiscussionList = () => {
                 </ModalHeader>
                 <ModalBody>
                     <FormGroup>
-                        <Label for="remarks">Remarks</Label>
+                        <Label for="remarks">Notes</Label>
 
                         <Input
                             type="textarea"
@@ -1091,8 +1091,7 @@ const DiscussionList = () => {
                                     ["HOD", selectedDetail.header?.HOD_Name],
                                     ["Trans Currency ", selectedDetail.header?.transactioncurrency],
                                     ["Attachment ", selectedDetail.header?.AttachmentName ? (
-                                        <button
-                                            type="button"
+                                        <button type="button"
                                             className="btn d-flex align-items-center justify-content-between"
                                             onClick={handleDownloadFile}
                                             key="attachment"
@@ -1151,8 +1150,8 @@ const DiscussionList = () => {
                                 )}
 
                                 <Column headerStyle={{ textAlign: 'center' }} field="claimtype" header="Claim Type" />
-                                <Column headerStyle={{ textAlign: 'center' }} field="PaymentDescription" header="Claim & Payment Description" />
-                                <Column style={{ textAlign: "right" }} field="TotalAmount" header="Amount"
+                                <Column headerStyle={{ textAlign: 'center' }} field="PaymentDescription" header="Claim & Payment Details" />
+                                <Column style={{ textAlign: "right" }} field="TotalAmount" header="Value"
                                     body={(rowData) =>
                                         rowData.TotalAmount?.toLocaleString('en-US', {
                                             style: 'decimal',
@@ -1165,7 +1164,7 @@ const DiscussionList = () => {
 
                             <Row className="mt-3">
                                 <Col>
-                                    <Label>Remarks</Label>
+                                    <Label>Notes</Label>
                                     <Input type="textarea" rows="2" disabled value={selectedDetail.header?.Remarks} />
                                 </Col>
                             </Row>
@@ -1242,8 +1241,7 @@ const DiscussionList = () => {
                     )}
                 </ModalBody>
                 <ModalFooter>
-                    <button
-                        type="button"
+                    <button type="button"
                         data-access="print"
                         className="btn btn-primary"
                         onClick={() => handleDetailsPrint()}

@@ -380,9 +380,9 @@ const ManageCurrency = () => {
     const renderHeader = () => (
         <div className="row align-items-center g-3">
             <div className="col-lg-3">
-                <Button className="btn btn-danger" onClick={clearFilter} outlined>
-                    <i className="mdi mdi-filter-off label-icon" /> Clear
-                </Button>
+                <button type="button" className="btn btn-danger btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
             </div>
             <div className="col-lg-3" style={{ marginLeft: '50%' }}>
                 <Input
@@ -431,11 +431,9 @@ const ManageCurrency = () => {
                                     </div>
                                 </div>
                                 <div className="col-12 col-lg-4 col-md-3 col-sm-3  button-items" style={{ textAlign: "right" }}>
-                                    <button type="button" className="btn btn-info" onClick={handleSearch}> <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search</button>
-                                    <button type="button" className="btn btn-danger" onClick={handleSearchCancel}><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel</button>
-                                    <button type="button" className="btn btn-success" onClick={openNewCurrencyModal}>
-                                        <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>New
-                                    </button>
+                                    <button type="button" className="btn btn-info btn-icon" onClick={handleSearch} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                                    <button type="button" className="btn btn-danger btn-icon" onClick={handleSearchCancel} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                    <button type="button" className="btn btn-success btn-icon" onClick={openNewCurrencyModal} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
 
                                 </div>
                             </div>
@@ -539,9 +537,7 @@ const ManageCurrency = () => {
                                                                     editMode ? "Update" : "Save"}
                                                             </Button>
 
-                                                            <Button type="button" className="btn btn-danger" onClick={toggleModal}>
-                                                                <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel
-                                                            </Button>
+                                                            <button type="button"  className="btn btn-danger btn-icon" onClick={toggleModal} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                                                         </div>
                                                     </div>
                                                 </Form>

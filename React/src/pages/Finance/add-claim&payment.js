@@ -1070,9 +1070,7 @@ const Addclaimpayment = () => {
                                                             </div>
 
                                                             <div className="col-12 col-lg-4 col-md-4 col-sm-4 button-items">
-                                                                <button type="button" className="btn btn-danger fa-pull-right" onClick={handleCancel}>
-                                                                    <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Close
-                                                                </button>
+                                                                <button type="button" className="btn btn-danger fa-pull-right btn-icon" onClick={handleCancel} title="Close"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                                                                 <button type="button" {...(UserData?.u_id === 158 ? {} : { "data-access": "post" })} className="btn btn-success fa-pull-right"
                                                                     onClick={async () => {
                                                                         const formikErrors = await formikRef.current.validateForm();
@@ -1109,7 +1107,7 @@ const Addclaimpayment = () => {
                                                         </div>
                                                         <Row>
                                                             <Col md={4}>
-                                                                <Label for="claimType">Category Type <span className="text-danger">*</span></Label>
+                                                                <Label for="claimType">Group Type <span className="text-danger">*</span></Label>
                                                                 {/* <AutoComplete
                                                                     value={selectedCategory}
                                                                     suggestions={categorySuggestions}
@@ -1119,7 +1117,7 @@ const Addclaimpayment = () => {
                                                                         setSelectedCategory(e.value);
                                                                         setFieldValue("claimType",e.value?.categoryid)
                                                                     }}
-                                                                    placeholder="Search Category"
+                                                                    placeholder="Search Group"
                                                                     style={{ width: '100%' }}
                                                                     className={`my-autocomplete`}
                                                                 /> */}
@@ -1201,7 +1199,7 @@ const Addclaimpayment = () => {
                                                                     isSearchable={true}
 
                                                                     components={animatedComponents}
-                                                                    placeholder="Select Category"
+                                                                    placeholder="Select Group"
 
 
                                                                 />
@@ -1547,8 +1545,7 @@ const Addclaimpayment = () => {
                                                                     {/* Preview Button */}
                                                                     {isEditMode && previewUrl && (
                                                                         <Col xs={6} className="pt-1 text-align-right">
-                                                                            <button
-                                                                                type="button"
+                                                                            <button type="button"
                                                                                 className="btn d-flex align-items-center justify-content-between"
                                                                                 onClick={handleDownloadFile}
                                                                                 style={{
@@ -1587,7 +1584,7 @@ const Addclaimpayment = () => {
                                                             </Col> */}
                                                             {access.canViewRate && (
                                                                 <Col md={4}>
-                                                                    <Label for="claimAmountTC">Claim Amount in TC </Label>
+                                                                    <Label for="claimAmountTC">Claim Value in TC </Label>
                                                                     {/* <Field name="claimAmountTC"   value={formatWithCommas(values.claimAmountTC)} className="form-control " disabled /> */}
 
                                                                     <Field name="claimAmountTC" disabled>
@@ -1635,7 +1632,7 @@ const Addclaimpayment = () => {
                                                         {/* Row 5 */}
                                                         {/* <Row>
                                                             <Col md={12}>
-                                                                <Label for="remarks">Remarks <span className="text-danger">*</span></Label>
+                                                                <Label for="remarks">Notes <span className="text-danger">*</span></Label>
                                                                 <Field as="textarea" name="remarks" rows={3} className="form-control" />
                                                             </Col>
                                                         </Row> */}
@@ -1649,8 +1646,7 @@ const Addclaimpayment = () => {
                                                                         <Table className="ClaimTable" style={{ minWidth: (selectedCategory?.categoryid === 3 && 1 === 0) ? "2800px" : "1600px" }} bordered>
                                                                             <thead style={{ backgroundColor: "#3e90e2", color: "#fff", textAlign: "center" }}>
                                                                                 <tr>
-                                                                                    <th width="2%"><button
-                                                                                        type="button" disabled={(isirn === 1 && UserData?.u_id !== 158)}
+                                                                                    <th width="2%"><button type="button" disabled={(isirn === 1 && UserData?.u_id !== 158)}
                                                                                         style={{ padding: "0.1rem 0.3rem", fontSize: "0.7rem", lineHeight: "1" }}
                                                                                         className="btn btn-primary"
                                                                                         onClick={() => {
@@ -1686,9 +1682,9 @@ const Addclaimpayment = () => {
                                                                                     )}
 
                                                                                     <th className="text-center required-label" width={{ minWidth: (selectedCategory?.categoryid === 3 && 1 === 0) ? "12%" : "15%" }} >Claim Type</th>
-                                                                                    <th className="text-center required-label" width={{ minWidth: (selectedCategory?.categoryid === 3 && 1 === 0) ? "10%" : "15%" }} >Claim & Payment Description</th>
+                                                                                    <th className="text-center required-label" width={{ minWidth: (selectedCategory?.categoryid === 3 && 1 === 0) ? "10%" : "15%" }} >Claim & Payment Details</th>
                                                                                     {access.canViewRate && (
-                                                                                        <th className="text-center required-label" width={{ minWidth: (selectedCategory?.categoryid === 3 && 1 === 0) ? "8%" : "15%" }}>Amount</th>
+                                                                                        <th className="text-center required-label" width={{ minWidth: (selectedCategory?.categoryid === 3 && 1 === 0) ? "8%" : "15%" }}>Value</th>
                                                                                     )}
                                                                                     {(selectedCategory?.categoryid === 3 && 1 === 0) && (
                                                                                         <th width="6%" >Tax</th>  // Add before Tax Rate
@@ -1718,7 +1714,7 @@ const Addclaimpayment = () => {
                                                                               <th width="7%" className="text-center required-label">Tax +/-</th>
                                                                                    )} */}
                                                                                     {(selectedCategory?.categoryid === 3 && 1 === 0) && (
-                                                                                        <th width="150px">Total Amount</th>
+                                                                                        <th width="150px">Total Value</th>
                                                                                     )}
 
 
@@ -1937,7 +1933,7 @@ const Addclaimpayment = () => {
                                                                                             setSelectedDescriptions(newSelection);
                                                                                             setFieldValue(`items[${i}].description`, e.value?.PaymentId || "");
                                                                                         }}
-                                                                                        placeholder="Description"
+                                                                                        placeholder="Details"
                                                                                         style={{ width: '100%' }}
                                                                                         className={`my-autocomplete`}
                                                                                         disabled={!isEditable}
@@ -1953,7 +1949,7 @@ const Addclaimpayment = () => {
                                                                                                 className={`form-control ${errors?.items?.[i]?.amount && touched?.items?.[i]?.amount ? "is-invalid" : ""}`}
                                                                                                 type="number"
                                                                                                 step="0.01"
-                                                                                                title="Amount"
+                                                                                                title="Value"
                                                                                                 disabled={!isEditable}
                                                                                              
                                                                                                 onChange={(e) => {
@@ -2225,16 +2221,14 @@ const Addclaimpayment = () => {
                                                                                                 )}
                                                                                             </td>
                                                                                             <td>
-                                                                                                <button
-                                                                                                    type="button" disabled={(isirn === 1 && UserData?.u_id !== 158)}
+                                                                                                <button type="button" disabled={(isirn === 1 && UserData?.u_id !== 158)}
                                                                                                     onClick={() => handleEditRow(i, item?.claimType)}
                                                                                                     style={{ background: 'none', border: 'none', padding: 0, marginRight: '10px' }}
                                                                                                 >
                                                                                                     <i className="mdi mdi-pencil-outline text-primary" style={{ fontSize: '18px', cursor: 'pointer' }}></i>
                                                                                                 </button>
 
-                                                                                                <button
-                                                                                                    type="button" disabled={(isirn === 1 && UserData?.u_id !== 158)}
+                                                                                                <button type="button" disabled={(isirn === 1 && UserData?.u_id !== 158)}
                                                                                                     onClick={() => { remove(i); }}
                                                                                                     style={{ background: 'none', border: 'none', padding: 0 }}
                                                                                                 >
@@ -2245,8 +2239,7 @@ const Addclaimpayment = () => {
                                                                                 })}
                                                                                 {/* <tr>
                                                                             <td colSpan={10}>
-                                                                                <button
-                                                                                    type="button"
+                                                                                <button type="button"
                                                                                     className="btn btn-primary btn-sm"
                                                                                     onClick={() =>{
                                                                                        push({
@@ -2304,7 +2297,7 @@ const Addclaimpayment = () => {
 
                                                         <Row>
                                                             <Col md={12}>
-                                                                <Label for="remarks">Remarks </Label>
+                                                                <Label for="remarks">Notes </Label>
                                                                 <Field as="textarea" name="remarks" rows={3} className="form-control" />
                                                             </Col>
                                                         </Row>

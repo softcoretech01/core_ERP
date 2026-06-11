@@ -233,7 +233,7 @@ const InvoiceFormFields = ({
         </Col>
         <Col md="6">
             <FormGroup>
-                <Label>Customer</Label>
+                <Label>Client</Label>
                 <Select
                     name="customerId"
                     classNamePrefix="select"
@@ -376,7 +376,7 @@ const GasTooltipContent = ({ item }) => (
             <strong>Pressure:</strong> {item.Pressure || ""}
         </div>
         <div>
-            <strong>Description:</strong> {item.GasDescription || ""}
+            <strong>Details:</strong> {item.GasDescription || ""}
         </div>
     </div>
 );

@@ -97,7 +97,7 @@ class PagesTimeline extends Component {
 
   render() {
     //meta title
-    document.title = "Timeline | BTG Gas & Dashboard Template";
+    document.title = "Timeline | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">
@@ -272,8 +272,7 @@ class PagesTimeline extends Component {
                           className="owl-nav"
                           style={{ textAlign: "center" }}
                         >
-                          <button
-                            type="button"
+                          <button type="button"
                             onClick={() => {
                               this.setState({ step1: true, step2: false })
                             }}
@@ -282,8 +281,7 @@ class PagesTimeline extends Component {
                           >
                             <i className="mdi mdi-chevron-left"></i>
                           </button>
-                          <button
-                            type="button"
+                          <button type="button"
                             onClick={() => {
                               this.setState({ step1: false, step2: true })
                             }}

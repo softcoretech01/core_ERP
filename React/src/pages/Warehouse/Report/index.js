@@ -3,7 +3,7 @@ import { Container, Row, Col, Card, CardBody, CardTitle } from "reactstrap";
 
 class WarehouseReport extends Component {
   render() {
-    document.title = "Warehouse Report | BTG Gas & Dashboard Template";
+    document.title = "Warehouse Report | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

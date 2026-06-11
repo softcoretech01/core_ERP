@@ -19,7 +19,7 @@ class Register extends Component {
 
   render() {
      //meta title
-     document.title="Register | BTG Gas & Dashboard Template";
+     document.title="Register | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="home-btn d-none d-sm-block">
@@ -151,8 +151,7 @@ class Register extends Component {
                             </div>
 
                             <div className="mt-4 d-grid">
-                              <button
-                                className="btn btn-primary btn-block"
+                              <button className="btn btn-primary btn-block"
                                 type="submit"
                               >
                                 Register
@@ -210,7 +209,7 @@ class Register extends Component {
                   <p>
                     Already have an account ?
                     <Link to="/pages-login" className="fw-medium text-primary">
-                      Login
+                      Sign In
                     </Link>
                   </p>
                   <p>

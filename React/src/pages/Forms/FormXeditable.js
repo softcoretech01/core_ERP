@@ -23,12 +23,11 @@ class FormXeditable extends Component {
   render() {
     //meta title
     document.title =
-      "Form Xeditable | BTG Gas & Dashboard Template";
+      "Form Xeditable | BTG Gas & Overview Template";
 
     /** Confirm button */
     const confirmElement = (
-      <button
-        type="submit"
+      <button type="submit"
         className="btn btn-success editable-submit btn-sm me-1"
       >
         <i className="mdi mdi-check"></i>

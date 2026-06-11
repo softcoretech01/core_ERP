@@ -195,7 +195,7 @@ const TrialBalanceReport = () => {
     <React.Fragment>
       <div className="page-content">
         <Container fluid>
-          <Breadcrumbs title="Reports" breadcrumbItem="Trial Balance" />
+          <Breadcrumbs title="Analytics" breadcrumbItem="Trial Balance" />
           <Row>
             {errormsg && <UncontrolledAlert color="danger">{errormsg}</UncontrolledAlert>}
 
@@ -228,9 +228,7 @@ const TrialBalanceReport = () => {
                   </Col>
                   <Col lg="4" md="4">
                     <div className="d-flex gap-2">
-                      <button className="btn btn-info w-50" onClick={fetchTrialBalanceData}>
-                        <i className="bx bx-search-alt me-1"></i>Search
-                      </button>
+                      <button className="btn btn-info w-50 btn-icon" onClick={fetchTrialBalanceData} title="Search"><i className="bx bx-search-alt"></i></button>
                       <button className="btn btn-secondary w-50" onClick={() => setGlobalFilterValue("")}>
                         Cancel
                       </button>

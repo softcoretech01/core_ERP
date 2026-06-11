@@ -1260,14 +1260,12 @@ const AddManualInvoice = () => {
                                 </Button>
                               )}
 
-                              <Button
+                              <button type="button"
                                 color="warning"
                                 onClick={toggleConvertModal}
                                 disabled={!invoiceHeader.customerId || isDisabled}
                                 title="Convert DO"
-                              >
-                                <i className="bx bx-import me-1"></i> Convert DO
-                              </Button>
+                               className="btn-icon"><i className="bx bx-import"></i></button>
 
                               <Button color="danger" onClick={() => history.push("/manual-invoices")} disabled={isSubmitting} >
                                 <i className="bx bx-window-close me-2"></i>Cancel
@@ -1348,7 +1346,7 @@ const AddManualInvoice = () => {
                           </Col>
                           <Col md="3">
                             <FormGroup>
-                              <Label htmlFor="customerId" className="required-label">Customer</Label>
+                              <Label htmlFor="customerId" className="required-label">Client</Label>
                               <Select
                                 name="customerId"
                                 classNamePrefix="select"
@@ -1729,7 +1727,7 @@ const AddManualInvoice = () => {
               <Column field="do_number" header="DO Number" sortable></Column>
               <Column field="do_date" header="Date" sortable></Column>
               <Column field="qty" header="Qty" className="text-end"></Column>
-              <Column field="total" header="Amount" className="text-end" body={(r) => r.total ? r.total.toLocaleString('en-US', { minimumFractionDigits: 2 }) : '0.00'}></Column>
+              <Column field="total" header="Value" className="text-end" body={(r) => r.total ? r.total.toLocaleString('en-US', { minimumFractionDigits: 2 }) : '0.00'}></Column>
             </DataTable>
           </div>
         </ModalBody>

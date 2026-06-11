@@ -272,10 +272,8 @@ const ManageOverDraft = () => {
             <Col md="6" className="d-flex justify-content-end gap-2">
             <button className="btn btn-primary me-2" onClick={fetchOverDrafts}>Search</button>
             <button className="btn btn-danger" onClick={handleCancelFilters}>Cancel</button>
-              <button className="btn btn-info" onClick={dAddOverDraft}>New</button>
-              <button className="btn btn-secondary" onClick={exportToExcel}>
-                <i className="bx bx-export me-2"></i> Export
-              </button>
+              <button className="btn btn-success btn-icon" onClick={dAddOverDraft} title="New"><i className="bx bx-plus"></i></button>
+              <button className="btn btn-secondary btn-icon" onClick={exportToExcel} title="Export"><i className="bx bx-export"></i></button>
             </Col>
           </Row>
 
@@ -322,7 +320,7 @@ const ManageOverDraft = () => {
                 />
                   <Column
                     field="odAmountIDR"
-                    header="Amount (IDR)"
+                    header="Value (IDR)"
                     body={(d) => Number(d.odAmountIDR).toLocaleString('en-US', {
                       style: 'decimal',
                       minimumFractionDigits: 2

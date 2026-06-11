@@ -290,9 +290,9 @@ const ProcurementDnCn = () => {
         return (
             <div className="row align-items-center g-3 clear-spa p-2">
                 <div className="col-12 col-lg-6">
-                    <Button className="btn btn-danger btn-label" onClick={onClear} size="sm">
-                        <i className="mdi mdi-filter-off label-icon" /> Clear
-                    </Button>
+                    <button type="button" className="btn btn-danger  btn-icon" onClick={onClear} size="sm" title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
                 </div>
                 <div className="col-12 col-lg-3 text-end">
                     <span className="me-4"><Tag value="S" severity={getSeverity("Saved")} /> Saved</span>
@@ -438,9 +438,7 @@ const ProcurementDnCn = () => {
                                     <button type="button" className="btn btn-info" onClick={() => loadData()}>
                                         <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search
                                     </button>
-                                    <button type="button" className="btn btn-danger" onClick={handleReset}>
-                                        <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i> Cancel
-                                    </button>
+                                    <button type="button" className="btn btn-danger btn-icon" onClick={handleReset} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                                     <button type="button" className="btn btn-success" onClick={() => history.push("/procurement-add-dn-cn")}>
                                         <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i> New
                                     </button>
@@ -453,8 +451,7 @@ const ProcurementDnCn = () => {
                 {/* Debit Note Section */}
                 <div className="accordion-item mb-2 border rounded">
                     <h2 className="accordion-header" id="headingDebit">
-                        <button
-                            className={`accordion-button ${!isDebitOpen ? 'collapsed' : ''} bg-light fw-bold`}
+                        <button className={`accordion-button ${!isDebitOpen ? 'collapsed' : ''} bg-light fw-bold`}
                             type="button"
                             onClick={() => setIsDebitOpen(!isDebitOpen)}
                             style={{ width: '100%', textAlign: 'left', padding: '1rem', border: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
@@ -492,8 +489,8 @@ const ProcurementDnCn = () => {
                                 <Column field="date" header="Date" body={dateBodyTemplate} sortable style={{ minWidth: '120px', whiteSpace: 'nowrap' }} />
                                 <Column field="supplier" header="Supplier" sortable style={{ minWidth: '200px' }} />
                                 <Column field="invoiceNo" header="Invoice No" sortable style={{ minWidth: '150px' }} />
-                                <Column field="description" header="Description" sortable style={{ minWidth: '150px' }} />
-                                <Column field="amount" header="Amount" body={amountBodyTemplate} sortable className="text-end" style={{ minWidth: '120px' }} />
+                                <Column field="description" header="Details" sortable style={{ minWidth: '150px' }} />
+                                <Column field="amount" header="Value" body={amountBodyTemplate} sortable className="text-end" style={{ minWidth: '120px' }} />
                                 <Column field="currency" header="Currency" sortable className="text-center" style={{ minWidth: '100px' }} />
                                 <Column field="status" header="Status" body={statusBodyTemplate} sortable className="text-center" style={{ minWidth: '100px' }} />
                                 <Column header="Action" body={actionBodyTemplate} className="text-center" style={{ minWidth: '100px' }} />
@@ -505,8 +502,7 @@ const ProcurementDnCn = () => {
                 {/* Credit Note Section */}
                 <div className="accordion-item mb-2 border rounded">
                     <h2 className="accordion-header" id="headingCredit">
-                        <button
-                            className={`accordion-button ${!isCreditOpen ? 'collapsed' : ''} bg-light fw-bold`}
+                        <button className={`accordion-button ${!isCreditOpen ? 'collapsed' : ''} bg-light fw-bold`}
                             type="button"
                             onClick={() => setIsCreditOpen(!isCreditOpen)}
                             style={{ width: '100%', textAlign: 'left', padding: '1rem', border: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
@@ -544,8 +540,8 @@ const ProcurementDnCn = () => {
                                 <Column field="date" header="Date" body={dateBodyTemplate} sortable style={{ minWidth: '120px', whiteSpace: 'nowrap' }} />
                                 <Column field="supplier" header="Supplier" sortable style={{ minWidth: '200px' }} />
                                 <Column field="invoiceNo" header="Invoice No" sortable style={{ minWidth: '150px' }} />
-                                <Column field="description" header="Description" sortable style={{ minWidth: '150px' }} />
-                                <Column field="amount" header="Amount" body={amountBodyTemplate} sortable className="text-end" style={{ minWidth: '120px' }} />
+                                <Column field="description" header="Details" sortable style={{ minWidth: '150px' }} />
+                                <Column field="amount" header="Value" body={amountBodyTemplate} sortable className="text-end" style={{ minWidth: '120px' }} />
                                 <Column field="currency" header="Currency" sortable className="text-center" style={{ minWidth: '100px' }} />
                                 <Column field="status" header="Status" body={statusBodyTemplate} sortable className="text-center" style={{ minWidth: '100px' }} />
                                 <Column header="Action" body={actionBodyTemplate} className="text-center" style={{ minWidth: '100px' }} />

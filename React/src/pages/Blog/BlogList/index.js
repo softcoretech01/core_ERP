@@ -11,7 +11,7 @@ export default class index extends Component {
   render() {
 
     //meta title
-    document.title = "Blog List | BTG Gas & Dashboard Template";
+    document.title = "Blog List | BTG Gas & Overview Template";
 
     return (
       <React.Fragment>

@@ -1505,7 +1505,7 @@ const DirectSalesForm = forwardRef((props, ref) => {
                                                                         <Col md="12">
                                                                             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
 
-                                                                                <Label for="SQ Type" className="required-label">Existing Customer </Label>
+                                                                                <Label for="SQ Type" className="required-label">Existing Client </Label>
 
 
 
@@ -1630,7 +1630,7 @@ const DirectSalesForm = forwardRef((props, ref) => {
                                                                     <div className="col-xl-4">
                                                                         <Col md="12">
                                                                             <FormGroup>
-                                                                                <Label for="CustomerId" className="required-label">Customer </Label>
+                                                                                <Label for="CustomerId" className="required-label">Client </Label>
                                                                                 <br></br>
                                                                                 <div className="d-flex align-items-center gap-2">
 
@@ -1646,8 +1646,7 @@ const DirectSalesForm = forwardRef((props, ref) => {
                                                                                     />
 
 
-                                                                                    <button
-                                                                                        type="button"
+                                                                                    <button type="button"
                                                                                         className="btn btn-info fa-pull-right"
                                                                                         onClick={e => setIsModalOpen3(true)} disabled={sqbasicinfo.IsWithCustomer}
 
@@ -1850,7 +1849,7 @@ const DirectSalesForm = forwardRef((props, ref) => {
                                                                         <Col md="12">
                                                                             <FormGroup>
                                                                                 <Label for="CustomerContactId" className="required-label">
-                                                                                    Customer Contact
+                                                                                    Client Contact
                                                                                 </Label>
                                                                                 <Input
                                                                                     type="select"
@@ -1884,7 +1883,7 @@ const DirectSalesForm = forwardRef((props, ref) => {
                                                                         <Col md="12">
                                                                             <FormGroup>
                                                                                 <Label for="CustomerContactId" className="required-label">
-                                                                                    Customer Operation Contact
+                                                                                    Client Operation Contact
                                                                                 </Label>
                                                                                 <Select
                                                                                     components={animatedComponents}
@@ -2179,8 +2178,7 @@ const DirectSalesForm = forwardRef((props, ref) => {
                                                             id="headingFlushTwo"
                                                             style={{ backgroundColor: "#cee3f8" }}
                                                         >
-                                                            <button
-                                                                className={`accordion-button fw-medium ${!activeAccord.col2 ? "collapsed" : ""
+                                                            <button className={`accordion-button fw-medium ${!activeAccord.col2 ? "collapsed" : ""
                                                                     }`}
                                                                 type="button"
                                                                 onClick={() => showAccord("col2")}
@@ -2389,7 +2387,7 @@ const DirectSalesForm = forwardRef((props, ref) => {
                                                                                                         <div className="d-flex align-items-center gap-2">
                                                                                                             <div className="col-12 col-lg-4 col-md-4 col-sm-4 text-left">
                                                                                                                 <strong>
-                                                                                                                    Description:
+                                                                                                                    Details:
                                                                                                                 </strong>
                                                                                                             </div>
                                                                                                             <div className="col-12 col-lg-8 col-md-8 col-sm-8 text-left">

@@ -37,7 +37,7 @@ class UiToast extends Component {
   render() {
 
   //meta title
-  document.title="Toast | BTG Gas & Dashboard Template";
+  document.title="Toast | BTG Gas & Overview Template";
 
     return (
       <React.Fragment>

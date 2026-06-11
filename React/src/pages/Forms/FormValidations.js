@@ -85,7 +85,7 @@ class FormValidations extends Component {
 
   render() {
      //meta title
-     document.title="Form Validation | BTG Gas & Dashboard Template";
+     document.title="Form Validation | BTG Gas & Overview Template";
     const { validation } = this.state;
     return (
       <React.Fragment>

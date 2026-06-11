@@ -178,8 +178,8 @@ class SidebarContent extends Component {
                     <Link to="/ecommerce-orders">{this.props.t("Orders")}</Link>
                   </li>
                   <li>
-                    <Link to="/ecommerce-customers">
-                      {this.props.t("Customers")}
+                    <Link to="/ecommerce-clients">
+                      {this.props.t("Clients")}
                     </Link>
                   </li>
                   <li>

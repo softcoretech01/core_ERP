@@ -283,8 +283,7 @@ const GasListAgGasCode = ({
                     id={`headingFlush${index}`}
                     style={{ backgroundColor: "#cee3f8" }}
                   >
-                    <button
-                      className={`accordion-button fw-medium ${!colstate ? "collapsed" : ""
+                    <button className={`accordion-button fw-medium ${!colstate ? "collapsed" : ""
                         }`}
                       type="button"
                       onClick={() => showAccord(colKey)}
@@ -356,7 +355,7 @@ const GasListAgGasCode = ({
                                               <div className="col-8">{item2.UoM}</div>
                                             </div>
                                             <div className="d-flex align-items-center gap-2">
-                                              <div className="col-4"><strong>Description:</strong></div>
+                                              <div className="col-4"><strong>Details:</strong></div>
                                               <div className="col-8">{item2.gasDescription}</div>
                                             </div>
                                           </div>

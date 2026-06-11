@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UserPanel")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3e6dfd1b811da9994bb6f0abc4c1478a572993a7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1a1bc6cb7f9e3105351d825a9bb6543565b73ab7")]
 [assembly: System.Reflection.AssemblyProductAttribute("UserPanel")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UserPanel")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

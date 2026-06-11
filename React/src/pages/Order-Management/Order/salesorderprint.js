@@ -94,7 +94,7 @@ const SalesOrderPrint = forwardRef(({ data }, ref) => {
             </div>
 
             <div style={sectionStyle}>
-                <strong>Customer:</strong> {Header.CustomerName} <br />
+                <strong>Client:</strong> {Header.CustomerName} <br />
                 <strong>Phone No:</strong> {Header.CustomerPhone} <br />
                 <strong>Email:</strong> {Header.customerEmail} <br />
                 <strong>Order By:</strong> {Header.OrderBy} <br />
@@ -110,7 +110,7 @@ const SalesOrderPrint = forwardRef(({ data }, ref) => {
                         <th style={thStyle}>SQ No.</th>
                         <th style={thStyle}>PO Number</th>
                         <th style={thStyle}>Gas Code</th>
-                        <th style={thStyle}>Gas Description</th>
+                        <th style={thStyle}>Gas Details</th>
                         <th style={thStyle}>Volume</th>
                         <th style={thStyle}>Pressure</th>
                         <th style={thStyle}>SO Qty</th>

@@ -28,7 +28,7 @@ class MapsGoogle extends Component {
 
   render() {
     //meta title
-    document.title = "Google Maps | BTG Gas & Dashboard Template";
+    document.title = "Google Maps | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

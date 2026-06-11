@@ -271,9 +271,7 @@ const OtherRevenues = () => {
   const renderHeader = () => {
     return (
       <div className="d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <Button color="danger" onClick={clearFilter}>
-          <i className="mdi mdi-filter-off me-1"></i> Clear
-        </Button>
+        <button type="button" color="danger" onClick={clearFilter} title="Clear" className="btn-icon"><i className="mdi mdi-filter-off"></i></button>
         <span className="p-input-icon-left">
           <i className="pi pi-search" />
           <InputText
@@ -363,8 +361,8 @@ const OtherRevenues = () => {
 
                           <Col md="3">
                             <FormGroup>
-                              <Label className="required-label">Description</Label>
-                              <Input type="text" name="description" placeholder="Enter Description" value={values.description} onChange={e => setFieldValue("description", e.target.value)} />
+                              <Label className="required-label">Details</Label>
+                              <Input type="text" name="description" placeholder="Enter Details" value={values.description} onChange={e => setFieldValue("description", e.target.value)} />
                               {errors.description && touched.description && <div className="text-danger small mt-1">{errors.description}</div>}
                             </FormGroup>
                           </Col>
@@ -439,11 +437,11 @@ const OtherRevenues = () => {
 
 <Col md="3">
   <FormGroup>
-    <Label className="required-label">Amount</Label>
+    <Label className="required-label">Value</Label>
     <Input
       type="text"
       name="amount"
-      placeholder="Enter Amount"
+      placeholder="Enter Value"
       // value={values.amount}
       value={values.amount ? formatDisplay(values.amount) : ""}
 
@@ -495,7 +493,7 @@ const OtherRevenues = () => {
 
 <Col md="3">
   <FormGroup>
-    <Label>Amount (IDR)</Label>
+    <Label>Value (IDR)</Label>
     <Input type="text"                                    value={values.amountIDR ? formatDisplay(values.amountIDR) : ""}
  disabled   />
   </FormGroup>
@@ -525,8 +523,8 @@ const OtherRevenues = () => {
 
                           <Col md="6">
                             <FormGroup>
-                              <Label>Remarks</Label>
-                              <Input type="textarea" name="remarks" rows="3" placeholder="Enter Remarks" value={values.remarks} onChange={e => setFieldValue("remarks", e.target.value)} />
+                              <Label>Notes</Label>
+                              <Input type="textarea" name="remarks" rows="3" placeholder="Enter Notes" value={values.remarks} onChange={e => setFieldValue("remarks", e.target.value)} />
                             </FormGroup>
                           </Col>
                         </Row>

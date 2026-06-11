@@ -254,10 +254,8 @@ try{
             </Col>
             <Col md="6" className="d-flex justify-content-end gap-2">
               <button className="btn btn-danger" onClick={clearColumnFilter}>Cancel</button>
-              <button className="btn btn-info" onClick={dAddOrder}>New</button>
-              <button className="btn btn-secondary" onClick={exportToExcel}>
-                <i className="bx bx-export me-2"></i> Export
-              </button>
+              <button className="btn btn-success btn-icon" onClick={dAddOrder} title="New"><i className="bx bx-plus"></i></button>
+              <button className="btn btn-secondary btn-icon" onClick={exportToExcel} title="Export"><i className="bx bx-export"></i></button>
             </Col>
           </Row>
 
@@ -283,20 +281,20 @@ try{
                     <Column header="S.No." body={(_, { rowIndex }) => rowIndex + 1} />
                     <Column field="voucherNo" header="Sys Seq No." />
                     <Column field="revenueType" header="Revenue Type" />
-                    <Column field="description" header="Description" />
+                    <Column field="description" header="Details" />
                     <Column field="currencyCode" header="Currency" />
-                    <Column field="amount" header="Currency Amount" body={d => Number(d.amount).toLocaleString('en-US', {
+                    <Column field="amount" header="Currency Value" body={d => Number(d.amount).toLocaleString('en-US', {
                                                 style: 'decimal',
                                                 minimumFractionDigits: 2
                                             })} className="text-end" />
-                    <Column field="amountIDR" header="Amount" body={d => Number(d.amountIDR).toLocaleString('en-US', {
+                    <Column field="amountIDR" header="Value" body={d => Number(d.amountIDR).toLocaleString('en-US', {
                                                 style: 'decimal',
                                                 minimumFractionDigits: 2
                                             })} className="text-end" />
                                              
                     <Column field="receivedDate" header="Received Date" body={d => new Date(d.receivedDate).toLocaleDateString()} />
                     <Column field="whom" header="From Whom" />
-                    <Column field="remarks" header="Remarks" />
+                    <Column field="remarks" header="Notes" />
                     <Column field="status" header="Status" body={statusBodyTemplate} />
                     <Column header="Action" body={actionBodyTemplate} />
                   </DataTable>

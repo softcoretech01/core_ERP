@@ -276,9 +276,7 @@ const AddUser = () => {
                                     ? "Update"
                                     : "Save"}
                               </button>
-                              <button type="button" className="btn btn-danger" onClick={handleCancel}>
-                                <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel
-                              </button>
+                              <button type="button" className="btn btn-danger btn-icon" onClick={handleCancel} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                             </div>
                           </div>
 
@@ -483,7 +481,7 @@ const AddUser = () => {
 
                         <Col md="4">
                           <FormGroup>
-                            <Label>Remarks</Label>
+                            <Label>Notes</Label>
                             <Field
                               name="remarks"
                               as="textarea"

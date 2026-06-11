@@ -1174,21 +1174,16 @@ const AddQuotation = () => {
                           )}
                         </div>
                         <div className="col-12 col-lg-4 col-md-4 col-sm-4 button-items me-1">
-                          <button
-                            type="button"
-                            className="btn btn-danger fa-pull-right"
+                          <button type="button"
+                            className="btn btn-danger fa-pull-right btn-icon"
                             onClick={handleCancel}
                             disabled={isSubmitting}
-                          >
-                            <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>
-                            Cancel
-                          </button>
+                           title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                           {/* <button type="button" className="btn btn-success fa-pull-right" onClick={(e) => handleSubmit(e, "post")}>
                                                         <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i>Post
                                                     </button>  */}
 
-                          <button
-                            type="button"
+                          <button type="button"
                             className="btn btn-success fa-pull-right"
                             onClick={e => openModal2(e, "post")}
                             disabled="true"
@@ -1196,8 +1191,7 @@ const AddQuotation = () => {
                             <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i>
                             Post
                           </button>
-                          <button
-                            type="button"
+                          <button type="button"
                             className="btn btn-info fa-pull-right"
                             onClick={e => openModal2(e, "Ready To Post")}
                             disabled={isSubmitting}
@@ -1205,8 +1199,7 @@ const AddQuotation = () => {
                             <i className="bx bx-comment-check label-icon font-size-16 align-middle me-2"></i>
                             Ready To Post
                           </button>
-                          <button
-                            type="button"
+                          <button type="button"
                             className="btn btn-info fa-pull-right"
                             onClick={e => openModal2(e, "save")}
                             disabled={isSubmitting}
@@ -1231,8 +1224,7 @@ const AddQuotation = () => {
                               id="headingFlushOne"
                               style={{ backgroundColor: "#f6f6f9" }}
                             >
-                              <button
-                                className={`accordion-button fw-medium ${!activeAccord.col1 ? "collapsed" : ""
+                              <button className={`accordion-button fw-medium ${!activeAccord.col1 ? "collapsed" : ""
                                   }`}
                                 type="button"
                                 onClick={() => showAccord("col1")}
@@ -1253,7 +1245,7 @@ const AddQuotation = () => {
                                     <Col md="12">
                                       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
 
-                                        <Label for="SQ Type" className="required-label">Existing Customer </Label>
+                                        <Label for="SQ Type" className="required-label">Existing Client </Label>
 
 
 
@@ -1364,7 +1356,7 @@ const AddQuotation = () => {
                                   <div className="col-xl-4">
                                     <Col md="12">
                                       <FormGroup>
-                                        <Label for="CustomerId" className="required-label">Customer </Label>
+                                        <Label for="CustomerId" className="required-label">Client </Label>
                                         <br></br>
                                         <div className="d-flex align-items-center gap-2">
 
@@ -1381,8 +1373,7 @@ const AddQuotation = () => {
                                           />
 
 
-                                          <button
-                                            type="button"
+                                          <button type="button"
                                             className="btn btn-info fa-pull-right"
                                             onClick={e => setIsModalOpen3(true)} disabled={sqbasicinfo.IsWithCustomer}
 
@@ -1585,7 +1576,7 @@ const AddQuotation = () => {
                                     <Col md="12">
                                       <FormGroup>
                                         <Label for="CustomerContactId" className="required-label">
-                                          Customer Contact
+                                          Client Contact
                                         </Label>
                                         <Input
                                           type="select"
@@ -1619,7 +1610,7 @@ const AddQuotation = () => {
                                     <Col md="12">
                                       <FormGroup>
                                         <Label for="CustomerContactId" className="required-label">
-                                          Customer Operation Contact
+                                          Client Operation Contact
                                         </Label>
                                         <Select
                                           components={animatedComponents}
@@ -1913,8 +1904,7 @@ const AddQuotation = () => {
                               id="headingFlushTwo"
                               style={{ backgroundColor: "#cee3f8" }}
                             >
-                              <button
-                                className={`accordion-button fw-medium ${!activeAccord.col2 ? "collapsed" : ""
+                              <button className={`accordion-button fw-medium ${!activeAccord.col2 ? "collapsed" : ""
                                   }`}
                                 type="button"
                                 onClick={() => showAccord("col2")}
@@ -2117,7 +2107,7 @@ const AddQuotation = () => {
                                                     <div className="d-flex align-items-center gap-2">
                                                       <div className="col-12 col-lg-4 col-md-4 col-sm-4 text-left">
                                                         <strong>
-                                                          Description:
+                                                          Details:
                                                         </strong>
                                                       </div>
                                                       <div className="col-12 col-lg-8 col-md-8 col-sm-8 text-left">

@@ -30,7 +30,7 @@ class MapsVector extends Component {
 
   render() {
     //meta title
-    document.title = "Vector Maps | BTG Gas & Dashboard Template";
+    document.title = "Vector Maps | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

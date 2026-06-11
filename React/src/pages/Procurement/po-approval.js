@@ -173,7 +173,7 @@ const ManagePOApproval = () => {
         // return (
         // <div className="row align-items-center g-3 clear-spa">
         //     <div className="col-12 col-lg-6">
-        //         <Button className="btn btn-danger btn-label" >
+        //         <Button className="btn btn-danger " >
         //             <i className="mdi mdi-filter-off label-icon" /> Clear
         //         </Button>
         //     </div>
@@ -364,14 +364,11 @@ const ManagePOApproval = () => {
                                     className="col-12 col-lg-12 text-end"
                                 >
                                     <div className="d-flex justify-content-end gap-2 align-items-center h-100">
-                                        <button type="button" className="btn btn-success" onClick={linkAddPurchaseRequisition}><i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>Save</button>
-                                        <button
-                                            type="button"
-                                            className="btn btn-danger"
-                                        >
-                                            <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>{" "}
-                                            Cancel
-                                        </button>
+                                        <button type="button" className="btn btn-success btn-icon" onClick={linkAddPurchaseRequisition} title="Save"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
+                                        <button type="button"
+                                            className="btn btn-danger btn-icon" title="Cancel">
+                    <i className="bx bx-window-close"></i>
+                  </button>
                                     </div>
                                 </div>
                             </div>
@@ -431,7 +428,7 @@ const ManagePOApproval = () => {
                                     <Column field="Rate" header="Rate" className="text-end" />
 
                                     {/* Amount */}
-                                    <Column field="Amount" header="Amount" className="text-end" />
+                                    <Column field="Amount" header="Value" className="text-end" />
 
                                     {/* Approver 1 */}
                                     <Column field="Approver 1" header="Approver-1" />
@@ -488,7 +485,7 @@ const ManagePOApproval = () => {
                                     />
 
                                     {/* Remarks */}
-                                    <Column field="Remarks" header="Remarks" />
+                                    <Column field="Remarks" header="Notes" />
                                 </DataTable>
 
                             </Card>

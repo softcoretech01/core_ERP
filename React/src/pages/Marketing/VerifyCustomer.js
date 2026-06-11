@@ -543,7 +543,7 @@ const VerifyCustomer = () => {
             emptyMessage="No pending verifications found."
           >
             <Column field="receiptDate" header="Receipt Date" sortable body={(r) => formatDate(r.receiptDate)} style={{ width: '130px', whiteSpace: 'nowrap' }} className="text-center align-middle"></Column>
-            <Column field="customerNameDisplay" header="Customer" sortable style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: '200px' }} className="align-middle"></Column>
+            <Column field="customerNameDisplay" header="Client" sortable style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: '200px' }} className="align-middle"></Column>
             <Column field="receiptAmount" header="Receipt" sortable body={(r) => (r.receiptAmount || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} className="text-end align-middle" style={{ width: '150px', whiteSpace: 'nowrap' }}></Column>
             <Column field="currencyCode" header="Currency" className="text-center align-middle" style={{ width: '100px' }}></Column>
             <Column field="entryType" header="Type" className="text-center align-middle" style={{ width: '120px' }} body={(r) => (
@@ -560,8 +560,8 @@ const VerifyCustomer = () => {
           </ModalHeader>
           <ModalBody className="pb-4">
             <Row className="mb-3 bg-light p-3 rounded mx-0">
-              <Col md={4}><span className="fw-bold">Customer:</span> <span className="ms-2">{selectedRecord?.customerNameDisplay}</span></Col>
-              <Col md={4} className="text-center"><span className="fw-bold">Amount:</span> <span className="ms-2 text-primary fs-5">{(receiptAmount || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {selectedRecord?.currencyCode}</span></Col>
+              <Col md={4}><span className="fw-bold">Client:</span> <span className="ms-2">{selectedRecord?.customerNameDisplay}</span></Col>
+              <Col md={4} className="text-center"><span className="fw-bold">Value:</span> <span className="ms-2 text-primary fs-5">{(receiptAmount || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {selectedRecord?.currencyCode}</span></Col>
               <Col md={4}>
                 <FormGroup className="mb-0 d-flex align-items-center justify-content-end">
                   <Label className="me-2 mb-0 fw-bold">Exchange Rate:</Label>
@@ -584,7 +584,7 @@ const VerifyCustomer = () => {
                 <div style={{ maxHeight: '350px', overflowY: 'auto' }}>
                   <Table bordered hover className="align-middle mb-0 table-sm">
                     <thead className="table-light text-center sticky-top" style={{ top: 0, zIndex: 10 }}>
-                      <tr><th>Type</th><th>Invoice No.</th><th>Date</th><th>Balance Due</th><th style={{ width: '25%' }}>Payment Type</th><th>Allocate Amount</th><th style={{ width: '60px' }} className="text-center"><Input type="checkbox" checked={isAllSelected} onChange={handleSelectAll} disabled={(selectedRecord?.pending_verification === 0 || selectedRecord?.pending_verification === false) && !isEditingVerified} /></th></tr>
+                      <tr><th>Type</th><th>Invoice No.</th><th>Date</th><th>Balance Due</th><th style={{ width: '25%' }}>Payment Type</th><th>Allocate Value</th><th style={{ width: '60px' }} className="text-center"><Input type="checkbox" checked={isAllSelected} onChange={handleSelectAll} disabled={(selectedRecord?.pending_verification === 0 || selectedRecord?.pending_verification === false) && !isEditingVerified} /></th></tr>
                     </thead>
                     <tbody>
                       {verificationData.invoices.length === 0 ? <tr><td colSpan="7" className="text-center text-muted p-4">No Outstanding Invoices Found.</td></tr> : verificationData.invoices.map((inv, idx) => {
@@ -665,7 +665,7 @@ const VerifyCustomer = () => {
           </ModalBody>
           <ModalFooter>
             <Button color="secondary" onClick={() => setReplyModal(false)}>Close</Button>
-            <Button color="primary" onClick={handleSendReply}>Send <i className="bx bx-send ms-1"></i></Button>
+            <button type="button" color="primary" onClick={handleSendReply} title="Send" className="btn-icon"><i className="bx bx-send"></i></button>
           </ModalFooter>
         </Modal>
 
@@ -683,7 +683,7 @@ const VerifyCustomer = () => {
           </ModalBody>
           <ModalFooter>
             <Button color="secondary" onClick={() => setPrintModal(false)}>Close</Button>
-            <Button color="info" onClick={triggerPrint}><i className="bx bx-printer me-1"></i> Print</Button>
+            <button type="button" color="info" onClick={triggerPrint} title="Print" className="btn-icon"><i className="bx bx-printer"></i></button>
           </ModalFooter>
         </Modal> */}
       </div>

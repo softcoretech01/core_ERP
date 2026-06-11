@@ -19,7 +19,7 @@ class BasicTable extends Component {
 
   render() {
     //meta title
-    document.title = "Basic Tables | BTG Gas & Dashboard Template";
+    document.title = "Basic Tables | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

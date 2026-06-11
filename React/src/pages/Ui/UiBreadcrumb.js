@@ -14,7 +14,7 @@ class UiBreadcrumb extends Component {
 
   render() {
     //meta title
-    document.title = "Breadcrumb | BTG Gas & Dashboard Template";
+    document.title = "Breadcrumb | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">
@@ -30,13 +30,13 @@ class UiBreadcrumb extends Component {
                       Breadcrumb Style 1
                     </CardTitle>
                     <div className="page-title-box d-sm-flex align-items-center justify-content-between">
-                      <h4 className="mb-sm-0 font-size-18">Dashboard</h4>
+                      <h4 className="mb-sm-0 font-size-18">Overview</h4>
                       <div className="page-title-right">
                         <ol className="breadcrumb m-0">
                           <li className="breadcrumb-item">
                             <Link to="#">Dashboards</Link>
                           </li>
-                          <li className="breadcrumb-item active">Dashboard</li>
+                          <li className="breadcrumb-item active">Overview</li>
                         </ol>
                       </div>
                     </div>
@@ -52,7 +52,7 @@ class UiBreadcrumb extends Component {
                       Breadcrumb Style 2
                     </CardTitle>
                     <div className="page-title-box d-block align-items-center justify-content-between">
-                      <h4 className="mb-1 font-size-18">Dashboard</h4>
+                      <h4 className="mb-1 font-size-18">Overview</h4>
                       <div className="page-title-right">
                         <nav className="">
                           <ol className="breadcrumb m-0">
@@ -63,7 +63,7 @@ class UiBreadcrumb extends Component {
                               className="active breadcrumb-item"
                               aria-current="page"
                             >
-                              <a href="/#">Dashboard</a>
+                              <a href="/#">Overview</a>
                             </li>
                           </ol>
                         </nav>
@@ -82,7 +82,7 @@ class UiBreadcrumb extends Component {
                     </CardTitle>
                     <div className="page-title-box d-block align-items-center justify-content-between">
                       <h4 className="mb-1 font-size-18 text-center">
-                        Dashboard
+                        Overview
                       </h4>
                       <div className="page-title-right">
                         <nav className="">
@@ -94,7 +94,7 @@ class UiBreadcrumb extends Component {
                               className="active breadcrumb-item"
                               aria-current="page"
                             >
-                              <a href="/#">Dashboard</a>
+                              <a href="/#">Overview</a>
                             </li>
                           </ol>
                         </nav>

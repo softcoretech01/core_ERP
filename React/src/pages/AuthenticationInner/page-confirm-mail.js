@@ -9,7 +9,7 @@ import logolight from "../../assets/images/logo-light.png";
 export default class ConfirmMail extends Component {
   render() {
     //meta title
-    document.title = "Confirm Mail | BTG Gas & Dashboard Template";
+    document.title = "Confirm Mail | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="account-pages my-5 pt-sm-5">
@@ -31,7 +31,7 @@ export default class ConfirmMail extends Component {
                       className="auth-logo-light mx-auto"
                     />
                   </Link>
-                  <p className="mt-3">React Admin & Dashboard Template</p>
+                  <p className="mt-3">React Admin & Overview Template</p>
                 </div>
               </Col>
             </Row>

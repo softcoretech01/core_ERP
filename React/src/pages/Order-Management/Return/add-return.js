@@ -692,7 +692,7 @@ const AddReturn = () => {
                                                 <div style={{ textAlign: "left" }}>
                                                   <div><strong>Volume:</strong> {item.Volume}</div>
                                                   <div><strong>Pressure:</strong> {item.Pressure}</div>
-                                                  <div><strong>Description:</strong> {item.GasDescription}</div>
+                                                  <div><strong>Details:</strong> {item.GasDescription}</div>
                                                 </div>
                                               </Tooltip>
                                             </td>
@@ -743,7 +743,7 @@ const AddReturn = () => {
                                                 <div style={{ textAlign: "left" }}>
                                                   <div><strong>Volume:</strong> {item.Volume}</div>
                                                   <div><strong>Pressure:</strong> {item.Pressure}</div>
-                                                  <div><strong>Description:</strong> {item.GasDescription}</div>
+                                                  <div><strong>Details:</strong> {item.GasDescription}</div>
                                                 </div>
                                               </Tooltip>
                                             </td>

@@ -22,7 +22,7 @@ import avtar1 from "../../assets/images/users/avatar-2.jpg"
 export default class BlogDetails extends Component {
   render() {
     //meta title
-    document.title = "Blog Details | BTG Gas & Dashboard Template";
+    document.title = "Blog Details | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">
@@ -336,8 +336,7 @@ export default class BlogDetails extends Component {
                                   </FormGroup>
 
                                   <div className="text-end">
-                                    <button
-                                      type="submit"
+                                    <button type="submit"
                                       className="btn btn-success w-sm"
                                     >
                                       Submit

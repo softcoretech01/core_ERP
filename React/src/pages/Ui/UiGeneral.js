@@ -63,7 +63,7 @@ class UiGeneral extends Component {
 
   render() {
     //meta title
-    document.title = "General | BTG Gas & Dashboard Template";
+    document.title = "General | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">
@@ -436,29 +436,25 @@ class UiGeneral extends Component {
                       >
                         Hello world!
                       </Tooltip>
-                      <button
-                        type="button"
+                      <button type="button"
                         className="btn btn-primary"
                         id="TooltipTop"
                       >
                         Tooltip on top
                       </button>{" "}
-                      <button
-                        type="button"
+                      <button type="button"
                         className="btn btn-primary"
                         id="TooltipRight"
                       >
                         Tooltip on right
                       </button>{" "}
-                      <button
-                        type="button"
+                      <button type="button"
                         className="btn btn-primary"
                         id="TooltipBottom"
                       >
                         Tooltip on bottom
                       </button>{" "}
-                      <button
-                        type="button"
+                      <button type="button"
                         className="btn btn-primary"
                         id="TooltipLeft"
                       >

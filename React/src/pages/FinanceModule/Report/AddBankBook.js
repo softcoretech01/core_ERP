@@ -1116,9 +1116,7 @@ const AddBankBook = () => {
 
         return (
             <div className="d-flex justify-content-between align-items-center">
-                <Button color="danger" onClick={handleClearAll} className="btn-label" style={{ minWidth: '100px' }}>
-                    <i className="mdi mdi-filter-off label-icon font-size-16 align-middle me-2"></i> Clear
-                </Button>
+                <button type="button" color="danger" onClick={handleClearAll} className=" btn-icon" style={{ minWidth: '100px' }} title="Clear"><i className="mdi mdi-filter-off label-icon font-size-16 align-middle"></i></button>
                 <div className="d-flex align-items-center gap-3">
                     <div className="d-flex align-items-center gap-3 border-end pe-3">
                         <div className="d-flex align-items-center gap-1">
@@ -1198,13 +1196,11 @@ const AddBankBook = () => {
                     <Col lg="6" className="text-end">
                         <div className="d-flex gap-2 justify-content-end align-items-center">
                             {selectedVouchers.length >= 2 && (
-                                <button type="button" className="btn btn-primary btn-label" onClick={() => setIsCombineModalOpen(true)}>
+                                <button type="button" className="btn btn-primary " onClick={() => setIsCombineModalOpen(true)}>
                                     <i className="bx bx-git-merge label-icon font-size-16 align-middle me-2"></i> Combine ({selectedVouchers.length})
                                 </button>
                             )}
-                            <button type="button" className="btn btn-success btn-label" onClick={openNewModal}>
-                                <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i> New
-                            </button>
+                            <button type="button" className="btn btn-success  btn-icon" onClick={openNewModal} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                         </div>
                     </Col>
                 </Row>
@@ -1251,7 +1247,7 @@ const AddBankBook = () => {
                                 }}
                                 style={{ width: '10%' }}
                             />
-                            <Column field="bank_amount" header="Amount" className="text-end" body={(d) => {
+                            <Column field="bank_amount" header="Value" className="text-end" body={(d) => {
                                 const val = parseFloat(d.bank_amount || 0);
                                 return val === 0 ? "" : val.toLocaleString('en-US', { minimumFractionDigits: 2 });
                             }} style={{ width: '10%' }} />
@@ -1358,7 +1354,7 @@ const AddBankBook = () => {
                                     <th style={{ width: '110px' }} className="text-center">Date</th>
                                     <th style={{ width: '220px' }}>Party <span className="text-danger">*</span></th>
                                     <th style={{ width: '120px' }}>Reference No.</th>
-                                    <th style={{ width: '130px' }} className="text-end">Amount</th>
+                                    <th style={{ width: '130px' }} className="text-end">Value</th>
                                     <th style={{ width: '130px' }}>Method</th>
                                     <th style={{ width: '100px' }} className="text-end">Charges</th>
                                     <th style={{ width: '160px' }}>Sales Person</th>
@@ -1481,13 +1477,13 @@ const AddBankBook = () => {
                         </Button>
                     </div>
                     <div className="d-flex justify-content-end gap-2">
-                        <button type="button" className="btn btn-info btn-label" onClick={() => handleBatchSubmit("SAVE")}>
+                        <button type="button" className="btn btn-info " onClick={() => handleBatchSubmit("SAVE")}>
                             <i className="bx bx-comment-check label-icon font-size-16 align-middle me-2"></i> {editMode ? "Update" : "Save"}
                         </button>
-                        <button type="button" className="btn btn-success btn-label" onClick={() => handleBatchSubmit("POST")}>
+                        <button type="button" className="btn btn-success " onClick={() => handleBatchSubmit("POST")}>
                             <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i> Post
                         </button>
-                        <button type="button" className="btn btn-danger btn-label" onClick={() => setIsModalOpen(false)}>
+                        <button type="button" className="btn btn-danger " onClick={() => setIsModalOpen(false)}>
                             <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i> Close
                         </button>
                     </div>
@@ -1497,7 +1493,7 @@ const AddBankBook = () => {
 
                 {/* --- OUTSTANDING INVOICES MODAL (PREVIEW) --- */}
                 <Dialog
-                    header="Customer Preview"
+                    header="Client Preview"
                     visible={isPreviewOpen}
                     onHide={() => setIsPreviewOpen(false)}
                     className="modern-dialog"
@@ -1518,7 +1514,7 @@ const AddBankBook = () => {
                                 )}
                                 <Row className="align-items-center">
                                     <Col md={6} className="d-flex align-items-center">
-                                        <span className="fw-bold text-secondary me-2" style={{ minWidth: '120px' }}>Receipt Amount:</span>
+                                        <span className="fw-bold text-secondary me-2" style={{ minWidth: '120px' }}>Receipt Value:</span>
                                         <span className="fw-bold fs-5" style={{ color: '#B22222' }}>
                                             {selectedEntry.currencyCode} {parseFloat(selectedEntry.bank_amount || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}
                                         </span>
@@ -1539,7 +1535,7 @@ const AddBankBook = () => {
                                             <tr>
                                                 <th>Invoice No.</th>
                                                 <th>Date</th>
-                                                <th className="text-end">Invoice Amount</th>
+                                                <th className="text-end">Invoice Value</th>
                                                 <th>Balance</th>
                                                 <th>Allocated</th>
                                             </tr>
@@ -1713,8 +1709,8 @@ const AddBankBook = () => {
                     </ModalBody>
                     <ModalFooter>
                         <Button color="secondary" onClick={() => setIsPrintModalOpen(false)}>Close</Button>
-                        <Button color="success" onClick={triggerDownload}><i className="bx bx-download me-1"></i> Download</Button>
-                        <Button color="info" onClick={triggerPrint}><i className="bx bx-printer me-1"></i> Print</Button>
+                        <button type="button" color="success" onClick={triggerDownload} title="Download" className="btn-icon"><i className="bx bx-download"></i></button>
+                        <button type="button" color="info" onClick={triggerPrint} title="Print" className="btn-icon"><i className="bx bx-printer"></i></button>
                     </ModalFooter>
                 </Modal>
 
@@ -1785,7 +1781,7 @@ const AddBankBook = () => {
                     </div>
 
                     <div className="mb-3">
-                        <Label className="small fw-bold">Combined Reference Description (Optional)</Label>
+                        <Label className="small fw-bold">Combined Reference Details (Optional)</Label>
                         <Input
                             type="text"
                             placeholder="e.g. Combined payment for..."
@@ -1815,9 +1811,7 @@ const AddBankBook = () => {
                 footer={
                     <div className="d-flex justify-content-end gap-2">
                         <Button color="secondary" outline onClick={() => setIsMessageModalOpen(false)}>Close</Button>
-                        <Button color="primary" onClick={handleSendMessage} disabled={!newMessage.trim()}>
-                            Send <i className="bx bx-send ms-1"></i>
-                        </Button>
+                        <button type="button" color="primary" onClick={handleSendMessage} disabled={!newMessage.trim()} title="Send" className="btn-icon"><i className="bx bx-send"></i></button>
                     </div>
                 }
             >

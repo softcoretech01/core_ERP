@@ -88,10 +88,9 @@ const ManageItemsRequest = () => {
         return ( 
             <div className="row align-items-center g-3 clear-spa"> 
                 <div className="col-12 col-lg-3">
-                    <Button className="btn btn-danger btn-label" onClick={clearFilter} outlined >
-                        <i className="mdi mdi-filter-off label-icon" />
-                        Clear
-                    </Button>
+                    <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
                 </div>
                 <div className="col-12 col-lg-3">
                     <input className="form-control" type="text" value={globalFilterValue} onChange={onGlobalFilterChange} placeholder="Keyword Search" />
@@ -225,9 +224,9 @@ const ManageItemsRequest = () => {
                                     </div>
                                 </div> 
                                 <div className="col-12 col-lg-4 text-end button-items">
-                                    <button type="button" className="btn btn-info"> <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search</button>                
-                                    <button type="button" className="btn btn-danger"><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel</button>                
-                                    <button type="button" className="btn btn-success" onClick={linkAddsupplier}><i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>New</button>
+                                    <button type="button" className="btn btn-info btn-icon" title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>                
+                                    <button type="button" className="btn btn-danger btn-icon" title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>                
+                                    <button type="button" className="btn btn-success btn-icon" onClick={linkAddsupplier} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                                 </div>
                             </div>
                         </Card>

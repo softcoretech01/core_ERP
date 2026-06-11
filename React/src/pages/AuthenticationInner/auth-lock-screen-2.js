@@ -15,7 +15,7 @@ import { Link } from "react-router-dom";
 export default class LockScreen2 extends Component {
   render() {
     //meta title
-    document.title="Lock Screen 2 | BTG Gas & Dashboard Template";
+    document.title="Lock Screen 2 | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div>
@@ -108,8 +108,7 @@ export default class LockScreen2 extends Component {
                                 </div>
 
                                 <div className="text-end">
-                                  <button
-                                    className="btn btn-primary w-md"
+                                  <button className="btn btn-primary w-md"
                                     type="submit"
                                   >
                                     {" "}

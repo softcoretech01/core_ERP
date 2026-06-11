@@ -59,7 +59,7 @@ class IconFontawesome extends Component {
 
   render() {
     //meta title
-    document.title = "Font Awesome | BTG Gas & Dashboard Template";
+    document.title = "Font Awesome | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

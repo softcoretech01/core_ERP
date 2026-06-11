@@ -155,7 +155,7 @@ class SidebarContent extends Component {
                 }
             }
 
-            // B. Inject Sales Item Wise & Sales Customer Wise
+            // B. Inject Sales Item Wise & Sales Client Wise
             const newReports = [
                 {
                     screenId: 99905,
@@ -166,8 +166,8 @@ class SidebarContent extends Component {
                 },
                 {
                     screenId: 99906,
-                    screenName: "Sales Customer Wise",
-                    url: "/sales-customer-wise",
+                    screenName: "Sales Client Wise",
+                    url: "/sales-client-wise",
                     icon: "bx bx-user",
                     module: []
                 },
@@ -203,8 +203,8 @@ class SidebarContent extends Component {
                 screen: [
                     {
                         screenId: 99901,
-                        screenName: "Verify Customer",
-                        url: "/verify-customer",
+                        screenName: "Verify Client",
+                        url: "/verify-client",
                         icon: "bx bx-file",
                         module: []
                     }
@@ -231,7 +231,7 @@ class SidebarContent extends Component {
                 "ProfitAndLossReport",
                 "Balance Sheet",
                 "Sales Item Wise",
-                "Sales Customer Wise",
+                "Sales Client Wise",
                 "Ledger Report"
             ];
 
@@ -365,8 +365,8 @@ class SidebarContent extends Component {
             },
             {
                 screenId: 99906,
-                screenName: "Sales Customer Wise",
-                url: "/sales-customer-wise",
+                screenName: "Sales Client Wise",
+                url: "/sales-client-wise",
                 icon: "bx bx-user",
                 module: []
             },
@@ -458,10 +458,10 @@ class SidebarContent extends Component {
                 { name: "Sales Commission", url: "/add-sales-commission", icon: "bx bx-money" }
             ];
         }
-        // Gas Master and Customer Master alone for user 160
+        // Gas Master and Client Master alone for user 160
         else if (currentUserId === 160) {
             masterItems = [
-                { name: "Customers", url: "/manage-customer", icon: "bx bx-user" },
+                { name: "Clients", url: "/manage-client", icon: "bx bx-user" },
                 { name: "Gas", url: "/manage-gas", icon: "bx bx-wind" }
             ];
         }
@@ -471,7 +471,7 @@ class SidebarContent extends Component {
                 { name: "Access Rights", url: "/access-rights", icon: "bx bx-user-voice" },
                 { name: "Country", url: "/country", icon: "bx bx-flag" },
                 { name: "Currency", url: "/currency", icon: "bx bx-money" },
-                { name: "Customers", url: "/manage-customer", icon: "bx bx-user" },
+                { name: "Clients", url: "/manage-client", icon: "bx bx-user" },
                 { name: "Departments", url: "/department", icon: "bx bx-building" },
                 { name: "Gas", url: "/manage-gas", icon: "bx bx-wind" },
                 { name: "Payment Methods", url: "/manage-payment-methods", icon: "bx bx-credit-card" },

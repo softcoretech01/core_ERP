@@ -147,7 +147,7 @@ const SalesReport = () => {
                     options={customers}
                     value={selectedCustomer}
                     onChange={setSelectedCustomer}
-                    placeholder="Select Customer"
+                    placeholder="Select Client"
                     isClearable
                   />
                 </Col>
@@ -179,9 +179,7 @@ const SalesReport = () => {
 
               {/* Buttons */}
               <Col md="6" className="d-flex gap-2 flex-wrap justify-content-end">
-              <Button color="primary" onClick={fetchReport}>
-    <i className="mdi mdi-magnify"></i> Search
-  </Button>
+              <button type="button" color="primary" onClick={fetchReport} title="Search" className="btn-icon"><i className="mdi mdi-magnify"></i></button>
   <Button
     color="danger"
     onClick={() => {
@@ -221,7 +219,7 @@ const SalesReport = () => {
             >
               {/* <Column field="SNo" header="S.No." /> */}
               <Column  hheaderClassName="center-header" field="Date" header="Date" />
-              <Column  hheaderClassName="center-header" field="CustomerName" header="Customer Name" />
+              <Column  hheaderClassName="center-header" field="CustomerName" header="Client Name" />
               <Column  hheaderClassName="center-header" field="Currency" header="Currency" />
               <Column  hheaderClassName="center-header" className="text-end" field="Qty" header="Qty"    body={(rowData) =>
                       rowData.Qty?.toLocaleString('en-US', {
@@ -241,7 +239,7 @@ const SalesReport = () => {
                           minimumFractionDigits: 2
                       })
                   }/>
-              <Column  hheaderClassName="center-header" className="text-end" field="PendingAmount" header="Pending Amount"    body={(rowData) =>
+              <Column  hheaderClassName="center-header" className="text-end" field="PendingAmount" header="Pending Value"    body={(rowData) =>
                       rowData.PendingAmount?.toLocaleString('en-US', {
                           style: 'decimal',
                           minimumFractionDigits: 2

@@ -508,33 +508,33 @@ const fakeBackend = () => {
           // Passing fake JSON data as response
           resolve([200, customerData])
         } else {
-          reject([400, "Cannot get customers data"])
+          reject([400, "Cannot get clients data"])
         }
       })
     })
   })
 
-  mock.onPost(url.ADD_NEW_CUSTOMER).reply(customer => {
+  mock.onPost(url.ADD_NEW_CUSTOMER).reply(client => {
     return new Promise((resolve, reject) => {
       setTimeout(() => {
-        if (customer && customer.data) {
+        if (client && client.data) {
           // Passing fake JSON data as response
-          resolve([200, customer.data])
+          resolve([200, client.data])
         } else {
-          reject([400, "Cannot add customer"])
+          reject([400, "Cannot add client"])
         }
       })
     })
   })
 
-  mock.onPut(url.UPDATE_CUSTOMER).reply(customer => {
+  mock.onPut(url.UPDATE_CUSTOMER).reply(client => {
     return new Promise((resolve, reject) => {
       setTimeout(() => {
-        if (customer && customer.data) {
+        if (client && client.data) {
           // Passing fake JSON data as response
-          resolve([200, customer.data])
+          resolve([200, client.data])
         } else {
-          reject([400, "Cannot update customer"])
+          reject([400, "Cannot update client"])
         }
       })
     })
@@ -545,9 +545,9 @@ const fakeBackend = () => {
       setTimeout(() => {
         if (config && config.headers) {
           // Passing fake JSON data as response
-          resolve([200, config.headers.customer])
+          resolve([200, config.headers.client])
         } else {
-          reject([400, "Cannot delete customer"])
+          reject([400, "Cannot delete client"])
         }
       })
     })

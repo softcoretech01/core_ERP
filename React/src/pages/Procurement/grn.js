@@ -264,9 +264,9 @@ const actionBodyTemplate2 = (rowData) => {
     return (
       <div className="row align-items-center g-3 clear-spa">
         <div className="col-12 col-lg-6">
-          <Button className="btn btn-danger btn-label" >
-            <i className="mdi mdi-filter-off label-icon" /> Clear
-          </Button>
+          <button type="button" className="btn btn-danger  btn-icon" title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
         </div>
         <div className="col-12 col-lg-3 text-end">
           <span className="me-4">
@@ -333,37 +333,24 @@ const actionBodyTemplate2 = (rowData) => {
                 className="col-12 col-lg-8 text-end"
               >
                 <div className="d-flex justify-content-end gap-2 align-items-center h-100">
-                  <button
-                    type="button"
-                    className="btn btn-info"
-                    onClick={handleSearch}
-                  >
-                    <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i>{" "}
-                    Search
+                  <button type="button"
+                    className="btn btn-info btn-icon"
+                    onClick={handleSearch} title="Search">
+                    <i className="bx bx-search-alt"></i>
                   </button>
-                  <button
-                    type="button"
-                    className="btn btn-danger"
-                    onClick={handleCancel}
-                  >
-                    <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>{" "}
-                    Cancel
+                  <button type="button"
+                    className="btn btn-danger btn-icon"
+                    onClick={handleCancel} title="Cancel">
+                    <i className="bx bx-window-close"></i>
                   </button>
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                  >
-                    {" "}
-                    <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i>{" "}
-                    Export
+                  <button type="button"
+                    className="btn btn-secondary btn-icon" title="Export">
+                    <i className="bx bx-export"></i>
                   </button>
-                  <button
-                    type="button"
-                    className="btn btn-success"
-                    onClick={linkAddGRN}
-                  >
-                    <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>{" "}
-                    New
+                  <button type="button"
+                    className="btn btn-success btn-icon"
+                    onClick={linkAddGRN} title="New">
+                    <i className="bx bx-plus"></i>
                   </button>
                 </div>
               </div>
@@ -421,7 +408,7 @@ const actionBodyTemplate2 = (rowData) => {
 
                 <Column
                   field="totalAmount"
-                  header="Total Amount"
+                  header="Total Value"
                   filter
                   style={{ minWidth: "140px" }}
                 />
@@ -464,7 +451,7 @@ const actionBodyTemplate2 = (rowData) => {
                 <textarea
                   className="form-control"
                   rows="2"
-                  placeholder="Remarks"
+                  placeholder="Notes"
                   value={remark}
                   onChange={e => setRemark(e.target.value)}
                 />

@@ -468,9 +468,9 @@ const PCBookReport = () => {
         return (
             <div className="row align-items-center g-3 clear-spa">
                 <div className="col-12 col-lg-9">
-                    <button type="button" className="btn btn-danger btn-label" onClick={clearFilter}>
-                        <i className="mdi mdi-filter-off label-icon" /> Clear
-                    </button>
+                    <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
                 </div>
                 <div className="col-12 col-lg-3">
                     <input
@@ -561,8 +561,7 @@ const PCBookReport = () => {
                                         />
                                     </Col>
                                     <Col md="auto" className="d-flex gap-1 ms-auto">
-                                        <button
-                                            type="button"
+                                        <button type="button"
                                             className="btn btn-info"
                                             onClick={fetchPCBook}
                                             disabled={loadingData}
@@ -570,23 +569,17 @@ const PCBookReport = () => {
                                             <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i>
                                             {loadingData ? "Loading..." : "Search"}
                                         </button>
-                                        <button
-                                            type="button"
-                                            className="btn btn-secondary"
+                                        <button type="button"
+                                            className="btn btn-secondary btn-icon"
                                             onClick={exportExcel}
-                                        >
-                                            <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i>
-                                            Export
-                                        </button>
-                                        <button
-                                            type="button"
+                                         title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
+                                        <button type="button"
                                             className="btn btn-primary"
                                             onClick={() => { setPrintFilter("expenses"); setPrintModalVisible(true); }}
                                         >
                                             Expenses Print
                                         </button>
-                                        <button
-                                            type="button"
+                                        <button type="button"
                                             className="btn btn-success"
                                             onClick={() => { setPrintFilter("transfer"); setPrintModalVisible(true); }}
                                         >
@@ -685,7 +678,7 @@ const PCBookReport = () => {
                                         />
                                         <Column
                                             field="description"
-                                            header="Description"
+                                            header="Details"
                                         />
                                         <Column
                                             field="debit"
@@ -711,7 +704,7 @@ const PCBookReport = () => {
                                         />
                                         <Column
                                             field="cumulativeAmount"
-                                            header="Cumulative Amount"
+                                            header="Cumulative Value"
                                             body={(r) => (
                                                 <span
                                                     className="fw-bold"
@@ -745,9 +738,7 @@ const PCBookReport = () => {
                             <button className="btn btn-secondary" style={{ minWidth: '100px' }} onClick={() => setPrintModalVisible(false)}>
                                 Close
                             </button>
-                            <button className="btn btn-primary" style={{ minWidth: '150px' }} onClick={handlePrintVoucher}>
-                                <i className="mdi mdi-printer me-1"></i> Confirm Print All
-                            </button>
+                            <button className="btn btn-primary btn-icon" style={{ minWidth: '150px' }} onClick={handlePrintVoucher} title="Confirm Print All"><i className="mdi mdi-printer"></i></button>
                         </div>
                     }
                 >
@@ -806,11 +797,11 @@ const PCBookReport = () => {
                                     <div className="v-metadata">
                                         <div className="v-meta-item"><span className="v-label">PC Date</span><span className="v-value">{format(new Date(items[0].expdate || items[0].ExpDate), "dd-MMM-yyyy")}</span></div>
                                         <div className="v-meta-item"><span className="v-label">Currency</span><span className="v-value">{selectedCurrency?.label || "IDR"}</span></div>
-                                        <div className="v-meta-item"><span className="v-label">Total Amount</span><span className="v-value">{fmtNum(items.reduce((s, i) => s + (parseFloat(i.amount || 0)), 0))}</span></div>
+                                        <div className="v-meta-item"><span className="v-label">Total Value</span><span className="v-value">{fmtNum(items.reduce((s, i) => s + (parseFloat(i.amount || 0)), 0))}</span></div>
                                     </div>
                                     <table className="v-table">
                                         <thead>
-                                            <tr><th>S.no</th><th className="nowrap">PC Date</th>{printFilter !== "transfer" && <><th>Expense Category</th><th>Expense Type</th></>}<th>Description</th><th>Whom</th><th style={{ textAlign: 'right' }}>Amount</th></tr>
+                                            <tr><th>S.no</th><th className="nowrap">PC Date</th>{printFilter !== "transfer" && <><th>Expense Group</th><th>Expense Type</th></>}<th>Details</th><th>Whom</th><th style={{ textAlign: 'right' }}>Value</th></tr>
                                         </thead>
                                         <tbody>
                                             {items.map((it, idx) => (
@@ -874,15 +865,15 @@ const PCBookReport = () => {
                                 >
                                     <Column header="#" body={() => 1} style={{ width: '50px' }} />
                                     <Column header="Expense Type" body={() => typeMap[selectedPcDetail.expense_type_id] || selectedPcDetail.expense_type || "-"} />
-                                    <Column header="Description" body={(r) => r.ExpenseDescription || r.expensedescription || r.description || "-"} />
+                                    <Column header="Details" body={(r) => r.ExpenseDescription || r.expensedescription || r.description || "-"} />
                                     <Column header="Whom" body={(r) => r.Whom || r.whom || "-"} />
                                     <Column
-                                        header="Amount"
+                                        header="Value"
                                         className="text-end"
                                         body={(r) => fmtNum(r.Amount || r.amount)}
                                     />
                                     <Column
-                                        header="Amount (IDR)"
+                                        header="Value (IDR)"
                                         className="text-end"
                                         body={(r) => fmtNum(r.AmountIDR || r.amountidr)}
                                         headerStyle={{ whiteSpace: "nowrap" }}
@@ -894,8 +885,7 @@ const PCBookReport = () => {
                                 <div className="mt-4 pt-3 border-top">
                                     <Label className="fw-bold text-muted mb-1">Attachment:</Label>
                                     <div>
-                                        <button
-                                            className="btn btn-link p-0 text-decoration-underline"
+                                        <button className="btn btn-link p-0 text-decoration-underline"
                                             onClick={() => handleDownloadAttachment(selectedPcDetail.filepath, selectedPcDetail.filename)}
                                         >
                                             <i className="bx bx-paperclip me-1"></i> {selectedPcDetail.filename || "Download Attachment"}
@@ -933,7 +923,7 @@ const PCBookReport = () => {
                             `}</style>
 
                             <div className="claim-grid shadow-sm">
-                                <div className="claim-item"><div className="claim-label">Category:</div><div className="claim-value">{selectedClaimDetail.header?.claimcategory || selectedClaimDetail.claimcategory || "-"}</div></div>
+                                <div className="claim-item"><div className="claim-label">Group:</div><div className="claim-value">{selectedClaimDetail.header?.claimcategory || selectedClaimDetail.claimcategory || "-"}</div></div>
                                 <div className="claim-item"><div className="claim-label">Application Date:</div><div className="claim-value">{selectedClaimDetail.header?.ApplicationDatevw || selectedClaimDetail.ApplicationDatevw || selectedClaimDetail.header?.ApplicationDate || selectedClaimDetail.ApplicationDate || "-"}</div></div>
                                 <div className="claim-item"><div className="claim-label">Application No:</div><div className="claim-value">{selectedClaimDetail.header?.ApplicationNo || selectedClaimDetail.header?.claimno || selectedClaimDetail.ApplicationNo || selectedClaimDetail.claimno || "-"}</div></div>
 
@@ -942,7 +932,7 @@ const PCBookReport = () => {
                                 <div className="claim-item"><div className="claim-label">HOD:</div><div className="claim-value">{selectedClaimDetail.header?.HOD_Name || selectedClaimDetail.HOD_Name || "-"}</div></div>
 
                                 <div className="claim-item"><div className="claim-label">Currency:</div><div className="claim-value">{selectedClaimDetail.header?.transactioncurrency || selectedClaimDetail.transactioncurrency || "-"}</div></div>
-                                <div className="claim-item"><div className="claim-label fw-bold">Amount (TC):</div><div className="claim-value fw-bold text-primary">{fmtNum(selectedClaimDetail.header?.ClaimAmountInTC || selectedClaimDetail.ClaimAmountInTC || selectedClaimDetail.header?.TotalAmountInIDR || selectedClaimDetail.TotalAmountInIDR)}</div></div>
+                                <div className="claim-item"><div className="claim-label fw-bold">Value (TC):</div><div className="claim-value fw-bold text-primary">{fmtNum(selectedClaimDetail.header?.ClaimAmountInTC || selectedClaimDetail.ClaimAmountInTC || selectedClaimDetail.header?.TotalAmountInIDR || selectedClaimDetail.TotalAmountInIDR)}</div></div>
                             </div>
 
                             <div className="table-responsive">
@@ -954,12 +944,12 @@ const PCBookReport = () => {
                                 >
                                     <Column header="#" body={(_, { rowIndex }) => rowIndex + 1} style={{ width: '50px' }} />
                                     <Column field="claimtype" header="Claim Type" />
-                                    <Column field="PaymentDescription" header="Description" />
+                                    <Column field="PaymentDescription" header="Details" />
                                     <Column field="ExpenseDatevw" header="Expense Date" className="text-center" />
                                     <Column field="Purpose" header="Purpose" />
                                     <Column
                                         field="TotalAmount"
-                                        header="Amount"
+                                        header="Value"
                                         className="text-end"
                                         body={(r) => fmtNum(r.TotalAmount)}
                                         headerStyle={{ whiteSpace: "nowrap" }}

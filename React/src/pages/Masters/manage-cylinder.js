@@ -121,10 +121,9 @@ const ManageCylinder = () => {
     const renderHeader = () => (
         <div className="row align-items-center g-3 clear-spa">
             <div className="col-12 col-lg-3">
-                <Button className="btn btn-danger btn-label" onClick={clearFilter} outlined >
-                    <i className="mdi mdi-filter-off label-icon" />
-                    Clear
-                </Button>
+                <button type="button" className="btn btn-danger btn-icon" onClick={clearFilter} title="Clear Filter">
+                    <i className="mdi mdi-filter-off" />
+                </button>
             </div>
             <div className="col-12 col-lg-3">
                 <input className="form-control" type="text" value={globalFilterValue} onChange={onGlobalFilterChange} placeholder="Keyword Search" />
@@ -313,7 +312,7 @@ const ManageCylinder = () => {
                                             <label className="form-label mb-0">From</label>
                                         </div>
                                         <div className="col-8">
-                                            <FormGroup>
+                                            <FormGroup className="mb-0">
                                                 <InputGroup>
                                                     <Flatpickr
                                                         className="form-control d-block"
@@ -337,7 +336,7 @@ const ManageCylinder = () => {
                                             <label className="form-label mb-0">To</label>
                                         </div>
                                         <div className="col-8">
-                                            <FormGroup>
+                                            <FormGroup className="mb-0">
                                                 <InputGroup>
                                                     <Flatpickr
                                                         className="form-control d-block"
@@ -356,8 +355,9 @@ const ManageCylinder = () => {
                                     </div>
                                 </div>
                                 <div className="col-12 col-lg-4 text-end button-items">
-                                    <StrapButton
-                                        className="btn btn-info"
+                                    <button type="button"
+                                        className="btn btn-info btn-icon"
+                                        title="Search"
                                         onClick={async () => {
                                             const from = fromDate.length ? fromDate[0].toISOString().split('T')[0] : "";
                                             const to = toDate.length ? toDate[0].toISOString().split('T')[0] : "";
@@ -369,15 +369,15 @@ const ManageCylinder = () => {
                                             }
                                         }}
                                     >
-                                        <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search
-                                    </StrapButton>
+                                        <i className="bx bx-search-alt"></i>
+                                    </button>
 
-                                    <StrapButton className="btn btn-danger" onClick={handleCancel}>
-                                        <i className="bx bx-window-close label-icon font-size-14 align-middle me-2" ></i>Cancel
-                                    </StrapButton>
-                                    <StrapButton className="btn btn-success" onClick={linkAddCylinder}>
-                                        <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i> New
-                                    </StrapButton>
+                                    <button type="button" className="btn btn-danger btn-icon" title="Cancel" onClick={handleCancel}>
+                                        <i className="bx bx-window-close"></i>
+                                    </button>
+                                    <button type="button" className="btn btn-success btn-icon" title="New" onClick={linkAddCylinder}>
+                                        <i className="bx bx-plus"></i>
+                                    </button>
                                 </div>
                             </div>
                         </Card>

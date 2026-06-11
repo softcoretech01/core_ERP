@@ -12,7 +12,7 @@ class TopCities extends Component {
       <React.Fragment>
         <Card>
           <CardBody>
-            <CardTitle className="mb-4 h4">Top Cities Selling Product</CardTitle>
+            <CardTitle className="mb-4 h4">Top Cities Selling Item</CardTitle>
             <div className="text-center">
               <div className="mb-4">
                 <i className="bx bx-map-pin text-primary display-4" style={{ lineHeight: '1' }} />

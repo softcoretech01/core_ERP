@@ -1059,7 +1059,7 @@ const Addcontacts = () => {
         <React.Fragment>
             <div className="page-content">
                 <Container fluid>
-                    <Breadcrumbs title="Masters" breadcrumbItem="Customer" />
+                    <Breadcrumbs title="Masters" breadcrumbItem="Client" />
                     <Row>
                         <Col xl="12">
                             <div className="wizard clearfix">
@@ -1121,18 +1121,11 @@ const Addcontacts = () => {
                                                         <div className="row align-items-center g-3 justify-content-end">
 
                                                             <div className="col-12 col-lg-4 col-md-4 col-sm-4 button-items">
-                                                                <button
-                                                                    type="button"
-                                                                    className="btn btn-danger fa-pull-right"
+                                                                <button type="button"
+                                                                    className="btn btn-danger fa-pull-right btn-icon"
                                                                     onClick={handleCancelCustomer}
-                                                                >
-                                                                    <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>
-                                                                    Cancel
-                                                                </button>
-                                                                <button type="submit" className="btn btn-info fa-pull-right">
-                                                                    <i className="bx bx-comment-check label-icon font-size-16 align-middle me-2"></i>
-                                                                    Save
-                                                                </button>
+                                                                 title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                                                <button type="submit" className="btn btn-info fa-pull-right btn-icon" title="Save"><i className="bx bx-comment-check label-icon font-size-16 align-middle"></i></button>
                                                             </div>
                                                         </div>
 
@@ -1328,13 +1321,13 @@ const Addcontacts = () => {
                                                                     <ErrorMessage name="btgcontactname" component="div" className="invalid-feedback" />
                                                                 </FormGroup>
                                                                 <FormGroup>
-                                                                    <Label htmlFor="remarks">Remarks</Label>
+                                                                    <Label htmlFor="remarks">Notes</Label>
                                                                     <Field
                                                                         as="textarea"
                                                                         id="remarks"
                                                                         name="remarks"
                                                                         rows="5"
-                                                                        placeholder="Remarks"
+                                                                        placeholder="Notes"
                                                                         className={`form-control ${errors.remarks && touched.remarks ? "is-invalid" : ""
                                                                             }`}
                                                                     />
@@ -1346,7 +1339,7 @@ const Addcontacts = () => {
                                                                 </FormGroup>
                                                                 <FormGroup>
                                                                     <Label htmlFor="" className="form-label">
-                                                                        Customer Order Review Form
+                                                                        Client Order Review Form
                                                                     </Label>
 
                                                                     <input
@@ -1473,8 +1466,7 @@ const Addcontacts = () => {
                                                                     {fileupload && typeof fileupload === "object" && (
                                                                         <div className="mt-2 text-success">
                                                                             {/* Selected file: <strong>{fileupload.name}</strong> */}
-                                                                            <button
-                                                                                type="button"
+                                                                            <button type="button"
                                                                                 className="btn  btn-outline-danger "
                                                                                 onClick={handleCancelFile}
                                                                             >
@@ -1523,8 +1515,7 @@ const Addcontacts = () => {
                                                         <div className="row align-items-center g-3 justify-content-end">
                                                             <div className="row align-items-center g-3 justify-content-end">
                                                                 <div className="col-12 col-lg-3 col-md-3 col-sm-3 button-items">
-                                                                    <button
-                                                                        type="submit"
+                                                                    <button type="submit"
                                                                         className="btn btn-info ms-2"
                                                                         onClick={() =>
                                                                             setSubmitAction(isContactEditing ? "update" : "save")
@@ -1535,16 +1526,14 @@ const Addcontacts = () => {
                                                                     </button>
 
                                                                     {isContactEditing && (
-                                                                        <button
-                                                                            type="button"
+                                                                        <button type="button"
                                                                             className="btn btn-secondary ms-2"
                                                                             onClick={() => resetUpdatedForm(resetForm)}>
                                                                             <i className="bx bx-eraser "></i>
                                                                             Clear
                                                                         </button>
                                                                     )}
-                                                                    <button
-                                                                        type="button"
+                                                                    <button type="button"
                                                                         className="btn btn-danger"
                                                                         onClick={() => handleContactCancel()}>
                                                                         <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>
@@ -1708,8 +1697,7 @@ const Addcontacts = () => {
                                                             {/* Buttons Section */}
                                                             <div className="col-12 col-md-4 text-md-end text-start" style={{ marginLeft: '66%' }}>
                                                                 <div className="d-flex flex-wrap justify-content-md-end justify-content-start gap-2">
-                                                                    <button
-                                                                        type="submit"
+                                                                    <button type="submit"
                                                                         className="btn btn-info"
                                                                         onClick={() => setAddressSubmitAction(isaddressEditing ? "update" : "save")}
                                                                     >
@@ -1718,8 +1706,7 @@ const Addcontacts = () => {
                                                                     </button>
 
                                                                     {isaddressEditing && (
-                                                                        <button
-                                                                            type="button"
+                                                                        <button type="button"
                                                                             className="btn btn-secondary"
                                                                             onClick={() => resetUpdatedAddressForm(setFieldValue)}
 
@@ -1728,8 +1715,7 @@ const Addcontacts = () => {
                                                                         </button>
 
                                                                     )}
-                                                                    <button
-                                                                        type="button"
+                                                                    <button type="button"
                                                                         className="btn btn-danger"
                                                                         onClick={() => handleAddressCancel()}
 

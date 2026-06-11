@@ -875,7 +875,7 @@ word-break: break-word;
 </div>
       <table class="info-table">
         <tr>
-          <td class="label">Category Type</td><td>${detail.header?.claimcategory || ''}</td>
+          <td class="label">Group Type</td><td>${detail.header?.claimcategory || ''}</td>
           <td class="label">Application Date</td><td>${detail.header?.ApplicationDatevw || ''}</td>
         </tr>
         <tr>
@@ -922,8 +922,8 @@ word-break: break-word;
           <tr>
             <th>#</th>
             <th>Claim Type</th>
-            <th>Description</th>
-            <th>Amount</th>
+            <th>Details</th>
+            <th>Value</th>
             <th>Expense Date</th>
             <th>Purpose</th>
           </tr>
@@ -935,7 +935,7 @@ word-break: break-word;
     `;
 
     const remarksSection = `
-      <div class="section-title">Remarks</div>
+      <div class="section-title">Notes</div>
       <div class="remarks-box">
         ${detail.header?.Remarks || ''}
       </div>
@@ -1280,12 +1280,8 @@ word-break: break-word;
 
                 <div className="text-end button-items">
                   {/* onClick={handleConvertToPPP } */}
-                  <button type="button" className="btn btn-primary" onClick={handleConvertClick} >
-                    <i className="bx bx-plus-circle label-icon font-size-16 align-middle me-2"></i> Convert To PPP
-                  </button>
-                  {/* <button type="button" className="btn btn-warning">
-    <i className="bx bx-chat label-icon font-size-16 align-middle me-2"></i> Discuss
-  </button> */}
+                  <button type="button" className="btn btn-primary btn-icon" onClick={handleConvertClick}  title="Convert To PPP"><i className="bx bx-plus-circle label-icon font-size-16 align-middle"></i></button>
+                  {/* <button type="button" className="btn btn-warning btn-icon" title="Discuss"><i className="bx bx-chat label-icon font-size-16 align-middle"></i></button> */}
                   <button type="button" className="btn btn-danger" onClick={() => {
 
                     setConvertFromDate(null);
@@ -1309,13 +1305,9 @@ word-break: break-word;
                   }}>
                     <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i> Cancel
                   </button>
-                  <button type="button" className="btn btn-secondary">
-                    <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i> Export
-                  </button>
+                  <button type="button" className="btn btn-secondary btn-icon" title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
 
-                  <button type="button" data-access="print" className="btn btn-primary">
-                    <i className="bx bx-printer label-icon font-size-16 align-middle me-2"></i> Print
-                  </button>
+                  <button type="button" data-access="print" className="btn btn-primary btn-icon" title="Print"><i className="bx bx-printer label-icon font-size-16 align-middle"></i></button>
                 </div>
               </Col>
             </Row>
@@ -1437,22 +1429,22 @@ word-break: break-word;
                   <Column field="TaxPerc" header="Tax %" />
                 )}
                 {access.canViewRate && (
-                  <Column field="TaxValue" header="Tax Amount" body={(row) => row.TaxValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
+                  <Column field="TaxValue" header="Tax Value" body={(row) => row.TaxValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
                 )}
                 {access.canViewRate && (
                   <Column field="vatPerc" header="VAT %" />
                 )}
                 {access.canViewRate && (
-                  <Column field="vatValue" header="VAT Amount" body={(row) => row.vatValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
+                  <Column field="vatValue" header="VAT Value" body={(row) => row.vatValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
                 )}
                 {access.canViewRate && (
-                  <Column field="NetTotal" header="Total Amount" body={(row) => row.NetTotal?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
+                  <Column field="NetTotal" header="Total Value" body={(row) => row.NetTotal?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
                 )}
               </DataTable>
 
               <Row className="mt-3">
                 <Col>
-                  <Label>PM Remarks</Label>
+                  <Label>PM Notes</Label>
                   <Card className="p-2 bg-light border">
                     <div style={{ whiteSpace: "pre-wrap" }}>
                       {selectedPRDetail.Header?.Memoremarks || "No pm remarks"}
@@ -1463,7 +1455,7 @@ word-break: break-word;
 
               <Row className="mt-3">
                 <Col>
-                  <Label>Remarks</Label>
+                  <Label>Notes</Label>
                   <Card className="p-2 bg-light border">
                     <div style={{ whiteSpace: "pre-wrap" }}>
                       {selectedPRDetail.Header?.Remarks || "No remarks"}
@@ -1542,8 +1534,7 @@ word-break: break-word;
 
             <Col md="4">
               <div className="d-flex justify-content-end align-items-end h-100">
-                <button
-                  type="button"
+                <button type="button"
                   data-access="save"
                   className="btn btn-success me-2"
                   onClick={() => handleConvertSubmit(0)}
@@ -1552,8 +1543,7 @@ word-break: break-word;
                   Save
                 </button>
 
-                <button
-                  type="button"
+                <button type="button"
                   data-access="save"
                   className="btn btn-primary me-2"
                   onClick={() => handleConvertSubmit(1)}
@@ -1563,8 +1553,7 @@ word-break: break-word;
                 </button>
 
 
-                <button
-                  type="button"
+                <button type="button"
                   className="btn btn-danger"
                   onClick={() => setConvertModalVisible(false)}
                 >
@@ -1685,7 +1674,7 @@ word-break: break-word;
                 <table className="table table-sm table-bordered align-middle mb-2">
                   <thead>
                     <tr className="table-secondary">
-                      <th>Category</th>
+                      <th>Group</th>
                       {currencies.map(curr => (
                         <th key={curr} className="text-center">{curr}</th>
                       ))}
@@ -1819,8 +1808,7 @@ word-break: break-word;
 
                     <div className="d-flex justify-content-end align-items-end h-100">
 
-                      <button
-                        type="button"
+                      <button type="button"
                         className="btn btn-primary me-2"
                         onClick={() => setConvertModalVisible(false)}
                       >
@@ -1828,15 +1816,11 @@ word-break: break-word;
                         Add
                       </button>
 
-                      <button
-                        type="button"
-                        className="btn btn-danger me-2"
+                      <button type="button"
+                        className="btn btn-danger me-2 btn-icon"
                         onClick={handleRemoveSelectedRows}
 
-                      >
-                        <i className="bx bx-trash label-icon font-size-16 align-middle me-2"></i>
-                        Remove
-                      </button>
+                       title="Remove"><i className="bx bx-trash label-icon font-size-16 align-middle"></i></button>
                     </div>
                   </Col>
                 </Row>
@@ -1855,7 +1839,7 @@ word-break: break-word;
                   <Column sortable field="name" header="Name" />
                   <Column sortable field="type" header="Type" />
                   {access.canViewRate && (
-                    <Column sortable field="amount" header="Amount"
+                    <Column sortable field="amount" header="Value"
                       body={(rowData) =>
                         rowData.amount?.toLocaleString('en-US', {
                           style: 'decimal',
@@ -1883,8 +1867,7 @@ word-break: break-word;
 
         <ModalFooter>
 
-          <button
-            type="button"
+          <button type="button"
             data-access="save"
             className="btn btn-success me-2"
             onClick={() => handleConvertSubmit(0)}
@@ -1893,8 +1876,7 @@ word-break: break-word;
             Save
           </button>
 
-          <button
-            type="button"
+          <button type="button"
             data-access="save"
             className="btn btn-primary me-2"
             onClick={() => handleConvertSubmit(1)}
@@ -1979,7 +1961,7 @@ word-break: break-word;
             <Column headerStyle={{ textAlign: 'center' }} field="name" header="Applicant Name" />
             <Column headerStyle={{ textAlign: 'center' }} field="dept" header="Applicant Department" />
             {access.canViewRate && (
-              <Column headerStyle={{ textAlign: 'center' }} field="amount" header="Claim Amount in TC"
+              <Column headerStyle={{ textAlign: 'center' }} field="amount" header="Claim Value in TC"
 
                 body={(rowData) =>
                   rowData.amount?.toLocaleString('en-US', {
@@ -2002,7 +1984,7 @@ word-break: break-word;
               header="Director"
               body={(r) => <ApproverIndicator approved={r.approvedtwo} discussed={r.discussedtwo} />}
             />
-            {/* <Column header="Remarks"        body={(rowData) => rowData.comment }      /> */}
+            {/* <Column header="Notes"        body={(rowData) => rowData.comment }      /> */}
           </DataTable>
         </ModalBody>
         <ModalFooter>
@@ -2028,8 +2010,7 @@ word-break: break-word;
                   ["HOD", selectedDetail.header?.HOD_Name],
                   ["Trans Currency ", selectedDetail.header?.transactioncurrency],
                   ["Attachment ", selectedDetail.header?.AttachmentName ? (
-                    <button
-                      type="button"
+                    <button type="button"
                       className="btn d-flex align-items-center justify-content-between"
                       onClick={handleDownloadFile}
                       key="attachment"
@@ -2109,9 +2090,9 @@ word-break: break-word;
                   />
                 )}
                 <Column headerStyle={{ textAlign: 'center' }} field="claimtype" header="Claim Type" />
-                <Column headerStyle={{ textAlign: 'center' }} field="PaymentDescription" header="Claim & Payment Description" />
+                <Column headerStyle={{ textAlign: 'center' }} field="PaymentDescription" header="Claim & Payment Details" />
                 {access.canViewRate && (
-                  <Column style={{ textAlign: "right" }} field="TotalAmount" header="Amount"
+                  <Column style={{ textAlign: "right" }} field="TotalAmount" header="Value"
                     body={(rowData) =>
                       rowData.TotalAmount?.toLocaleString('en-US', {
                         style: 'decimal',
@@ -2125,7 +2106,7 @@ word-break: break-word;
 
               <Row className="mt-3">
                 <Col>
-                  <Label>Remarks</Label>
+                  <Label>Notes</Label>
                   <Input type="textarea" rows="2" disabled value={selectedDetail.header?.Remarks} />
                 </Col>
               </Row>
@@ -2202,8 +2183,7 @@ word-break: break-word;
           )}
         </ModalBody>
         <ModalFooter>
-          <button
-            type="button"
+          <button type="button"
             data-access="print"
             className="btn btn-primary"
             onClick={() => handleDetailsPrint()}
@@ -2436,7 +2416,7 @@ const ApprovalTable = ({
       <div className="row align-items-center g-3 clear-spa">
         <div className="col-12 col-lg-6">
           <Button
-            className="btn btn-danger btn-label"
+            className="btn btn-danger "
             onClick={() => {
               setFilters({
                 global: {
@@ -2563,7 +2543,7 @@ const ApprovalTable = ({
       <Column field="name" header="Applicant Name" filter />
       <Column field="dept" header="Applicant Department" filter />
       {access.canViewRate && (
-        <Column field="amount" header="Claim Amount in TC"
+        <Column field="amount" header="Claim Value in TC"
           body={(rowData) =>
             rowData.amount?.toLocaleString('en-US', {
               style: 'decimal',

@@ -1285,7 +1285,7 @@ const TransportPlanner = () => {
       <div className="row align-items-center g-3 clear-spa">
         <div className="col-12 col-lg-6">
           <Button
-            className="btn btn-danger btn-label"
+            className="btn btn-danger "
             onClick={() => {
               setGlobalFilter("");
               cancelFilter();
@@ -1637,7 +1637,7 @@ const TransportPlanner = () => {
                   }}
                 >
                   <option value="">Select</option>
-                  <option value="customer">Customer</option>
+                  <option value="customer">Client</option>
                   <option value="gasCode">Gas Code</option>
                 </Input>
               </Col>
@@ -1645,7 +1645,7 @@ const TransportPlanner = () => {
               <Col lg="1" md="6">
                 <Label for="Search_Value">
                   {searchBy === "customer"
-                    ? "Customer"
+                    ? "Client"
                     : searchBy === "gasCode"
                       ? "Gas Code"
                       : ""}
@@ -1673,8 +1673,7 @@ const TransportPlanner = () => {
               <Col lg={searchBy === "" ? 8 : 6} md="6">
                 <div className="text-end button-items">
 
-                  <button
-                    type="button"
+                  <button type="button"
                     className="btn btn-info"
                     onClick={() => {
                       debugger
@@ -1688,13 +1687,9 @@ const TransportPlanner = () => {
                   </button>
 
 
-                  <button type="button" className="btn btn-danger">
-                    <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>
-                    Cancel
-                  </button>
+                  <button type="button" className="btn btn-danger btn-icon" title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
 
-                  <button
-                    type="button"
+                  <button type="button"
                     className="btn btn-secondary"
                     onClick={() => exportToExcel(filteredOrders)}
                   >
@@ -1702,17 +1697,13 @@ const TransportPlanner = () => {
                     Export
                   </button>
 
-                  <Button
-                    type="button"
-                    className="btn btn-info"
+                  <button type="button"
+                    
+                    className="btn btn-info btn-icon"
                     onClick={handlePrint}
-                  >
-                    <i className="bx bx-printer label-icon font-size-16 align-middle me-2"></i>
-                    Print
-                  </Button>
+                   title="Print"><i className="bx bx-printer label-icon font-size-16 align-middle"></i></button>
 
-                  <button
-                    type="button"
+                  <button type="button"
                     onClick={handleConvertToPDLClick}
                     className="btn btn-success"
                   >
@@ -1781,10 +1772,9 @@ const TransportPlanner = () => {
 
 
                 <div className={`col-12 ${selectedFilterType ? 'col-lg-6' : 'col-lg-9'} d-flex justify-content-end flex-wrap gap-2`} >
-                  <button type="button" className="btn btn-info" onClick={searchData}> <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search</button>
-                  <button type="button" className="btn btn-danger" onClick={cancelFilter}><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel</button>
-                  <button
-                    type="button"
+                  <button type="button" className="btn btn-info btn-icon" onClick={searchData} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                  <button type="button" className="btn btn-danger btn-icon" onClick={cancelFilter} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                  <button type="button"
                     className="btn btn-secondary"
                     onClick={() => exportToExcel(filteredOrders)}
                   >
@@ -1792,17 +1782,13 @@ const TransportPlanner = () => {
                     Export
                   </button>
 
-                  <Button
-                    type="button"
-                    className="btn btn-info"
+                  <button type="button"
+                    
+                    className="btn btn-info btn-icon"
                     onClick={handlePrint}
-                  >
-                    <i className="bx bx-printer label-icon font-size-16 align-middle me-2"></i>
-                    Print
-                  </Button>
+                   title="Print"><i className="bx bx-printer label-icon font-size-16 align-middle"></i></button>
 
-                  <button
-                    type="button"
+                  <button type="button"
                     onClick={handleConvertToPDLClick}
                     className="btn btn-success"
                   >
@@ -1867,9 +1853,9 @@ const TransportPlanner = () => {
                   <Column
                     headerStyle={{ textAlign: 'center' }}
                     field="customer"
-                    header="Customer"
+                    header="Client"
                     filter
-                    filterPlaceholder="Search by Customer"
+                    filterPlaceholder="Search by Client"
                     style={{ width: '8%' }}
                   />
                   <Column
@@ -1883,9 +1869,9 @@ const TransportPlanner = () => {
                   <Column
                     headerStyle={{ textAlign: 'center' }}
                     field="gasDescription"
-                    header="Gas Description"
+                    header="Gas Details"
                     filter
-                    filterPlaceholder="Search by Gas Description"
+                    filterPlaceholder="Search by Gas Details"
                     style={{ width: '10%' }}
                   />
                   <Column
@@ -2002,7 +1988,7 @@ const TransportPlanner = () => {
                 <Col md={6}>
                   <p><strong>SO Type:</strong> {selectedSO.soType || "N/A"}</p>
                   <p><strong>SO Date:</strong> {selectedSO.soDate || "N/A"}</p>
-                  <p><strong>Customer:</strong> {selectedSO.customer || "N/A"}</p>
+                  <p><strong>Client:</strong> {selectedSO.customer || "N/A"}</p>
                   <p><strong>Phone No:</strong> {selectedSO.phone || "N/A"}</p>
                 </Col>
                 <Col md={6}>
@@ -2020,7 +2006,7 @@ const TransportPlanner = () => {
                     <th>SQ No.</th>
                     <th>PO Number</th>
                     <th>Gas Code</th>
-                    <th>Gas Description</th>
+                    <th>Gas Details</th>
                     <th>Volume</th>
                     <th>Pressure</th>
                     <th>SO Qty</th>
@@ -2065,9 +2051,9 @@ const TransportPlanner = () => {
               <tr>
                 <th>SO No</th>
                 <th>SO Date</th>
-                <th>Customer</th>
+                <th>Client</th>
                 <th>Gas Code</th>
-                <th>Gas Description</th>
+                <th>Gas Details</th>
                 <th>SO Qty</th>
                 <th>Pending Qty</th>
                 <th>Planned Qty</th>
@@ -2122,7 +2108,7 @@ const TransportPlanner = () => {
                 <thead>
                   <tr>
                     <th className="text-center">SO No.</th>
-                    <th className="text-center">Customer</th>
+                    <th className="text-center">Client</th>
                     <th className="text-center">Gas Name</th>
 
                     <th className="text-center">Plan Qty</th>

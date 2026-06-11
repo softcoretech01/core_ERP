@@ -10,7 +10,7 @@ export default class EmailVerification extends Component {
   render() {
     //meta title
     document.title =
-      "Email Verification | BTG Gas & Dashboard Template";
+      "Email Verification | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="account-pages my-5 pt-sm-5">
@@ -32,7 +32,7 @@ export default class EmailVerification extends Component {
                       className="auth-logo-light mx-auto"
                     />
                   </Link>
-                  <p className="mt-3">React Admin & Dashboard Template</p>
+                  <p className="mt-3">React Admin & Overview Template</p>
                 </div>
               </Col>
             </Row>

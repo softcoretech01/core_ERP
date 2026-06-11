@@ -83,7 +83,7 @@ class ProjectsCreate extends Component {
 
     //meta title
     document.title =
-      "Create New | BTG Gas & Dashboard Template";
+      "Create New | BTG Gas & Overview Template";
 
     const project = this.state.project;
 
@@ -157,7 +157,7 @@ class ProjectsCreate extends Component {
                                 htmlFor="projectdesc"
                                 className="col-form-label col-lg-2"
                               >
-                                Project Description
+                                Project Details
                               </Label>
                               <Col lg="10">
                                 <Field

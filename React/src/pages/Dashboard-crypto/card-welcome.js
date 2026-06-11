@@ -14,7 +14,7 @@ class CardWelcome extends Component {
               <Col lg="9" sm="8">
                 <div className="p-4">
                   <h5 className="text-primary">Welcome Back !</h5>
-                  <p>Skote Crypto Dashboard</p>
+                  <p>Skote Crypto Overview</p>
 
                   <div className="text-muted">
                     <p className="mb-1">

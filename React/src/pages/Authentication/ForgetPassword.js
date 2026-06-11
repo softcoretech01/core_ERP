@@ -113,8 +113,7 @@ class ForgetPasswordPage extends Component {
                               />
                             </div>
                             <div className="text-end">
-                              <button
-                                className="btn btn-primary w-md"
+                              <button className="btn btn-primary w-md"
                                 type="submit"
                               >
                                 Reset
@@ -130,7 +129,7 @@ class ForgetPasswordPage extends Component {
                   <p>
                     Go back to{" "}
                     <Link to="login" className="fw-medium text-primary">
-                      Login
+                      Sign In
                     </Link>{" "}
                   </p>
                   <p>

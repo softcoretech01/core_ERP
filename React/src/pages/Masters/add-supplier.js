@@ -396,21 +396,16 @@ const AddSupplier = () => {
                                         <div className="row align-items-center g-3 justify-content-end mb-3">
                                             <div className="col-md-12 button-items d-flex gap-2 justify-content-end">
 
-                                            <button
-                                                type="submit"
+                                            <button type="submit"
                                                 className="btn btn-info"                                                
                                             >
                                                 <i className="bx bx-comment-check label-icon font-size-16 align-middle me-2" ></i>{isEditMode ? "Update" : "Save"}
 
                                             </button>
-                                            <button
-                                                type="button"
-                                                className="btn btn-danger"
+                                            <button type="button"
+                                                className="btn btn-danger btn-icon"
                                                 onClick={handleCancel}
-                                            >
-                                                <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>
-                                                Close
-                                            </button>
+                                             title="Close"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
 
                                             </div>
                                         </div>
@@ -463,11 +458,11 @@ const AddSupplier = () => {
                                         {/* Supplier Category */}
                                         <Col md="4">
                                         <FormGroup>
-                                            <Label htmlFor="supplierCategory">Supplier Category <span className="text-danger">*</span></Label>
+                                            <Label htmlFor="supplierCategory">Supplier Group <span className="text-danger">*</span></Label>
                                             <Select
                                                 name="supplierCategory"
                                                 options={categories}
-                                                placeholder="Select Category"
+                                                placeholder="Select Group"
                                                 isClearable
                                                 value={categories.find(option => option.value === values.supplierCategory)} // for controlled value
                                                 onChange={(selectedOption) => {

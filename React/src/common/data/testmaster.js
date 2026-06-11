@@ -154,7 +154,7 @@ export const SaveTab2GetById = async (customerId, branchId = 1) => {
 
             return response.data;
         } else {
-            throw new Error(response?.message || "Failed to fetch customer details");
+            throw new Error(response?.message || "Failed to fetch client details");
         }
     } catch (error) {
         console.error("Error:", error);
@@ -172,7 +172,7 @@ export const SaveTab3GetById = async (customerId, branchId = 1) => {
 
             return response.data;
         } else {
-            throw new Error(response?.message || "Failed to fetch customer details");
+            throw new Error(response?.message || "Failed to fetch client details");
         }
     } catch (error) {
         console.error("Error:", error);
@@ -190,7 +190,7 @@ export const SaveTab3list = async (customerId, branchId = 1) => {
 
             return response.data;
         } else {
-            throw new Error(response?.message || "Failed to fetch customer details");
+            throw new Error(response?.message || "Failed to fetch client details");
         }
     } catch (error) {
         console.error("Error:", error);
@@ -261,7 +261,7 @@ export const SaveTab1GetById = async (customerId, branchId = 1) => {
 
             return response.data;
         } else {
-            throw new Error(response?.message || "Failed to fetch customer details");
+            throw new Error(response?.message || "Failed to fetch client details");
         }
     } catch (error) {
         console.error("Error:", error);
@@ -323,10 +323,10 @@ export const fetchTab1CutomerList = async (customerId) => {
         if (response) {
             return response.data;
         } else {
-            throw new Error(response?.data?.message || "Failed to fetch customer data.");
+            throw new Error(response?.data?.message || "Failed to fetch client data.");
         }
     } catch (error) {
-        console.error("Error fetching customer data:", error);
+        console.error("Error fetching client data:", error);
         return null;
     }
 };
@@ -372,7 +372,7 @@ export const SaveTab1 = async (payload) => {
             toast.error(response.message || "An error occurred");
             return null;
         } else {
-            throw new Error(response?.message || 'Failed to save customer');
+            throw new Error(response?.message || 'Failed to save client');
         }
 
     } catch (error) {
@@ -1022,9 +1022,9 @@ export const GetCustomer = async (branchId, sq_Id, SearchText = "%") => {
         const response = await get(`/OrderMngMaster/GetCustomer?BranchId=${branchId}&Sqid=${sq_Id}&SearchText=${SearchText}`);
         console.log("getcustomer :", response);
         if (response?.status) {
-            return transformData(response.data, 'CustomerId', 'Customer');
+            return transformData(response.data, 'CustomerId', 'Client');
         } else {
-            throw new Error(response?.message || "Failed to fetch customer");
+            throw new Error(response?.message || "Failed to fetch client");
         }
     } catch (error) {
         console.error("Error :", error);
@@ -1037,9 +1037,9 @@ export const GetPackersName = async (branchId) => {
         const response = await get(`/OrderMngMaster/GetPackersName?BranchId=${branchId}`);
         console.log("getcustomer :", response);
         if (response?.status) {
-            return transformData(response.data, 'CustomerId', 'Customer');
+            return transformData(response.data, 'CustomerId', 'Client');
         } else {
-            throw new Error(response?.message || "Failed to fetch customer");
+            throw new Error(response?.message || "Failed to fetch client");
         }
     } catch (error) {
         console.error("Error :", error);
@@ -1052,7 +1052,7 @@ export const GetSOGasCodeDetails = async (soid) => {
         if (response?.status) {
             return response.data;
         } else {
-            throw new Error(response?.message || "Failed to fetch customer");
+            throw new Error(response?.message || "Failed to fetch client");
         }
     } catch (error) {
         console.error("Error :", error);
@@ -1315,7 +1315,7 @@ export const GetSQCustomer = async (BranchId = 1) => {
         if (response?.status) {
             return transformData(response.data, 'CustomerId', 'CustomerName');
         } else {
-            throw new Error(response?.message || "Failed to fetch SQ Customers");
+            throw new Error(response?.message || "Failed to fetch SQ Clients");
         }
     } catch (error) {
         console.error("Error :", error);
@@ -1403,7 +1403,7 @@ export const downloadExportExcel = async (CustomerId = 0, FromDate, ToDate, Bran
             const ampm = hours >= 12 ? "pm" : "am";
             hours = hours % 12 || 12;
             const timeStr = `${hours}:${minutes}${ampm}`;
-            let fileName = `BTG-SalesOrders-${day}${month}${year}-${timeStr}.xlsx`;
+            let fileName = `CoreERP-SalesOrders-${day}${month}${year}-${timeStr}.xlsx`;
 
             if (contentDisposition) {
                 const matches = contentDisposition.match(/filename="?(.+)"?/);
@@ -1628,7 +1628,7 @@ export const fetchSalesInvoiceCustomerList = async (branchId) => {
         if (response?.status) {
             return transformData(response.data, 'customerid', 'CustomerName');
         } else {
-            throw new Error(response?.message || "Failed to fetch customer details for packing");
+            throw new Error(response?.message || "Failed to fetch client details for packing");
         }
     } catch (error) {
         console.error("Error:", error);
@@ -2089,7 +2089,7 @@ export const LoadCustomerList = async params => {
         if (response) {
             return response.data;
         } else {
-            throw new Error(response.data?.message || "Failed to load customer list");
+            throw new Error(response.data?.message || "Failed to load client list");
         }
     } catch (error) {
         ;;
@@ -3223,7 +3223,7 @@ export const SaveMasterSalesOrder = async (payload) => {
             toast.error(response.message || "An error occurred");
             return null;
         } else {
-            throw new Error(response?.message || 'Failed to save customer');
+            throw new Error(response?.message || 'Failed to save client');
         }
 
     } catch (error) {
@@ -3243,7 +3243,7 @@ export const UpdateMasterSalesOrder = async (payload) => {
             toast.error(response.message || "An error occurred");
             return null;
         } else {
-            throw new Error(response?.message || 'Failed to save customer');
+            throw new Error(response?.message || 'Failed to save client');
         }
 
     } catch (error) {
@@ -5453,15 +5453,15 @@ export const getAllDebitNotes = async () => {
 
 export const getCustomersDNCN = async () => {
     try {
-        const response = await get(`${PYTHON_API_URL}/dn_cn/get-customers`);
+        const response = await get(`${PYTHON_API_URL}/dn_cn/get-clients`);
         if (response?.status === "success") {
             return response;
         } else {
-            console.error(response?.message || "Failed to fetch customers");
+            console.error(response?.message || "Failed to fetch clients");
             return { status: "error", message: response?.message };
         }
     } catch (error) {
-        console.error("Error fetching customers:", error);
+        console.error("Error fetching clients:", error);
         return { status: "error", message: error.message };
     }
 };

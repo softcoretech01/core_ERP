@@ -219,21 +219,16 @@ const AddClaimPaymentDesc = () => {
                                         <div className="row align-items-center g-3 justify-content-end mb-3">
                                             <div className="col-md-12 button-items d-flex gap-2 justify-content-end">
 
-                                            <button
-                                                type="submit"
+                                            <button type="submit"
                                                 className="btn btn-info"                                                
                                             >
                                                 <i className="bx bx-comment-check label-icon font-size-16 align-middle me-2" ></i>{isEditMode ? "Update" : "Save"}
 
                                             </button>
-                                            <button
-                                                type="button"
-                                                className="btn btn-danger"
+                                            <button type="button"
+                                                className="btn btn-danger btn-icon"
                                                 onClick={handleCancel}
-                                            >
-                                                <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>
-                                                Close
-                                            </button>
+                                             title="Close"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
 
                                             </div>
                                         </div>
@@ -242,7 +237,7 @@ const AddClaimPaymentDesc = () => {
                                             <Col md="4">
                                                 <FormGroup>
                                                     <Label htmlFor="claimCategoryId">
-                                                        Claim Category <span className="text-danger">*</span>
+                                                        Claim Group <span className="text-danger">*</span>
                                                     </Label>
                                                     <Select
                                                         id="claimCategoryId"
@@ -271,7 +266,7 @@ const AddClaimPaymentDesc = () => {
                                                             }
                                                         }}
                                                         className={errors.claimCategoryId && touched.claimCategoryId ? "is-invalid" : ""}
-                                                        placeholder="Select Category"
+                                                        placeholder="Select Group"
                                                     />
                                                     {errors.claimCategoryId && touched.claimCategoryId && (
                                                         <div className="text-danger">{errors.claimCategoryId}</div>
@@ -319,7 +314,7 @@ const AddClaimPaymentDesc = () => {
                                         <Row>
                                             <Col >
                                                 <FormGroup>
-                                                    <Label htmlFor="description">Payment Description</Label>
+                                                    <Label htmlFor="description">Payment Details</Label>
                                                     <Field
                                                         as="textarea"
                                                         name="description"

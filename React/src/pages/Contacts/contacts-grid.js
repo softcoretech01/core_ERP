@@ -23,7 +23,7 @@ class ContactsGrid extends Component {
 
   render() {
     //meta title
-    document.title = "User Grid | BTG Gas & Dashboard Template";
+    document.title = "User Grid | BTG Gas & Overview Template";
 
     const { users } = this.props;
 

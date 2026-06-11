@@ -1,8 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "YCDqycGadFU=",
+  "dgSpecHash": "gPavBgqCeHw=",
   "success": true,
-  "projectFilePath": "E:\\btg_latest_live4\\BTG-GASIFY-COMBINED\\API\\UserPanel\\BackEnd\\BackEnd.csproj",
-  "expectedPackageFiles": [],
+  "projectFilePath": "D:\\core_ERP\\BTG-GASIGY-COMBINED\\API\\UserPanel\\BackEnd\\BackEnd.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\L E G I O N\\.nuget\\packages\\microsoft.netcore.app.ref\\9.0.11\\microsoft.netcore.app.ref.9.0.11.nupkg.sha512",
+    "C:\\Users\\L E G I O N\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\9.0.11\\microsoft.windowsdesktop.app.ref.9.0.11.nupkg.sha512",
+    "C:\\Users\\L E G I O N\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\9.0.11\\microsoft.aspnetcore.app.ref.9.0.11.nupkg.sha512"
+  ],
   "logs": []
 }

@@ -21,7 +21,7 @@ class EcommerceShops extends Component {
   render() {
 
     //meta title
-    document.title = "Shop | BTG Gas & Dashboard Template";
+    document.title = "Shop | BTG Gas & Overview Template";
 
     const { shops } = this.props
 

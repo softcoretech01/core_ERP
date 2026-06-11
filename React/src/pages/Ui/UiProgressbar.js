@@ -20,7 +20,7 @@ class UiProgressbar extends Component {
 
   render() {
     //meta title
-    document.title = "Progress Bars | BTG Gas & Dashboard Template";
+    document.title = "Progress Bars | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">
@@ -323,20 +323,17 @@ class UiProgressbar extends Component {
                           color="primary"
                           style={{ height: "1px" }}
                         ></Progress>
-                        <button
-                          className="position-absolute top-0 start-0 translate-middle btn btn-sm btn-primary rounded-pill"
+                        <button className="position-absolute top-0 start-0 translate-middle btn btn-sm btn-primary rounded-pill"
                           style={{ width: "2rem", height: "2rem" }}
                         >
                           1
                         </button>
-                        <button
-                          className="position-absolute top-0 start-50 translate-middle btn btn-sm btn-primary rounded-pill"
+                        <button className="position-absolute top-0 start-50 translate-middle btn btn-sm btn-primary rounded-pill"
                           style={{ width: "2rem", height: "2rem" }}
                         >
                           2
                         </button>
-                        <button
-                          className="position-absolute top-0 start-100 translate-middle btn btn-sm btn-secondary rounded-pill"
+                        <button className="position-absolute top-0 start-100 translate-middle btn btn-sm btn-secondary rounded-pill"
                           style={{ width: "2rem", height: "2rem" }}
                         >
                           3

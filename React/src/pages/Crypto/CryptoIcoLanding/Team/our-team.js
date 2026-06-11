@@ -426,8 +426,7 @@ class OurTeam extends Component {
                   ) : null}
 
                   <div className="owl-nav" style={{ textAlign: "center" }}>
-                    <button
-                      type="button"
+                    <button type="button"
                       onClick={() => {
                         this.setState({ step1: true, step2: false })
                       }}
@@ -436,8 +435,7 @@ class OurTeam extends Component {
                     >
                       <i className="mdi mdi-chevron-left"></i>
                     </button>
-                    <button
-                      type="button"
+                    <button type="button"
                       onClick={() => {
                         this.setState({ step1: false, step2: true })
                       }}

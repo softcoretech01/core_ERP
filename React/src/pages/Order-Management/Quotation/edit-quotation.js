@@ -1162,9 +1162,7 @@ const EditQuotation = () => {
                                                 }
                                             </div>
                                             <div className="col-12 col-lg-4 col-md-4 col-sm-4 button-items me-1">
-                                                <button type="button" className="btn btn-danger fa-pull-right" onClick={handleCancel}>
-                                                    <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel
-                                                </button>
+                                                <button type="button" className="btn btn-danger fa-pull-right btn-icon" onClick={handleCancel} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
 
 
                                                 <button type="button" className="btn btn-success fa-pull-right"
@@ -1172,8 +1170,7 @@ const EditQuotation = () => {
                                                     onClick={(e) => openModal2(e, "post")}>
                                                     <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i>Post
                                                 </button>
-                                                <button
-                                                    type="button"
+                                                <button type="button"
                                                     className="btn btn-info fa-pull-right"
                                                     onClick={e => openModal2(e, "Ready To Post")}
 
@@ -1201,7 +1198,7 @@ const EditQuotation = () => {
                                                                     <Col md="12">
                                                                         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
 
-                                                                            <Label for="SQ Type" className="required-label">Existing Customer </Label>
+                                                                            <Label for="SQ Type" className="required-label">Existing Client </Label>
 
 
                                                                             <ToggleButton checked={sqbasicinfo.IsWithCustomer} className="bg-success text-white border-0 rounded" onChange={(e) => {
@@ -1277,7 +1274,7 @@ const EditQuotation = () => {
                                                                 <div className="col-xl-4">
                                                                     <Col md="12">
                                                                         <FormGroup>
-                                                                            <Label for="CustomerId" className="required-label">Customer</Label>
+                                                                            <Label for="CustomerId" className="required-label">Client</Label>
                                                                             <div className="d-flex align-items-center gap-2">
 
 
@@ -1305,8 +1302,7 @@ const EditQuotation = () => {
                                                                             /> */}
 
 
-                                                                                <button
-                                                                                    type="button"
+                                                                                <button type="button"
                                                                                     className="btn btn-info fa-pull-right"
                                                                                     onClick={e => setIsModalOpen3(true)}
                                                                                     disabled={sqbasicinfo.IsWithCustomer}
@@ -1400,7 +1396,7 @@ const EditQuotation = () => {
                                                                 <div className="col-xl-4">
                                                                     <Col md="12">
                                                                         <FormGroup>
-                                                                            <Label for="CustomerContactId" className="required-label">Customer Contact</Label>
+                                                                            <Label for="CustomerContactId" className="required-label">Client Contact</Label>
                                                                             <Input
                                                                                 type="select"
                                                                                 disabled={(sqbasicinfo.IsSavedByDSO === 1)}
@@ -1423,7 +1419,7 @@ const EditQuotation = () => {
                                                                     <Col md="12">
                                                                         <FormGroup>
                                                                             <Label for="CustomerContactId" className="required-label">
-                                                                                Customer Operation Contact
+                                                                                Client Operation Contact
                                                                             </Label>
                                                                             <Select
                                                                                 components={animatedComponents}
@@ -1701,7 +1697,7 @@ const EditQuotation = () => {
                                                                                                         <div className="col-12 col-lg-8 col-md-8 col-sm-8 text-left">{quotationDetails[index].Pressure}</div>
                                                                                                     </div>
                                                                                                     <div className="d-flex align-items-center gap-2">
-                                                                                                        <div className="col-12 col-lg-4 col-md-4 col-sm-4 text-left"><strong>Description:</strong></div>
+                                                                                                        <div className="col-12 col-lg-4 col-md-4 col-sm-4 text-left"><strong>Details:</strong></div>
                                                                                                         <div className="col-12 col-lg-8 col-md-8 col-sm-8 text-left">{quotationDetails[index].GasDescription}</div>
                                                                                                     </div>
                                                                                                 </div>

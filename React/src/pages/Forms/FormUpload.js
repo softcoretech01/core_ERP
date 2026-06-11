@@ -49,7 +49,7 @@ class FormUpload extends Component {
 
   render() {
      //meta title
-     document.title = "Form File Upload | BTG Gas & Dashboard Template";
+     document.title = "Form File Upload | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">
@@ -128,8 +128,7 @@ class FormUpload extends Component {
                     </Form>
 
                     <div className="text-center mt-4">
-                      <button
-                        type="button"
+                      <button type="button"
                         className="btn btn-primary"
                       >
                         Send Files

@@ -84,7 +84,7 @@ const TrialBalanceDetailed = () => {
     return (
         <div className="page-content">
             <Container fluid>
-                <Breadcrumbs title="Reports" breadcrumbItem="Trial Balance (Detailed)" />
+                <Breadcrumbs title="Analytics" breadcrumbItem="Trial Balance (Detailed)" />
                 <Row>
                     <Col lg="12">
                         <Card>
@@ -141,16 +141,12 @@ const TrialBalanceDetailed = () => {
                                 </div>
 
                                 <div className="mt-3 d-flex justify-content-between">
-                                    <button
-                                        className="btn btn-primary"
+                                    <button className="btn btn-primary"
                                         onClick={() => dispatch({ type: 'ADD_ROW' })}>
                                         <i className="bx bx-plus me-1"></i> Add Row
                                     </button>
-                                    <button
-                                        className="btn btn-success"
-                                        disabled={!balanced || !hasData}>
-                                        <i className="bx bx-save me-1"></i> Save Trial Balance
-                                    </button>
+                                    <button className="btn btn-success btn-icon"
+                                        disabled={!balanced || !hasData} title="Save Trial Balance"><i className="bx bx-save"></i></button>
                                 </div>
                             </CardBody>
                         </Card>

@@ -347,10 +347,9 @@ const ManageGas = () => {
         return (
             <div className="row align-items-center g-3 clear-spa">
                 <div className="col-12 col-lg-3">
-                    <Button className="btn btn-danger btn-label" onClick={clearFilter} outlined >
-                        <i className="mdi mdi-filter-off label-icon" />
-                        Clear
-                    </Button>
+                    <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
                 </div>
                 <div className="col-12 col-lg-3">
                     <input className="form-control" type="text" value={globalFilterValue} onChange={onGlobalFilterChange} placeholder="Keyword Search" />
@@ -700,15 +699,9 @@ const ManageGas = () => {
                                 {/* Buttons (Search, Cancel, New) */}
                                 <div className="col-lg-4 d-flex justify-content-end mt-1">
                                     <div className="d-flex gap-2">
-                                        <button type="button" className="btn btn-info" onClick={getAllList}>
-                                            <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search
-                                        </button>
-                                        <button type="button" className="btn btn-danger" onClick={cancelFilter}>
-                                            <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i> Cancel
-                                        </button>
-                                        <button type="button" className="btn btn-success" onClick={linkAddgas}>
-                                            <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i> New
-                                        </button>
+                                        <button type="button" className="btn btn-info btn-icon" onClick={getAllList} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                                        <button type="button" className="btn btn-danger btn-icon" onClick={cancelFilter} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                        <button type="button" className="btn btn-success btn-icon" onClick={linkAddgas} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                                     </div>
                                 </div>
 
@@ -894,7 +887,7 @@ const ManageGas = () => {
 
                                                         <Col md="6">
                                                             <FormGroup>
-                                                                <Label className="required-label">Description</Label>
+                                                                <Label className="required-label">Details</Label>
                                                                 <Field name="descriptions" as="textarea" className="form-control" />
                                                                 <ErrorMessage name="descriptions" component="div" className="text-danger" />
                                                             </FormGroup>
@@ -906,9 +899,7 @@ const ManageGas = () => {
                                                                 <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i>
                                                                 {values?.gasid && values.gasid > 0 ? "Update" : "Save"}
                                                             </Button>
-                                                            <Button type="button" className="btn btn-danger" onClick={toggleModal2}>
-                                                                <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel
-                                                            </Button>
+                                                            <button type="button"  className="btn btn-danger btn-icon" onClick={toggleModal2} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                                                         </div>
                                                     </div>
                                                 </Form>

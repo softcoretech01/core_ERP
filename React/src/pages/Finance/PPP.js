@@ -1026,7 +1026,7 @@ const PPP = ({ selectedType, setSelectedType }) => {
               </tbody>
             </table>
 
-            <p style="margin-top: 15px; font-size: 14px;"><strong>Amount in Words :</strong> ${words}</p>
+            <p style="margin-top: 15px; font-size: 14px;"><strong>Value in Words :</strong> ${words}</p>
 
             <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 25px;">
               <div style="display: flex; gap: 40px;">
@@ -1111,11 +1111,11 @@ const PPP = ({ selectedType, setSelectedType }) => {
         <th>Supplier</th>
         <th>Tax</th>
         <th>VAT</th>
-        <th>Amount</th>
+        <th>Value</th>
         <th>Currency</th>
         <th>GM</th>
         <th>Director</th>
-        <th>Remarks</th>
+        <th>Notes</th>
       </tr>`;
 
     const tableRows = data
@@ -1422,7 +1422,7 @@ word-break: break-word;
 </div>
       <table class="info-table">
         <tr>
-          <td class="label">Category Type</td><td>${detail.header?.claimcategory || ''}</td>
+          <td class="label">Group Type</td><td>${detail.header?.claimcategory || ''}</td>
           <td class="label">Application Date</td><td>${detail.header?.ApplicationDatevw || ''}</td>
         </tr>
         <tr>
@@ -1469,8 +1469,8 @@ word-break: break-word;
           <tr>
             <th>#</th>
             <th>Claim Type</th>
-            <th>Description</th>
-            <th>Amount</th>
+            <th>Details</th>
+            <th>Value</th>
             <th>Expense Date</th>
             <th>Purpose</th>
           </tr>
@@ -1482,7 +1482,7 @@ word-break: break-word;
     `;
 
     const remarksSection = `
-      <div class="section-title">Remarks</div>
+      <div class="section-title">Notes</div>
       <div class="remarks-box">
         ${detail.header?.Remarks || ''}
       </div>
@@ -1630,12 +1630,8 @@ word-break: break-word;
 
 
                 <div className="text-end button-items">
-                  {/* <button type="button" className="btn btn-primary" onClick={handleGenerateVoucher}>
-                    <i className="bx bx-plus-circle label-icon font-size-16 align-middle me-2"></i> Generate Voucher
-                  </button> */}
-                  {/* <button type="button" className="btn btn-warning">
-    <i className="bx bx-chat label-icon font-size-16 align-middle me-2"></i> Discuss
-  </button> */}
+                  {/* <button type="button" className="btn btn-primary btn-icon" onClick={handleGenerateVoucher} title="Generate Voucher"><i className="bx bx-plus-circle label-icon font-size-16 align-middle"></i></button> */}
+                  {/* <button type="button" className="btn btn-warning btn-icon" title="Discuss"><i className="bx bx-chat label-icon font-size-16 align-middle"></i></button> */}
 
                   {/*
 let severity = 'secondary'; // default gray
@@ -1650,9 +1646,7 @@ let severity = 'secondary'; // default gray
                   <button type="button" className="btn btn-danger" onClick={() => { load(); }}>
                     <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i> Cancel
                   </button>
-                  <button type="button" className="btn btn-secondary" onClick={exportToExcel}>
-                    <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i> Export
-                  </button>
+                  <button type="button" className="btn btn-secondary btn-icon" onClick={exportToExcel} title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
 
                   <button type="button" data-access="print" className="btn btn-primary" onClick={() => printArrayData(claims)}>
                     <i className="bx bx-printer label-icon font-size-16 align-middle me-2"></i> Print
@@ -1701,8 +1695,7 @@ let severity = 'secondary'; // default gray
                         >
                           <div className="d-flex justify-content-end mb-2">
                             {group.type !== "PPP PV" && (
-                              <button
-                                style={{ marginRight: "10px" }}
+                              <button style={{ marginRight: "10px" }}
                                 className="btn btn-primary"
                                 onClick={() => handlePVViewClick(group)}
                               >
@@ -1717,8 +1710,7 @@ let severity = 'secondary'; // default gray
                               </button>
                             )}
                             {!access.loading && access.canViewDetails && (
-                              <button
-                                style={{ marginRight: "10px" }}
+                              <button style={{ marginRight: "10px" }}
                                 data-access="viewdetails"
                                 className="btn btn-info"
                                 onClick={() => handleConvertClick(group)}
@@ -1727,8 +1719,7 @@ let severity = 'secondary'; // default gray
                               </button>
                             )}
                             {hasVoucher && (
-                              <button
-                                style={{ marginRight: "10px" }}
+                              <button style={{ marginRight: "10px" }}
                                 className="btn btn-secondary"
                                 onClick={() => handlePrintPVs(group.rows)}
                               >
@@ -1736,8 +1727,7 @@ let severity = 'secondary'; // default gray
                                 Print PVs
                               </button>
                             )}
-                            <button
-                              className="btn btn-secondary"
+                            <button className="btn btn-secondary"
                               onClick={() => exportGroupToExcel(group)}
                             >
                               <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i>
@@ -1783,8 +1773,7 @@ let severity = 'secondary'; // default gray
     <strong> / PPP Number:</strong> {group.PaymentNo}
   </div>
   <div></div>
-  <button
-    type="button" style={{float:"right",marginLeft:"25%"}}
+  <button type="button" style={{float:"right",marginLeft:"25%"}}
     className="btn btn-success"
     onClick={() => handleGenerateVoucher(group.rows)}
   >
@@ -1904,8 +1893,7 @@ let severity = 'secondary'; // default gray
 
 
 
-                <button
-                  type="button"
+                <button type="button"
                   className="btn btn-danger"
                   onClick={() => setConvertModalVisible(false)}
                 >
@@ -2112,7 +2100,7 @@ let severity = 'secondary'; // default gray
                 <table className="table table-sm table-bordered align-middle mb-2">
                   <thead>
                     <tr className="table-secondary">
-                      <th>Category</th>
+                      <th>Group</th>
                       {currencies.map(curr => (
                         <th key={curr} className="text-center">{curr}</th>
                       ))}
@@ -2256,7 +2244,7 @@ let severity = 'secondary'; // default gray
                   <Column field="suppliername" sortable header="Supplier Name" />
                   <Column field="type" sortable header="Type" />
                   {access.canViewRate && (
-                    <Column field="amount" sortable header="Amount"
+                    <Column field="amount" sortable header="Value"
                       body={(rowData) =>
                         rowData.amount?.toLocaleString('en-US', {
                           style: 'decimal',
@@ -2372,7 +2360,7 @@ let severity = 'secondary'; // default gray
 
             <Column headerStyle={{ textAlign: 'center', width: "100px" }} field="suppliername" header="Supplier Name" />
             {access.canViewRate && (
-              <Column headerStyle={{ textAlign: 'center' }} field="amount" header="Claim Amount in TC"
+              <Column headerStyle={{ textAlign: 'center' }} field="amount" header="Claim Value in TC"
                 body={(rowData) =>
                   rowData.amount?.toLocaleString('en-US', {
                     style: 'decimal',
@@ -2391,7 +2379,7 @@ let severity = 'secondary'; // default gray
               header="Director"
               body={(r) => <ApproverIndicator approved={r.approvedtwo} discussed={r.discussedtwo} />}
             />
-            {/* <Column header="Remarks"        body={(rowData) => rowData.comment }      /> */}
+            {/* <Column header="Notes"        body={(rowData) => rowData.comment }      /> */}
           </DataTable>
         </ModalBody>
         <ModalFooter>
@@ -2415,8 +2403,7 @@ let severity = 'secondary'; // default gray
                   ["Department ", selectedDetail.header?.departmentname],
                   ["Applicant ", selectedDetail.header?.applicantname],
                   ["Attachment ", selectedDetail.header?.AttachmentName ? (
-                    <button
-                      type="button"
+                    <button type="button"
                       className="btn d-flex align-items-center justify-content-between"
                       onClick={handleDownloadFile}
                       key="attachment"
@@ -2492,9 +2479,9 @@ let severity = 'secondary'; // default gray
                   />
                 )}
                 <Column headerStyle={{ textAlign: 'center' }} field="claimtype" header="Claim Type" />
-                <Column headerStyle={{ textAlign: 'center' }} field="PaymentDescription" header="Claim & Payment Description" />
+                <Column headerStyle={{ textAlign: 'center' }} field="PaymentDescription" header="Claim & Payment Details" />
                 {access.canViewRate && (
-                  <Column style={{ textAlign: "right" }} field="TotalAmount" header="Amount"
+                  <Column style={{ textAlign: "right" }} field="TotalAmount" header="Value"
                     body={(rowData) =>
                       rowData.TotalAmount?.toLocaleString('en-US', {
                         style: 'decimal',
@@ -2508,7 +2495,7 @@ let severity = 'secondary'; // default gray
 
               <Row className="mt-3">
                 <Col>
-                  <Label>Remarks</Label>
+                  <Label>Notes</Label>
                   <Input type="textarea" rows="2" disabled value={selectedDetail.header?.Remarks} />
                 </Col>
               </Row>
@@ -2582,19 +2569,15 @@ let severity = 'secondary'; // default gray
         </ModalBody>
         <ModalFooter>
           {(selectedDetail?.header?.ClaimCategoryId === 3 || UserData?.roleName === 'Director' || UserData?.RoleName === 'Director') && (
-            <button
-              type="button"
-              className="btn btn-success"
+            <button type="button"
+              className="btn btn-success btn-icon"
 
               onClick={handleOpenPaymentHistory}
-            >
-              <i className="mdi mdi-eye font-size-16 me-2"></i> Payment History
-            </button>
+             title="Payment History"><i className="mdi mdi-eye font-size-16"></i></button>
           )}
 
           {!access.loading && access.print && (
-            <button
-              type="button"
+            <button type="button"
               data-access="print"
               className="btn btn-primary"
               onClick={() => handleDetailsPrint()}
@@ -2681,15 +2664,15 @@ let severity = 'secondary'; // default gray
                 <Column field="DiscountValue" header="Discount" body={(row) => row.DiscountValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
                 <Column field="taxname" header="Tax" />
                 <Column field="TaxPerc" header="Tax %" />
-                <Column field="TaxValue" header="Tax Amount" body={(row) => row.TaxValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
+                <Column field="TaxValue" header="Tax Value" body={(row) => row.TaxValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
                 <Column field="vatPerc" header="VAT %" />
-                <Column field="vatValue" header="VAT Amount" body={(row) => row.vatValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
-                <Column field="NetTotal" header="Total Amount" body={(row) => row.NetTotal?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
+                <Column field="vatValue" header="VAT Value" body={(row) => row.vatValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
+                <Column field="NetTotal" header="Total Value" body={(row) => row.NetTotal?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
               </DataTable>
 
               <Row className="mt-3">
                 <Col>
-                  <Label>PM Remarks</Label>
+                  <Label>PM Notes</Label>
                   <Card className="p-2 bg-light border">
                     <div style={{ whiteSpace: "pre-wrap" }}>
                       {selectedPRDetail.Header?.Memoremarks || "No pm remarks"}
@@ -2700,7 +2683,7 @@ let severity = 'secondary'; // default gray
 
               <Row className="mt-3">
                 <Col>
-                  <Label>Remarks</Label>
+                  <Label>Notes</Label>
                   <Card className="p-2 bg-light border">
                     <div style={{ whiteSpace: "pre-wrap" }}>
                       {selectedPRDetail.Header?.Remarks || "No remarks"}
@@ -2976,9 +2959,9 @@ const ApprovalTable = ({
   const renderHeader = () => (
     <div className="row align-items-center g-3 clear-spa">
       <div className="col-12 col-lg-6">
-        <Button className="btn btn-danger btn-label">
-          <i className="mdi mdi-filter-off label-icon" /> Clear
-        </Button>
+        <button type="button" className="btn btn-danger  btn-icon" title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
       </div>
       <div className="col-12 col-lg-3 text-end" />
       <div className="col-12 col-lg-3">
@@ -3234,7 +3217,7 @@ const ApprovalTable = ({
           );
         }}
       />
-      <Column field="type" header="Claim Category" />
+      <Column field="type" header="Claim Group" />
       <Column field="date" header="Claim Date" />
       <Column field="name" header="Applicant" />
       <Column
@@ -3253,7 +3236,7 @@ const ApprovalTable = ({
       />
       <Column field="suppliername" header="Supplier Name" />
       {access.canViewRate && (
-        <Column field="amount" header="Claim Amount in TC"
+        <Column field="amount" header="Claim Value in TC"
           body={(rowData) =>
             rowData.amount?.toLocaleString('en-US', {
               style: 'decimal',

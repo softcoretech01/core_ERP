@@ -464,7 +464,7 @@ const AddInvoice = () => {
                           </Col>
                           <Col md="4">
                             <FormGroup>
-                              <Label className="required-label">Customer</Label>
+                              <Label className="required-label">Client</Label>
                               <Select
                                 name="customerId"
                                 classNamePrefix="select"
@@ -756,7 +756,7 @@ const GasTooltipContent = ({ item }) => (
     </div>
     <div className="d-flex align-items-center gap-2">
       <div className="col-4 text-left">
-        <strong>Description:</strong>
+        <strong>Details:</strong>
       </div>
       <div className="col-8 text-left">{item.GasDescription || ""}</div>
     </div>

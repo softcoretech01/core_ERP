@@ -202,7 +202,7 @@ class UiTabsAccordions extends Component {
 
   render() {
     //meta title
-    document.title = "Tabs & Accordions | BTG Gas & Dashboard Template";
+    document.title = "Tabs & Accordions | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">
@@ -275,7 +275,7 @@ class UiTabsAccordions extends Component {
                             this.toggle("4");
                           }}
                         >
-                          Settings
+                          Preferences
                         </NavLink>
                       </NavItem>
                     </Nav>
@@ -428,7 +428,7 @@ class UiTabsAccordions extends Component {
                             this.toggle1("8");
                           }}
                         >
-                          Settings
+                          Preferences
                         </NavLink>
                       </NavItem>
                     </Nav>
@@ -597,7 +597,7 @@ class UiTabsAccordions extends Component {
                           }}
                         >
                           <span className="d-none d-sm-block">
-                            <i className="fas fa-cog"></i> Settings
+                            <i className="fas fa-cog"></i> Preferences
                           </span>
                           <span className="d-block d-sm-none">
                             <i className="fas fa-cog"></i>
@@ -759,7 +759,7 @@ class UiTabsAccordions extends Component {
                           <span className="d-block d-sm-none">
                             <i className="fas fa-cog"></i>
                           </span>
-                          <span className="d-none d-sm-block">Settings</span>
+                          <span className="d-none d-sm-block">Preferences</span>
                         </NavLink>
                       </NavItem>
                     </Nav>
@@ -913,7 +913,7 @@ class UiTabsAccordions extends Component {
                                 this.toggleVertical("4");
                               }}
                             >
-                              Settings
+                              Preferences
                             </NavLink>
                           </NavItem>
                         </Nav>
@@ -1068,7 +1068,7 @@ class UiTabsAccordions extends Component {
                                 this.toggleVerticalIcon("4");
                               }}
                             >
-                              <i className="fas fa-cog"></i> Settings
+                              <i className="fas fa-cog"></i> Preferences
                             </NavLink>
                           </NavItem>
                         </Nav>
@@ -1189,8 +1189,7 @@ class UiTabsAccordions extends Component {
                             >
                               Link with href{" "}
                             </Link>
-                            <button
-                              onClick={this.t_col5}
+                            <button onClick={this.t_col5}
                               className="btn btn-primary mo-mb-2"
                               type="button"
                               style={{ cursor: "pointer" }}
@@ -1230,8 +1229,7 @@ class UiTabsAccordions extends Component {
                             >
                               Toggle first element
                             </Link>
-                            <button
-                              onClick={this.t_col7}
+                            <button onClick={this.t_col7}
                               className="btn btn-primary"
                               type="button"
                               style={{ cursor: "pointer" }}
@@ -1239,8 +1237,7 @@ class UiTabsAccordions extends Component {
                               Toggle second element
                             </button>
 
-                            <button
-                              onClick={this.t_col8}
+                            <button onClick={this.t_col8}
                               className="btn btn-primary"
                               type="button"
                               style={{ cursor: "pointer" }}
@@ -1297,8 +1294,7 @@ class UiTabsAccordions extends Component {
                       <div className="accordion" id="accordion">
                         <div className="accordion-item">
                           <h2 className="accordion-header" id="headingOne">
-                            <button
-                              className="accordion-button fw-medium"
+                            <button className="accordion-button fw-medium"
                               type="button"
                               onClick={this.t_col1}
                               style={{ cursor: "pointer" }}
@@ -1332,8 +1328,7 @@ class UiTabsAccordions extends Component {
                         </div>
                         <div className="accordion-item">
                           <h2 className="accordion-header" id="headingTwo">
-                            <button
-                              className="accordion-button fw-medium collapsed"
+                            <button className="accordion-button fw-medium collapsed"
                               type="button"
                               onClick={this.t_col2}
                               style={{ cursor: "pointer" }}
@@ -1367,8 +1362,7 @@ class UiTabsAccordions extends Component {
                         </div>
                         <div className="accordion-item">
                           <h2 className="accordion-header" id="headingThree">
-                            <button
-                              className="accordion-button fw-medium collapsed"
+                            <button className="accordion-button fw-medium collapsed"
                               type="button"
                               onClick={this.t_col3}
                               style={{ cursor: "pointer" }}
@@ -1420,8 +1414,7 @@ class UiTabsAccordions extends Component {
                               className="accordion-header"
                               id="headingFlushOne"
                             >
-                              <button
-                                className="accordion-button fw-medium"
+                              <button className="accordion-button fw-medium"
                                 type="button"
                                 onClick={this.t_col9}
                                 style={{ cursor: "pointer" }}
@@ -1459,8 +1452,7 @@ class UiTabsAccordions extends Component {
                               className="accordion-header"
                               id="headingFlushTwo"
                             >
-                              <button
-                                className="accordion-button fw-medium collapsed"
+                              <button className="accordion-button fw-medium collapsed"
                                 type="button"
                                 onClick={this.t_col10}
                                 style={{ cursor: "pointer" }}
@@ -1498,8 +1490,7 @@ class UiTabsAccordions extends Component {
                               className="accordion-header"
                               id="headingFlushThree"
                             >
-                              <button
-                                className="accordion-button fw-medium collapsed"
+                              <button className="accordion-button fw-medium collapsed"
                                 type="button"
                                 onClick={this.t_col11}
                                 style={{ cursor: "pointer" }}

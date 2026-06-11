@@ -131,7 +131,7 @@ class CryptoOrders extends Component {
     }
 
     //meta title
-    document.title = "Orders | BTG Gas & Dashboard Template";
+    document.title = "Orders | BTG Gas & Overview Template";
 
     return (
       <React.Fragment>

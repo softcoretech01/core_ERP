@@ -85,8 +85,7 @@ export default class CardUser extends Component {
                     <button type="button" className="btn btn-light btn-sm">
                       6M
                     </button>{" "}
-                    <button
-                      type="button"
+                    <button type="button"
                       className="btn btn-light btn-sm active"
                     >
                       1Y

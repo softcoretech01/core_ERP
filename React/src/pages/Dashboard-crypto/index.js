@@ -119,7 +119,7 @@ class Dashboard extends Component {
   render() {
 
     //meta title
-    document.title="Crypto Dashboard | BTG Gas & Dashboard Template";
+    document.title="Crypto Overview | BTG Gas & Overview Template";
 
     return (
       <React.Fragment>

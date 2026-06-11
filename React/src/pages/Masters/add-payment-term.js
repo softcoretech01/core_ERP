@@ -35,12 +35,8 @@ const AddPaymentTerm = () => {
                                             <Form>
                                                 <div className="row align-items-center g-3 justify-content-end"> 
                                                     <div className="col-md-12 button-items"> 
-                                                        <Button type="button" color="danger" className="fa-pull-right">
-                                                            <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel
-                                                        </Button>
-                                                        <Button type="submit" color="info" className="fa-pull-right">
-                                                            <i className="bx bx-comment-check label-icon font-size-16 align-middle me-2"></i>Save
-                                                        </Button>
+                                                        <button type="button"  color="danger" className="fa-pull-right btn-icon" title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                                        <button type="button"  color="info" className="fa-pull-right btn-icon" title="Save"><i className="bx bx-comment-check label-icon font-size-16 align-middle"></i></button>
                                                     </div>
                                                 </div>
                                                 <Row>
@@ -55,7 +51,7 @@ const AddPaymentTerm = () => {
                                                 <Row>
                                                     <Col md="4">
                                                         <FormGroup>
-                                                            <Label>Payment Term Description</Label>
+                                                            <Label>Payment Term Details</Label>
                                                             <Field name="paymentTermDescription" as="textarea" className="form-control" />
                                                             <ErrorMessage name="paymentTermDescription" component="div" className="text-danger" />
                                                         </FormGroup>

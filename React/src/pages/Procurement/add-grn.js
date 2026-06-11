@@ -144,22 +144,17 @@ const AddGRN = () => {
                       <div className="row align-items-center g-3 justify-content-end mb-3">
                         <div className="col-md-12 button-items d-flex gap-2 justify-content-end">
 
-                          <button
-                            type="button"
+                          <button type="button"
                             className="btn btn-info"
                             onClick={() => alert("Save clicked!")}
                           >
                             <i className="bx bx-comment-check label-icon font-size-16 align-middle me-2"></i>
                             Save
                           </button>
-                          <button
-                            type="button"
-                            className="btn btn-danger"
+                          <button type="button"
+                            className="btn btn-danger btn-icon"
                             onClick={handleCancel}
-                          >
-                            <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>
-                            Cancel
-                          </button>
+                           title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
 
                         </div>
                       </div>
@@ -307,7 +302,7 @@ const AddGRN = () => {
                             <tr>
                               <th>S.No.</th>
                               <th>Item Type</th>
-                              <th>Item Description</th>
+                              <th>Item Details</th>
                               <th>Item Code</th>
                               <th>Dept</th>
                               <th>UOM</th>

@@ -36,8 +36,8 @@ const AddUnit = () => {
                                             <Form>
                                                 <div className="row align-items-center g-3 justify-content-end"> 
                                                     <div className="col-md-12 button-items"> 
-                                                        <button type="button" className="btn btn-danger fa-pull-right"><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel</button>
-                                                        <button type="submit" className="btn btn-info fa-pull-right" ><i className="bx bx-comment-check label-icon font-size-16 align-middle me-2"></i>Save</button>
+                                                        <button type="button" className="btn btn-danger fa-pull-right btn-icon" title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                                        <button type="submit" className="btn btn-info fa-pull-right btn-icon"  title="Save"><i className="bx bx-comment-check label-icon font-size-16 align-middle"></i></button>
                                                     </div>
                                                 </div>
                                                 <Row>
@@ -50,7 +50,7 @@ const AddUnit = () => {
                                                     </Col>
                                                     <Col md="4">
                                                         <FormGroup>
-                                                            <Label>UOM Description</Label>
+                                                            <Label>UOM Details</Label>
                                                             <Field
                                                                 name="uomDescription"
                                                                 as="textarea"

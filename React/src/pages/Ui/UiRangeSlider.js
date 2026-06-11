@@ -40,7 +40,7 @@ class UiRangeSlider extends Component {
   render() {
 
     //meta title
-    document.title = "Range Slider | BTG Gas & Dashboard Template";
+    document.title = "Range Slider | BTG Gas & Overview Template";
 
     const formatkg = value => "$ " + value;
     const formatdollar = value => value + " kg";

@@ -23476,7 +23476,7 @@ class IconMaterialdesign extends Component {
 
     render() {
     //meta title
-    document.title = "Material Design | BTG Gas & Dashboard Template";
+    document.title = "Material Design | BTG Gas & Overview Template";
         return (
             <React.Fragment>
                 <div className="page-content">

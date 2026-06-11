@@ -34,7 +34,7 @@ class Settings extends Component {
               toggle={this.toggle}
             >
               <DropdownToggle className="btn btn-primary">
-                <i className="mdi mdi-settings me-2"/> Settings
+                <i className="mdi mdi-settings me-2"/> Preferences
               </DropdownToggle>
               <DropdownMenu>
                 <DropdownItem>Action</DropdownItem>

@@ -26,7 +26,7 @@ class ChartistChart extends Component {
   render() {
     //meta title
     document.title =
-      "Chartist Chart | BTG Gas & Dashboard Template";
+      "Chartist Chart | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

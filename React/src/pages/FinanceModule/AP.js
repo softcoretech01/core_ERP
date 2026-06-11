@@ -700,12 +700,11 @@ const AP = () => {
         return (
             <div className="row align-items-center g-3">
                 <div className="col-12 col-lg-6">
-                    <Button
-                        className="btn btn-danger btn-label"
-                        onClick={handleClearFilter}
-                    >
-                        <i className="mdi mdi-filter-off label-icon" /> Clear
-                    </Button>
+                    <button type="button"
+                        className="btn btn-danger  btn-icon"
+                        onClick={handleClearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
                 </div>
                 <div className="col-12 col-lg-3 text-end">
                 </div>
@@ -1114,12 +1113,8 @@ const AP = () => {
                                 </div>
                             </Col>
                             <Col md={12} className="d-flex justify-content-end align-items-center gap-2">
-                                <button type="button" className="btn btn-info btn-label" onClick={fetchData} disabled={loading}>
-                                    <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search
-                                </button>
-                                <button type="button" className="btn btn-danger btn-label" onClick={handleClearFilter} disabled={loading}>
-                                    <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i> Cancel
-                                </button>
+                                <button type="button" className="btn btn-info  btn-icon" onClick={fetchData} disabled={loading} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                                <button type="button" className="btn btn-danger  btn-icon" onClick={handleClearFilter} disabled={loading} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                             </Col>
                         </Row>
                     </CardBody>
@@ -1149,9 +1144,7 @@ const AP = () => {
 
                             {activeTab === "2" && (
                                 <div>
-                                    <Button color="success" disabled={selectedPayables.length === 0} onClick={handleCreatePaymentClaim}>
-                                        <i className="bx bx-check-double me-1"></i> Create Payment Claim
-                                    </Button>
+                                    <button type="button" color="success" disabled={selectedPayables.length === 0} onClick={handleCreatePaymentClaim} title="Create Payment Claim" className="btn-icon"><i className="bx bx-check-double"></i></button>
                                 </div>
                             )}
                         </div>
@@ -1219,12 +1212,12 @@ const AP = () => {
                                     <Column field="currencycode" header="Currency" sortable />
                                     <Column field="DueDateObj" header="Due Date" body={(item) => formatDate(item.DueDate)} sortable headerStyle={{ whiteSpace: 'nowrap' }} />
 
-                                    <Column field="OriginalAmount" header="Amount" body={(item) => {
+                                    <Column field="OriginalAmount" header="Value" body={(item) => {
                                         let val = item.OriginalAmount || 0;
                                         if (Math.abs(val) < 0.001) val = 0;
                                         return val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                                     }} className="text-end" sortable />
-                                    <Column field="CumulativeAmount" header="Cumulative Amount" body={(item) => {
+                                    <Column field="CumulativeAmount" header="Cumulative Value" body={(item) => {
                                         let val = item.CumulativeAmount || 0;
                                         if (Math.abs(val) < 0.001) val = 0;
                                         return val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1462,9 +1455,7 @@ const AP = () => {
                         ) : <p className="text-center">No details available.</p>}
                     </ModalBody>
                     <ModalFooter>
-                        <button type="button" className="btn btn-close-custom" onClick={toggleModal}>
-                            <i className="bx bx-window-close label-icon font-size-16 align-middle me-2"></i> Close
-                        </button>
+                        <button type="button" className="btn btn-close-custom btn-icon" onClick={toggleModal} title="Close"><i className="bx bx-window-close label-icon font-size-16 align-middle"></i></button>
                     </ModalFooter>
                 </Modal>
 
@@ -1534,9 +1525,7 @@ const AP = () => {
                         ) : <p className="text-center">No data found.</p>}
                     </ModalBody>
                     <ModalFooter>
-                        <button type="button" className="btn btn-close-custom" onClick={toggleNestedModal}>
-                            <i className="bx bx-window-close label-icon font-size-16 align-middle me-2"></i> Close
-                        </button>
+                        <button type="button" className="btn btn-close-custom btn-icon" onClick={toggleNestedModal} title="Close"><i className="bx bx-window-close label-icon font-size-16 align-middle"></i></button>
                     </ModalFooter>
                 </Modal>
 
@@ -1626,9 +1615,7 @@ const AP = () => {
                         ) : <p className="text-center">No data found.</p>}
                     </ModalBody>
                     <ModalFooter>
-                        <button type="button" className="btn btn-close-custom" onClick={togglePrModal}>
-                            <i className="bx bx-window-close label-icon font-size-16 align-middle me-2"></i> Close
-                        </button>
+                        <button type="button" className="btn btn-close-custom btn-icon" onClick={togglePrModal} title="Close"><i className="bx bx-window-close label-icon font-size-16 align-middle"></i></button>
                     </ModalFooter>
                 </Modal>
 
@@ -1654,7 +1641,7 @@ const AP = () => {
                                     <Row>
                                         <Col md={4}>
                                             <div className="d-flex mb-2">
-                                                <span className="bold-label" style={{ minWidth: '140px' }}>Category Type</span>
+                                                <span className="bold-label" style={{ minWidth: '140px' }}>Group Type</span>
                                                 <span>: {claimDetailData.CategoryType}</span>
                                             </div>
                                             <div className="d-flex mb-2">
@@ -1714,8 +1701,8 @@ const AP = () => {
                                 <DataTable value={claimDetailData.Details || []} className="p-datatable-sm" showGridlines responsiveLayout="scroll">
                                     <Column header="#" body={(_, { rowIndex }) => rowIndex + 1} headerStyle={{ backgroundColor: "#3e6e9e", color: "white", fontWeight: "bold", textAlign: "center", width: '3rem' }} />
                                     <Column field="claimtype" header="Claim Type" headerStyle={{ backgroundColor: "#3e6e9e", color: "white", fontWeight: "bold", textAlign: "center" }} />
-                                    <Column field="Purpose" header="Claim & Payment Description" headerStyle={{ backgroundColor: "#3e6e9e", color: "white", fontWeight: "bold", textAlign: "center" }} body={(r) => r.Purpose || r.ClaimAndPaymentDesc || "-"} />
-                                    <Column field="Amount" header="Amount" headerStyle={{ backgroundColor: "#3e6e9e", color: "white", fontWeight: "bold", textAlign: "center" }} className="text-end" body={(r) => r.Amount?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
+                                    <Column field="Purpose" header="Claim & Payment Details" headerStyle={{ backgroundColor: "#3e6e9e", color: "white", fontWeight: "bold", textAlign: "center" }} body={(r) => r.Purpose || r.ClaimAndPaymentDesc || "-"} />
+                                    <Column field="Amount" header="Value" headerStyle={{ backgroundColor: "#3e6e9e", color: "white", fontWeight: "bold", textAlign: "center" }} className="text-end" body={(r) => r.Amount?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
                                     <Column field="ExpenseDate" header="Expense Date" headerStyle={{ backgroundColor: "#3e6e9e", color: "white", fontWeight: "bold", textAlign: "center" }} body={(r) => r.ExpenseDate ? formatDate(r.ExpenseDate) : "-"} />
                                     <Column field="Purpose" header="Purpose" headerStyle={{ backgroundColor: "#3e6e9e", color: "white", fontWeight: "bold", textAlign: "center" }} />
                                 </DataTable>

@@ -410,7 +410,7 @@ const PaymentVoucher = ({ VoucherId }) => {
                 <th style={{ ...styles.cellCenter, width: "10%", backgroundColor: "#f2f2f2", color: "#000" }}>Claim No</th>
                 {/* <th style={styles.cellCenter}>Account No</th> */}
                 {/* <th style={styles.cellCenter}>Account Name</th> */}
-                {/* <th style={{...styles.cellCenter,width:"20%"}}>Description</th> */}
+                {/* <th style={{...styles.cellCenter,width:"20%"}}>Details</th> */}
                 <th style={{ ...styles.cellCenter, width: "62%", backgroundColor: "#f2f2f2", color: "#000" }}>Purpose</th>
                 <th style={{ ...styles.cellCenter, width: "14%", backgroundColor: "#f2f2f2", color: "#000" }}>Amount {header.currencyCode} </th>
               </tr>
@@ -441,7 +441,7 @@ const PaymentVoucher = ({ VoucherId }) => {
                 <th style={{ ...styles.cellCenter, backgroundColor: "#f2f2f2", color: "#000" }}>No</th>
                 <th style={{ ...styles.cellCenter, backgroundColor: "#f2f2f2", color: "#000" }}>Claim No</th>
                 {/* <th style={styles.cellCenter}>Code</th> */}
-                {/* <th style={styles.cellCenter}>Description</th> */}
+                {/* <th style={styles.cellCenter}>Details</th> */}
                 <th style={{ ...styles.cellCenter, backgroundColor: "#f2f2f2", color: "#000" }}>Purpose</th>
                 <th style={{ ...styles.cellCenter, backgroundColor: "#f2f2f2", color: "#000" }}>Amount {header.currencyCode} </th>
               </tr>
@@ -467,7 +467,7 @@ const PaymentVoucher = ({ VoucherId }) => {
         )
         }
         {/* Amount in Words */}
-        <p style={{ marginTop: 20 }}><strong>Amount in Words :</strong> {words}  </p>
+        <p style={{ marginTop: 20 }}><strong>Value in Words :</strong> {words}  </p>
 
         {/* Signature Section */}
         {/* <table >

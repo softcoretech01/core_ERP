@@ -204,9 +204,9 @@ const ManagePurchaseMemo = () => {
         return (
             <div className="row align-items-center g-3 clear-spa">
                 <div className="col-12 col-lg-3">
-                    <Button className="btn btn-danger btn-label" onClick={clearFilter}>
-                        <i className="mdi mdi-filter-off label-icon" /> Clear
-                    </Button>
+                    <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
                 </div>
                 <div className="col-12 col-lg-6 text-end">
                     <span className="me-3">
@@ -553,33 +553,23 @@ const ManagePurchaseMemo = () => {
                                 {/* Action Buttons */}
                                 <div className={`col-12 ${selectedFilterType ? 'col-lg-5' : 'col-lg-9'} d-flex justify-content-end flex-wrap gap-2`} >
                                     <div className="d-flex justify-content-end gap-2 align-items-center h-100">
-                                        <button
-                                            type="button"
-                                            className="btn btn-info"
-                                            onClick={searchData}
-                                        >
-                                            <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i>{" "}
-                                            Search
-                                        </button>
-                                        <button
-                                            type="button"
-                                            className="btn btn-danger"
-                                            onClick={cancelFilter}
-                                        >
-                                            <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>{" "}
-                                            Cancel
-                                        </button>
-                                        <button
-                                            type="button"
-                                            className="btn btn-secondary"
-                                            onClick={exportToExcel}
-                                        >
-                                            {" "}
-                                            <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i>{" "}
-                                            Export
-                                        </button>
+                                        <button type="button"
+                                            className="btn btn-info btn-icon"
+                                            onClick={searchData} title="Search">
+                    <i className="bx bx-search-alt"></i>
+                  </button>
+                                        <button type="button"
+                                            className="btn btn-danger btn-icon"
+                                            onClick={cancelFilter} title="Cancel">
+                    <i className="bx bx-window-close"></i>
+                  </button>
+                                        <button type="button"
+                                            className="btn btn-secondary btn-icon"
+                                            onClick={exportToExcel} title="Export">
+                    <i className="bx bx-export"></i>
+                  </button>
                                         {!isRestrictedUser && (
-                                            <button type="button" className="btn btn-success" onClick={linkAddPurchaseMemo}><i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>New</button>
+                                            <button type="button" className="btn btn-success btn-icon" onClick={linkAddPurchaseMemo} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                                         )}
                                     </div>
                                 </div>
@@ -772,14 +762,14 @@ const ManagePurchaseMemo = () => {
 
                             {/* <Row className="mt-3">
                                 <Col>
-                                    <Label>Remarks</Label>
+                                    <Label>Notes</Label>
                                     <Input type="textarea" rows="2" disabled value={selectedDetail.header?.Remarks} />
                                 </Col>
                             </Row> */}
 
                             <Row className="mt-3">
                                 <Col>
-                                    <Label>Remarks</Label>
+                                    <Label>Notes</Label>
                                     <Card className="p-2 bg-light border">
                                         <div style={{ whiteSpace: "pre-wrap" }}>
                                             {selectedDetail.header?.Remarks || "No remarks"}

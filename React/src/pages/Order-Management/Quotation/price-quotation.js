@@ -885,9 +885,7 @@ const PriceQuotation = () => {
                                                 }
                                             </div>
                                             <div className="col-12 col-lg-4 col-md-4 col-sm-4 button-items me-1">
-                                                <button type="button" className="btn btn-danger fa-pull-right" onClick={handleCancel}>
-                                                    <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel
-                                                </button>
+                                                <button type="button" className="btn btn-danger fa-pull-right btn-icon" onClick={handleCancel} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
 
                                                 <button type="button" disabled={IsAdmin == 0} className="btn btn-info fa-pull-right" onClick={(e) => openModal2(e, "save")}>
                                                     <i className="bx bx-comment-check label-icon font-size-16 align-middle me-2"></i>Update
@@ -956,7 +954,7 @@ const PriceQuotation = () => {
                                                                 <div className="col-xl-4">
                                                                     <Col md="12">
                                                                         <FormGroup>
-                                                                            <Label for="CustomerId" className="required-label">Customer</Label>
+                                                                            <Label for="CustomerId" className="required-label">Client</Label>
 
 
                                                                             <AutoComplete disabled field="Customer" value={selectedCustomer}
@@ -1058,7 +1056,7 @@ const PriceQuotation = () => {
                                                                 <div className="col-xl-4">
                                                                     <Col md="12">
                                                                         <FormGroup>
-                                                                            <Label for="CustomerContactId" className="required-label">Customer Contact</Label>
+                                                                            <Label for="CustomerContactId" className="required-label">Client Contact</Label>
                                                                             <Input
                                                                                 disabled
                                                                                 type="select"
@@ -1080,7 +1078,7 @@ const PriceQuotation = () => {
                                                                     <Col md="12">
                                                                         <FormGroup>
                                                                             <Label for="CustomerContactId" className="required-label">
-                                                                                Customer Operation Contact
+                                                                                Client Operation Contact
                                                                             </Label>
                                                                             <Select
                                                                                 components={animatedComponents}
@@ -1324,7 +1322,7 @@ const PriceQuotation = () => {
                                                                                                         <div className="col-12 col-lg-8 col-md-8 col-sm-8 text-left">{quotationDetails[index].Pressure}</div>
                                                                                                     </div>
                                                                                                     <div className="d-flex align-items-center gap-2">
-                                                                                                        <div className="col-12 col-lg-4 col-md-4 col-sm-4 text-left"><strong>Description:</strong></div>
+                                                                                                        <div className="col-12 col-lg-4 col-md-4 col-sm-4 text-left"><strong>Details:</strong></div>
                                                                                                         <div className="col-12 col-lg-8 col-md-8 col-sm-8 text-left">{quotationDetails[index].GasDescription}</div>
                                                                                                     </div>
                                                                                                 </div>

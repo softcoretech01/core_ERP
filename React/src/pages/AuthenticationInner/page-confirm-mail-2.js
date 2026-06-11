@@ -11,7 +11,7 @@ export default class ConfirmMail2 extends Component {
   render() {
     //meta title
     document.title =
-      "Confirm Mail 2 | BTG Gas & Dashboard Template";
+      "Confirm Mail 2 | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div>

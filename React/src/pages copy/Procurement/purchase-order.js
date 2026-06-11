@@ -113,9 +113,7 @@ const ManagePurchaseOrder = () => {
     const renderHeader = () => (
         <div className="row align-items-center g-3 clear-spa">
             <div className="col-12 col-lg-6">
-                <Button className="btn btn-danger btn-label" onClick={clearFilter}>
-                    <i className="mdi mdi-filter-off label-icon" /> Clear
-                </Button>
+                <Button className="btn btn-danger " onClick={clearFilter} title="Clear"><i className="bx bx-x font-size-16 align-middle"></i></Button>
             </div>
             <div className="col-12 col-lg-3 text-end">
                 <span className="me-4">
@@ -241,31 +239,20 @@ const ManagePurchaseOrder = () => {
                                     className="col-12 col-lg-8 text-end"
                                 >
                                     <div className="d-flex justify-content-end gap-2 align-items-center h-100">
-                                        <button
-                                            type="button"
+                                        <button type="button"
                                             className="btn btn-info"
-                                        >
-                                            <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i>{" "}
-                                            Search
-                                        </button>
-                                        <button
-                                            type="button"
+                                         title="{" "}
+                                            Search><i className="bx bx-search-alt font-size-16 align-middle"></i></button>
+                                        <button type="button"
                                             className="btn btn-danger"
-                                        >
-                                            <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>{" "}
-                                            Cancel
-                                        </button>
-                                        <button
-                                            type="button"
+                                         title="{" "}
+                                            Cancel><i className="bx bx-x-circle font-size-16 align-middle"></i></button>
+                                        <button type="button"
                                             className="btn btn-secondary"
-                                        >
+                                         title="{" "}
                                             {" "}
-                                            <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i>{" "}
-                                            Export
-                                        </button>
-                                        <button type="button" className="btn btn-success" onClick={linkAddPurchaseOrder}>
-                                            <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i> New
-                                        </button>
+                                            Export><i className="bx bx-export font-size-16 align-middle"></i></button>
+                                        <button type="button" className="btn btn-success" onClick={linkAddPurchaseOrder} title="New"><i className="bx bx-plus font-size-16 align-middle"></i></button>
                                     </div>
                                 </div>
                             </div>
@@ -319,8 +306,7 @@ const ManagePurchaseOrder = () => {
                                     Yes
                                 </Button>
                                 <Button color="danger" size="lg" className="btn btn-danger" onClick={() => setIsModalOpen2(false)}>
-                                    Cancel
-                                </Button>
+                                    Cancel><i className="bx bx-x-circle font-size-16 align-middle"></i></Button>
                             </div>
                         </Col>
                     </Row>
@@ -456,12 +442,8 @@ const ManagePurchaseOrder = () => {
 
                                                     <div className="row align-items-center g-3 justify-content-end">
                                                         <div className="col-md-12 text-end button-items">
-                                                            <Button type="submit" className="btn btn-info">
-                                                                <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i> Save
-                                                            </Button>
-                                                            <Button type="button" className="btn btn-danger" onClick={toggleModal}>
-                                                                <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i> Cancel
-                                                            </Button>
+                                                            <Button type="submit" className="btn btn-info" title="Save"><i className="bx bx-save font-size-16 align-middle"></i></Button>
+                                                            <Button type="button" className="btn btn-danger" onClick={toggleModal} title="Cancel"><i className="bx bx-x-circle font-size-16 align-middle"></i></Button>
                                                         </div>
                                                     </div>
                                                 </Form>

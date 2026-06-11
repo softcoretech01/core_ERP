@@ -289,9 +289,9 @@ const ProcurementManagePurchaseRequistion = () => {
         return (
             <div className="row align-items-center g-3 clear-spa">
                 <div className="col-12 col-lg-2">
-                    <Button className="btn btn-danger btn-label" onClick={clearFilter}>
-                        <i className="mdi mdi-filter-off label-icon" /> Clear
-                    </Button>
+                    <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
                 </div>
 
                 <div className="col-12 col-lg-8 text-end">
@@ -1075,11 +1075,11 @@ const ProcurementManagePurchaseRequistion = () => {
 
 
                                 <div className={`col-12 ${selectedFilterType ? 'col-lg-5' : 'col-lg-9'} d-flex justify-content-end flex-wrap gap-2`} >
-                                    <button type="button" className="btn btn-info" onClick={searchData}> <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search</button>
-                                    <button type="button" className="btn btn-danger" onClick={cancelFilter}><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel</button>
-                                    <button type="button" className="btn btn-secondary" onClick={exportToExcel}> <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i> Export</button>
+                                    <button type="button" className="btn btn-info btn-icon" onClick={searchData} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                                    <button type="button" className="btn btn-danger btn-icon" onClick={cancelFilter} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                    <button type="button" className="btn btn-secondary btn-icon" onClick={exportToExcel} title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
                                     {!isRestrictedUser && (
-                                        <button type="button" className="btn btn-success" onClick={linkAddPurchaseRequisition}><i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>New</button>
+                                        <button type="button" className="btn btn-success btn-icon" onClick={linkAddPurchaseRequisition} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                                     )}
                                 </div>
                             </div>
@@ -1168,7 +1168,7 @@ const ProcurementManagePurchaseRequistion = () => {
                                     /> */}
                                     <Column
                                         field="NetAmount"
-                                        header="Total Amount"
+                                        header="Total Value"
                                         filter
                                         filterPlaceholder="Search by total amount"
                                         className="text-right"
@@ -1186,7 +1186,7 @@ const ProcurementManagePurchaseRequistion = () => {
                                     />
                                     {/* <Column
                                         field="NetAmount"
-                                        header="Total Amount"
+                                        header="Total Value"
                                         filter
                                         className="text-lg-end"
                                         filterPlaceholder="Search by TotalAmt"
@@ -1427,7 +1427,7 @@ const ProcurementManagePurchaseRequistion = () => {
                                 <Column field="TaxPerc" header="Tax %" />
                                 <Column
                                     field="TaxValue"
-                                    header="Tax Amount"
+                                    header="Tax Value"
                                     body={(rowData) =>
                                         rowData.TaxValue?.toLocaleString('en-US', {
                                             style: 'decimal',
@@ -1439,7 +1439,7 @@ const ProcurementManagePurchaseRequistion = () => {
                                 <Column field="vatPerc" header="VAT %" />
                                 <Column
                                     field="vatValue"
-                                    header="VAT Amount"
+                                    header="VAT Value"
                                     body={(rowData) =>
                                         rowData.vatValue?.toLocaleString('en-US', {
                                             style: 'decimal',
@@ -1450,7 +1450,7 @@ const ProcurementManagePurchaseRequistion = () => {
                                 />
                                 <Column
                                     field="NetTotal"
-                                    header="Total Amount"
+                                    header="Total Value"
                                     body={(rowData) =>
                                         rowData.NetTotal?.toLocaleString('en-US', {
                                             style: 'decimal',
@@ -1465,7 +1465,7 @@ const ProcurementManagePurchaseRequistion = () => {
 
                             <Row className="mt-3">
                                 <Col>
-                                    <Label>PM Remarks</Label>
+                                    <Label>PM Notes</Label>
                                     <Card className="p-2 bg-light border">
                                         <div style={{ whiteSpace: "pre-wrap" }}>
                                             {selectedDetail.Header?.Memoremarks || "No pm remarks"}
@@ -1476,7 +1476,7 @@ const ProcurementManagePurchaseRequistion = () => {
 
                             <Row className="mt-3">
                                 <Col>
-                                    <Label>Remarks</Label>
+                                    <Label>Notes</Label>
                                     <Card className="p-2 bg-light border">
                                         <div style={{ whiteSpace: "pre-wrap" }}>
                                             {selectedDetail.Header?.Remarks || "No remarks"}
@@ -1674,9 +1674,7 @@ const ProcurementManagePurchaseRequistion = () => {
                     </div>
                 </ModalBody>
                 <ModalFooter>
-                    <Button color="primary" onClick={handleSendReply}>
-                        <i className="bx bx-send me-1"></i> Send Reply
-                    </Button>
+                    <button type="button" color="primary" onClick={handleSendReply} title="Send Reply" className="btn-icon"><i className="bx bx-send"></i></button>
                     <Button color="secondary" onClick={() => setDiscussionModalOpen(false)}>Cancel</Button>
                 </ModalFooter>
             </Modal>

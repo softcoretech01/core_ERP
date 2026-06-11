@@ -425,9 +425,9 @@ const[selectedrowforinvoice,setselectedrowforinvoice]=useState();
   const renderHeader = () => (
     <div className="row align-items-center g-3 clear-spa">
       <div className="col-12 col-lg-3">
-        <Button className="btn btn-danger" onClick={clearFilter}>
-          <i className="mdi mdi-filter-off label-icon" /> Clear
-        </Button>
+        <button type="button" className="btn btn-danger btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
       </div>
       <div className="col-12 col-lg-6 text-end">
       <span className="me-4">
@@ -954,47 +954,27 @@ ACK
                   </div>
                 </div> */}
                 <div className="col-12 col-lg-5 text-end button-items">
-                  <button
-                    type="button"
-                    className="btn btn-info"
+                  <button type="button"
+                    className="btn btn-info btn-icon"
                     onClick={getAllPackingList}
-                  >
-                    <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i>
-                    Search
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-danger"
+                   title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                  <button type="button"
+                    className="btn btn-danger btn-icon"
                     onClick={cancelFilter}
-                  >
-                    <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>
-                    Cancel
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
+                   title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                  <button type="button"
+                    className="btn btn-secondary btn-icon"
                     onClick={ExportAll}
-                  >
-                    <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i>
-                    Export
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-success"
+                   title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
+                  <button type="button"
+                    className="btn btn-success btn-icon"
                     onClick={handleAddPacking}
-                  >
-                    <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>
-                    New
-                  </button>
+                   title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
 
-                  <button
-                    type="button"
-                    className="btn btn-info"
+                  <button type="button"
+                    className="btn btn-info btn-icon"
                     
-                  >
-                    <i className="bx bx-cog label-icon font-size-16 align-middle me-2"></i>
-                    Generate Invoice
-                  </button>
+                   title="Generate Invoice"><i className="bx bx-cog label-icon font-size-16 align-middle"></i></button>
                 </div>
               </div>
             </Card>
@@ -1210,8 +1190,7 @@ ACK
             {uploadtype == "upload" ? "" : "ACK"} Upload File for{" "}
             {selectedRowData?.PackNo}
           </h5>
-          <button
-            type="button"
+          <button type="button"
             className="btn-close"
             onClick={() => setModalOpen(false)}
           ></button>
@@ -1239,15 +1218,13 @@ ACK
           )}
         </div>
         <div className="modal-footer">
-          <button
-            type="button"
+          <button type="button"
             className="btn btn-secondary"
             onClick={() => setModalOpen(false)}
           >
             Cancel
           </button>
-          <button
-            type="button"
+          <button type="button"
             className="btn btn-success"
             onClick={handleUpload}
           >
@@ -1263,8 +1240,7 @@ ACK
             Barcode for{" "}
             {selectedBarcodeData?.PackNo}
           </h5>
-          <button
-            type="button"
+          <button type="button"
             className="btn-close"
             onClick={() => setBarcodeOpen(false)}
           ></button>
@@ -1319,15 +1295,13 @@ ACK
           </div>
         </div>
         <div className="modal-footer">
-          <button
-            type="button"
+          <button type="button"
             className="btn btn-secondary"
             onClick={() => setBarcodeOpen(false)}
           >
             Cancel
           </button>
-          <button
-            type="button"
+          <button type="button"
             className="btn btn-success"
             
             onClick={() => opeConfirmationnModal(1)}
@@ -1427,8 +1401,7 @@ ACK
            Invoice Log for DO No{" : "}
             {selectedrowforinvoice?.dono}
           </h5>
-          <button
-            type="button"
+          <button type="button"
             className="btn-close"
             onClick={() => setInvoiceStatusOpen(false)}
           ></button>
@@ -1441,7 +1414,7 @@ ACK
                 <table border="1" cellPadding="8" cellSpacing="0" width="100%">
                   <thead>
                     <tr>
-                      <th className="text-center">Customer </th>
+                      <th className="text-center">Client </th>
                       <th className="text-center">Invoice No.</th>
                       <th className="text-center">Invoice Status</th>
                       <th className="text-center">Invoice Date</th>
@@ -1472,8 +1445,7 @@ ACK
           </div>
         </div>
         <div className="modal-footer">
-          <button
-            type="button"
+          <button type="button"
             className="btn btn-secondary"
             onClick={() => setInvoiceStatusOpen(false)}
           >

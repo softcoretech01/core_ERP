@@ -477,7 +477,7 @@ const EditDnCn = () => {
                     <CardBody>
                         <div className="d-flex justify-content-between align-items-center mb-4">
                             <h4 className="card-title">Debit Note</h4>
-                            <Button color="primary" style={{ color: "white" }} onClick={addDebitRow}><i className="bx bx-plus"></i> Add Line</Button>
+                            <button type="button" color="primary" style={{ color: "white" }} onClick={addDebitRow} title="Add Line" className="btn-icon"><i className="bx bx-plus"></i></button>
                         </div>
 
                         {/* Debit Header */}
@@ -502,12 +502,12 @@ const EditDnCn = () => {
                                 />
                             </Col>
                             <Col md={5}>
-                                <label className="form-label">Customer</label>
+                                <label className="form-label">Client</label>
                                 <Select
                                     value={debitHeader.customer}
                                     onChange={(opt) => handleDebitHeaderChange("customer", opt)}
                                     options={customerOptions}
-                                    placeholder="Select Customer"
+                                    placeholder="Select Client"
                                 />
                             </Col>
                             <Col md={3}>
@@ -531,8 +531,8 @@ const EditDnCn = () => {
                                         <th style={{ minWidth: '100px' }}>UOM</th>
                                         <th style={{ minWidth: '80px' }}>Qty</th>
                                         <th style={{ minWidth: '120px' }}>Unit Price</th>
-                                        <th style={{ minWidth: '120px' }}>Total Amount</th>
-                                        <th style={{ minWidth: '180px' }}>Description</th>
+                                        <th style={{ minWidth: '120px' }}>Total Value</th>
+                                        <th style={{ minWidth: '180px' }}>Details</th>
                                         <th style={{ width: '40px' }}></th>
                                     </tr>
                                 </thead>
@@ -630,7 +630,7 @@ const EditDnCn = () => {
                     <CardBody>
                         <div className="d-flex justify-content-between align-items-center mb-4">
                             <h4 className="card-title">Credit Note</h4>
-                            <Button color="primary" style={{ color: "white" }} onClick={addCreditRow}><i className="bx bx-plus"></i> Add Line</Button>
+                            <button type="button" color="primary" style={{ color: "white" }} onClick={addCreditRow} title="Add Line" className="btn-icon"><i className="bx bx-plus"></i></button>
                         </div>
 
                         {/* Credit Header */}
@@ -655,12 +655,12 @@ const EditDnCn = () => {
                                 />
                             </Col>
                             <Col md={5}>
-                                <label className="form-label">Customer</label>
+                                <label className="form-label">Client</label>
                                 <Select
                                     value={creditHeader.customer}
                                     onChange={(opt) => handleCreditHeaderChange("customer", opt)}
                                     options={customerOptions}
-                                    placeholder="Select Customer"
+                                    placeholder="Select Client"
                                 />
                             </Col>
                             <Col md={3}>
@@ -684,8 +684,8 @@ const EditDnCn = () => {
                                         <th style={{ minWidth: '100px' }}>UOM</th>
                                         <th style={{ minWidth: '80px' }}>Qty</th>
                                         <th style={{ minWidth: '120px' }}>Unit Price</th>
-                                        <th style={{ minWidth: '120px' }}>Total Amount</th>
-                                        <th style={{ minWidth: '180px' }}>Description</th>
+                                        <th style={{ minWidth: '120px' }}>Total Value</th>
+                                        <th style={{ minWidth: '180px' }}>Details</th>
                                         <th style={{ width: '40px' }}></th>
                                     </tr>
                                 </thead>

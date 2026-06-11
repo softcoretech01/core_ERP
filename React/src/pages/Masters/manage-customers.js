@@ -169,14 +169,12 @@ const ManageCustomer = () => {
     return (
       <div className="row align-items-center g-3 clear-spa">
         <div className="col-12 col-lg-3">
-          <Button
-            className="btn btn-danger btn-label"
+          <button type="button"
+            className="btn btn-danger  btn-icon"
             onClick={clearFilter}
-            outlined
-          >
-            <i className="mdi mdi-filter-off label-icon" />
-            Clear
-          </Button>
+            title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
         </div>
         <div className="col-12 col-lg-3">
           <input
@@ -346,7 +344,7 @@ const ManageCustomer = () => {
                   <div className="d-flex align-items-center gap-2">
                     <div className="col-12 col-lg-4 col-md-4 col-sm-4 text-center">
                       <label htmlFor="name" className="form-label mb-0">
-                        Customer Name
+                        Client Name
                       </label>
                     </div>
                     <div className="col-12 col-lg-8 col-md-8 col-sm-8">
@@ -412,23 +410,14 @@ const ManageCustomer = () => {
                   className="col-12 col-lg-4 text-end button-items"
                   style={{ marginLeft: '32%' }}
                 >
-                  <button type="button" className="btn btn-info" onClick={handleSearch}>
-                    {" "}
-                    <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i>{" "}
-                    Search
+                  <button type="button" className="btn btn-info btn-icon" title="Search" onClick={handleSearch}>
+                    <i className="bx bx-search-alt"></i>
                   </button>
-                  <button type="button" className="btn btn-danger" onClick={handleSearchCancel}>
-                    <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>
-                    Cancel
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-success"
+                  <button type="button" className="btn btn-danger btn-icon" onClick={handleSearchCancel} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                  <button type="button"
+                    className="btn btn-success btn-icon"
                     onClick={linkAddcustomer}
-                  >
-                    <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>
-                    New
-                  </button>
+                   title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                 </div>
               </div>
             </Card>
@@ -524,22 +513,24 @@ const ManageCustomer = () => {
           <Row>
             <Col>
               <div className="text-center mt-3 button-items">
-                <Button
-                  className="btn btn-info"
+                <button type="button"
+                  className="btn btn-info btn-icon"
                   color="success"
                   size="lg"
+                  title="Yes"
                   onClick={onSwitchChange}
                 >
-                  Yes
-                </Button>
-                <Button
+                  <i className="bx bx-check"></i>
+                </button>
+                <button type="button"
                   color="danger"
                   size="lg"
-                  className="btn btn-danger"
+                  className="btn btn-danger btn-icon"
+                  title="Cancel"
                   onClick={() => setIsModalOpen(false)}
                 >
-                  Cancel
-                </Button>
+                  <i className="bx bx-x"></i>
+                </button>
               </div>
             </Col>
           </Row>

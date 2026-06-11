@@ -262,10 +262,9 @@ const [itemNameOptions, setItemNameOptions] = useState([]);
             return (
                 <div className="row align-items-center g-3 clear-spa">
                     <div className="col-12 col-lg-3">
-                        <Button className="btn btn-danger btn-label" onClick={clearFilter} outlined >
-                            <i className="mdi mdi-filter-off label-icon" />
-                            Clear
-                        </Button>
+                        <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
                     </div>
                     <div className="col-12 col-lg-3">
                         <input className="form-control" type="text" value={globalFilterValue} onChange={onGlobalFilterChange} placeholder="Keyword Search" />
@@ -417,9 +416,9 @@ const [itemNameOptions, setItemNameOptions] = useState([]);
                                     )}
 
                                     <div className={`col-12 ${selectedFilterType ? 'col-lg-5' : 'col-lg-9'} d-flex justify-content-end flex-wrap gap-2`} >
-                                        <button type="button" className="btn btn-info" onClick={searchData}> <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search</button>
-                                        <button type="button" className="btn btn-danger" onClick={cancelFilter}><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel</button>
-                                        <button type="button" className="btn btn-success" onClick={linkAddsupplier}><i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>New</button>
+                                        <button type="button" className="btn btn-info btn-icon" onClick={searchData} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                                        <button type="button" className="btn btn-danger btn-icon" onClick={cancelFilter} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                        <button type="button" className="btn btn-success btn-icon" onClick={linkAddsupplier} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                                     </div>
                                 </div>
                             </Card>
@@ -443,7 +442,7 @@ const [itemNameOptions, setItemNameOptions] = useState([]);
                                         {/* <Column field="itemcode" header="Item Code"   style={{ width: '10%' }} className="text-center" />
                                         <Column field="itemname" header="Item Name"    />
                                         <Column field="groupname" header="Item Group"  />
-                                        <Column field="categoryname" header="Item Category"   />
+                                        <Column field="categoryname" header="Item Group"   />
                                         <Column field="IsActive" header="Active"   body={actionBodyTemplate2} className="text-center" headerClassName="text-center" style={{ width: '8%' }} />
                                         <Column field="actions" header="Action"  body={actionBodyTemplate} className="text-center" headerClassName="text-center" style={{ width: '8%' }} /> */}
 
@@ -478,9 +477,9 @@ const [itemNameOptions, setItemNameOptions] = useState([]);
     {/* Item Category Column with Filter */}
     <Column 
         field="categoryname" 
-        header="Item Category" 
+        header="Item Group" 
         filter  // Enable filtering
-        filterPlaceholder="Search by Category Name" 
+        filterPlaceholder="Search by Group Name" 
         filterMatchMode="startsWith" // Match mode: startsWith
     />
     

@@ -150,9 +150,9 @@ const ManageGl = () => {
     const renderHeader = () => (
         <div className="row align-items-center g-3">
             <div className="col-12 col-lg-8">
-                <Button className="btn btn-danger" onClick={clearFilter}>
-                    <i className="mdi mdi-filter-off label-icon" /> Clear
-                </Button>
+                <button type="button" className="btn btn-danger btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
             </div>
             <div className="col-12 col-lg-4">
                 <input
@@ -277,27 +277,18 @@ const ManageGl = () => {
                                     className={`col-12 ${selectedFilterType ? "col-lg-5" : "col-lg-9"
                                         } d-flex justify-content-end flex-wrap gap-2`}
                                 >
-                                    <button
-                                        type="button"
-                                        className="btn btn-info"
+                                    <button type="button"
+                                        className="btn btn-info btn-icon"
                                         onClick={searchData}
-                                    >
-                                        <i className="bx bx-search-alt me-2"></i> Search
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="btn btn-danger"
+                                     title="Search"><i className="bx bx-search-alt"></i></button>
+                                    <button type="button"
+                                        className="btn btn-danger btn-icon"
                                         onClick={cancelFilter}
-                                    >
-                                        <i className="bx bx-window-close me-2"></i> Cancel
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="btn btn-success"
+                                     title="Cancel"><i className="bx bx-window-close"></i></button>
+                                    <button type="button"
+                                        className="btn btn-success btn-icon"
                                         onClick={addNew}
-                                    >
-                                        <i className="bx bx-plus me-2"></i> New
-                                    </button>
+                                     title="New"><i className="bx bx-plus"></i></button>
                                 </div>
                             </div>
                         </Card>
@@ -322,7 +313,7 @@ const ManageGl = () => {
                                 >
                                     <Column field="glcode" header="Gl Code" style={{ width: "12%" }} className="text-center" />
                                     <Column field="glname" header="Gl Name" />
-                                    <Column field="categoryname" header="Category Name" />
+                                    <Column field="categoryname" header="Group Name" />
                                     <Column field="accounttypename" header="AccountType Name" />
                                     <Column field="IsActive" header="Active" body={actionBodyTemplate2} className="text-center" style={{ width: "10%" }} />
                                     <Column field="actions" header="Action" body={actionBodyTemplate} className="text-center" style={{ width: "10%" }} />

@@ -175,8 +175,7 @@ export default class Settings extends Component {
                         aria-label="Recipient's username"
                         aria-describedby="button-addon2"
                       />
-                      <button
-                        className="btn btn-primary"
+                      <button className="btn btn-primary"
                         type="button"
                         id="button-addon2"
                       >

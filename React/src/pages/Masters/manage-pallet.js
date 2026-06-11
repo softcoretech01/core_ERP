@@ -125,10 +125,9 @@ const ManagePallet = () => {
         return (
             <div className="row align-items-center g-3 clear-spa">
                 <div className="col-12 col-lg-3">
-                    <Button className="btn btn-danger btn-label" onClick={clearFilter} outlined >
-                        <i className="mdi mdi-filter-off label-icon" />
-                        Clear
-                    </Button>
+                    <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
                 </div>
                 <div className="col-12 col-lg-3">
                     <input className="form-control" type="text" value={globalFilterValue} onChange={onGlobalFilterChange} placeholder="Keyword Search" />
@@ -383,37 +382,23 @@ const ManagePallet = () => {
                                             /> 
                                         </div>
                                         {/* <div className="col-12 col-lg-6 col-md-6 col-sm-6 text-left button-items">
-                                            <button type="button" className="btn btn-info me-2" onClick={handleSearch}>
-                                                <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search
-                                            </button>
-                                            <button
-                                                type="button"
-                                                className="btn btn-danger"
+                                            <button type="button" className="btn btn-info me-2 btn-icon" onClick={handleSearch} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                                            <button type="button"
+                                                className="btn btn-danger btn-icon"
                                                 onClick={handleCancel}
-                                            >
-                                                <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>
-                                                Cancel
-                                            </button>
+                                             title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                                         </div> */}
                                     </div>
                                 </div>
                                 <div className="col-12 col-lg-4 text-end button-items">
                                     {/* <button type="button" className="btn btn-success" onClick={toggleModal}> */}
                                    
-                                    <button type="button" className="btn btn-info me-2" onClick={handleSearch}>
-                                        <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="btn btn-danger"
+                                    <button type="button" className="btn btn-info me-2 btn-icon" onClick={handleSearch} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                                    <button type="button"
+                                        className="btn btn-danger btn-icon"
                                         onClick={handleCancel}
-                                    >
-                                        <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>
-                                        Cancel
-                                    </button>
-                                    <button type="button" className="btn btn-success me-2" onClick={linkAddpallet}>
-                                        <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>New
-                                    </button>
+                                     title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                    <button type="button" className="btn btn-success me-2 btn-icon" onClick={linkAddpallet} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                                 </div>
                             </div>
                         </Card>
@@ -585,12 +570,8 @@ const ManagePallet = () => {
 
                                                     <div className="row align-items-center g-3 justify-content-end">
                                                         <div className="col-md-12 text-end button-items">
-                                                            <Button type="submit" className="btn btn-info">
-                                                                <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i>Save
-                                                            </Button>
-                                                            <Button type="button" className="btn btn-danger" onClick={toggleModal}>
-                                                                <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel
-                                                            </Button>
+                                                            <button type="button"  className="btn btn-info btn-icon" title="Save"><i className="bx bxs-save label-icon font-size-16 align-middle"></i></button>
+                                                            <button type="button"  className="btn btn-danger btn-icon" onClick={toggleModal} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                                                         </div>
                                                     </div>
                                                 </Form>

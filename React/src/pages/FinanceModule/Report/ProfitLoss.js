@@ -155,8 +155,8 @@ if(response.status){
           <Col md="12" className="text-end mt-2">
             <button className="btn btn-primary me-2" onClick={fetchProfitLoss}>Search</button>
             <button className="btn btn-danger me-2" onClick={handleCancelFilters}>Cancel</button>
-            <button className="btn btn-info me-2" onClick={handlePrint}><i className="bx bx-printer me-2"></i> Print</button>
-            <button className="btn btn-secondary" onClick={exportToExcel}><i className="bx bx-export me-2"></i> Export</button>
+            <button className="btn btn-info me-2 btn-icon" onClick={handlePrint} title="Print"><i className="bx bx-printer"></i></button>
+            <button className="btn btn-secondary btn-icon" onClick={exportToExcel} title="Export"><i className="bx bx-export"></i></button>
           </Col>
         </Row>
 
@@ -177,12 +177,12 @@ if(response.status){
   globalFilterFields={["category", "type", "currency", "amount"]}
   showGridlines
 >
-  <Column field="category" header="Category" />
+  <Column field="category" header="Group" />
   <Column field="type" header="Type" />
   <Column field="currency" header="Currency" />
   <Column
     field="amount"
-    header="Amount"
+    header="Value"
     body={(d) =>
       d.amount.toLocaleString("en-US", {
         minimumFractionDigits: 2,
@@ -203,10 +203,10 @@ if(response.status){
                   <table style={{ width: "100%", borderCollapse: "collapse" }}>
                     <thead>
                       <tr>
-                        <th>Category</th>
+                        <th>Group</th>
                         <th>Type</th>
                         <th>Currency</th>
-                        <th>Amount</th>
+                        <th>Value</th>
                       </tr>
                     </thead>
                     <tbody>

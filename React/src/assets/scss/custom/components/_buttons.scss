@@ -89,29 +89,162 @@ button,a {
 
 .btn-info {
   color: #fff;
-  background-color: #2196F3;
-  border-color: #2196F3;
+  background-color: #c59b27;
+  border-color: #c59b27;
 }
+
+.btn-info:hover {
+  color: #fff;
+  background-color: #a67f1e;
+  border-color: #a67f1e;
+}
+
 .btn { 
   font-weight: 600;
 }
- .btn-danger {
+
+.btn-danger {
   color: #fff;
-  background-color: rgb(207.4, 90.1, 90.1); 
+  background-color: #b94040; 
+  border-color: #b94040;
 }
 
 .btn-danger:hover {
   color: #fff;
-  background-color: #f46a6a; 
+  background-color: #952f2f; 
+  border-color: #952f2f;
 }
 
 .btn-success {
   color: #fff;
-  background-color: #689F38;
-  border-color: #689F38;
+  background-color: #2e7d52;
+  border-color: #2e7d52;
+}
+
+.btn-success:hover {
+  color: #fff;
+  background-color: #236040;
+  border-color: #236040;
 }
 
 .btn-warning {
   color: #fff;
-  background-color: #ee9806; 
+  background-color: #d4841a;
+  border-color: #d4841a; 
 }
+
+.btn-warning:hover {
+  color: #fff;
+  background-color: #b5700f;
+  border-color: #b5700f; 
+}
+
+.btn-primary {
+  color: #fff;
+  background-color: #4E342E;
+  border-color: #4E342E; 
+}
+
+.btn-primary:hover {
+  color: #fff;
+  background-color: #3a2520;
+  border-color: #3a2520; 
+}
+
+// Icon-only buttons
+.btn-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  border-radius: 6px !important;
+  line-height: 1 !important;
+  position: relative;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease !important;
+
+  i {
+    font-size: 1.5rem !important;
+    line-height: 1;
+    color: #fff !important;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2) !important;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  // Search / info — Amber Gold (theme primary action)
+  &.btn-info {
+    background-color: #c59b27 !important;
+    border-color: #c59b27 !important;
+    color: #fff !important;
+    &:hover, &:focus {
+      background-color: #a67f1e !important;
+      border-color: #a67f1e !important;
+    }
+  }
+
+  // Primary — Dark Brown
+  &.btn-primary {
+    background-color: #4E342E !important;
+    border-color: #4E342E !important;
+    color: #fff !important;
+    &:hover, &:focus {
+      background-color: #3a2520 !important;
+      border-color: #3a2520 !important;
+    }
+  }
+
+  // New / positive — Deep Teal Green
+  &.btn-success {
+    background-color: #2e7d52 !important;
+    border-color: #2e7d52 !important;
+    color: #fff !important;
+    &:hover, &:focus {
+      background-color: #236040 !important;
+      border-color: #236040 !important;
+    }
+  }
+
+  // Cancel / destructive — Muted Red
+  &.btn-danger {
+    background-color: #b94040 !important;
+    border-color: #b94040 !important;
+    color: #fff !important;
+    &:hover, &:focus {
+      background-color: #952f2f !important;
+      border-color: #952f2f !important;
+    }
+  }
+
+  // Warning — Amber
+  &.btn-warning {
+    background-color: #d4841a !important;
+    border-color: #d4841a !important;
+    color: #fff !important;
+    &:hover, &:focus {
+      background-color: #b5700f !important;
+      border-color: #b5700f !important;
+    }
+  }
+
+  // Secondary — Gold
+  &.btn-secondary {
+    background-color: #D4AF37 !important;
+    border-color: #D4AF37 !important;
+    color: #3a2a1a !important;
+    i { color: #3a2a1a !important; }
+    &:hover, &:focus {
+      background-color: #b8952d !important;
+      border-color: #b8952d !important;
+    }
+  }
+}
+
+

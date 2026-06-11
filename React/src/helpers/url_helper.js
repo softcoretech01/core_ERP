@@ -35,10 +35,10 @@ export const DELETE_ORDER = "/delete/order"
 //CART DATA
 export const GET_CART_DATA = "/cart"
 //CUSTOMERS
-export const GET_CUSTOMERS = "/customers"
-export const ADD_NEW_CUSTOMER = "/add/customer"
-export const UPDATE_CUSTOMER = "/update/customer"
-export const DELETE_CUSTOMER = "/delete/customer"
+export const GET_CUSTOMERS = "/clients"
+export const ADD_NEW_CUSTOMER = "/add/client"
+export const UPDATE_CUSTOMER = "/update/client"
+export const DELETE_CUSTOMER = "/delete/client"
 //SHOPS
 export const GET_SHOPS = "/shops"
 //CRYPTO

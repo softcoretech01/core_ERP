@@ -14,7 +14,7 @@ import CarouselPage from "./CarouselPage";
 export default class Recoverpw2 extends Component {
   render() {
      //meta title
-     document.title="Recover Password 2 | BTG Gas & Dashboard Template";
+     document.title="Recover Password 2 | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div>

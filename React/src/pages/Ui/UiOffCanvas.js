@@ -63,7 +63,7 @@ class UiOffCanvas extends Component {
 
   render() {
      //meta title
-     document.title="OffCanvas | BTG Gas & Dashboard Template";
+     document.title="OffCanvas | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

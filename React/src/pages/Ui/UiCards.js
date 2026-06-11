@@ -37,7 +37,7 @@ class UiCards extends Component {
 
   render() {
     //meta title
-    document.title = "Cards | BTG Gas & Dashboard Template";
+    document.title = "Cards | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

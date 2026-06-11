@@ -964,8 +964,7 @@ debugger;
                         className="button-items"
                         style={{ marginRight: "2px" }}
                       >
-                        <button
-                          type="button"
+                        <button type="button"
                           className="btn btn-info"
                           onClick={e => openpopup(e, 0)}
                           disabled={isSubmitting}
@@ -973,8 +972,7 @@ debugger;
                           <i className="bx bx-comment-check me-2"></i>{" "}
                           {headerData.id ? "Update" : "Save"}
                         </button>
-                        <button
-                          type="button"
+                        <button type="button"
                           className="btn btn-success"
                           onClick={e => openpopup(e, 1)}
                           disabled={isSubmitting}
@@ -983,8 +981,7 @@ debugger;
                         </button>
                         {/* <button type="button" className="btn btn-warning">Print</button>
                                                 <button type="button" className="btn btn-secondary">Sync</button> */}
-                        <button
-                          type="button"
+                        <button type="button"
                           className="btn btn-danger"
                           onClick={() => history.push("/manage-packing")}
                           disabled={isSubmitting}
@@ -1228,7 +1225,7 @@ debugger;
                         <Row>
                           <Col md="4">
                             <FormGroup>
-                              <Label>Customer</Label>
+                              <Label>Client</Label>
                               <Input type="text" value={item.label} disabled />
                             </FormGroup>
                           </Col>

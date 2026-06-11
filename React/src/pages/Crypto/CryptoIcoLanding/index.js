@@ -41,7 +41,7 @@ class CryptoIcoLanding extends Component {
   render() {
 
     //meta title
-    document.title = "ICO Landing | BTG Gas & Dashboard Template";
+    document.title = "ICO Landing | BTG Gas & Overview Template";
 
     return (
       <React.Fragment>

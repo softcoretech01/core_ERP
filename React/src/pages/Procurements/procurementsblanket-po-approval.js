@@ -396,9 +396,9 @@ const BlanketPOApproval = () => {
         return (
             <div className="row align-items-center g-3 clear-spa">
                 <div className="col-12 col-lg-6">
-                    <Button type="button" className="btn btn-danger btn-label" onClick={clearFilter}>
-                        <i className="mdi mdi-filter-off label-icon" /> Clear
-                    </Button>
+                    <button type="button"  className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
                 </div>
                 <div className="col-12 col-lg-3 text-end">
                     <span className="me-4">
@@ -442,15 +442,9 @@ const BlanketPOApproval = () => {
                                 <CardBody>
                                     <div className="d-flex justify-content-end align-items-center mb-4 gap-3">
                                         <label className="text-danger mb-0">Please click Save button to acknowledge the selected rows</label>
-                                        <Button color="primary" className="btn btn-primary" onClick={handleSaveApprovals}>
-                                            <i className="bx bx-check-circle label-icon font-size-16 align-middle me-2"></i> Save
-                                        </Button>
-                                        <Button color="danger" className="btn btn-danger">
-                                            <i className="bx bx-x-circle label-icon font-size-16 align-middle me-2"></i> Cancel
-                                        </Button>
-                                        <Button color="secondary" className="btn btn-secondary" onClick={exportToExcel}>
-                                            <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i> Export
-                                        </Button>
+                                        <button type="button" color="primary" className="btn btn-primary btn-icon" onClick={handleSaveApprovals} title="Save"><i className="bx bx-check-circle label-icon font-size-16 align-middle"></i></button>
+                                        <button type="button" color="danger" className="btn btn-danger btn-icon" title="Cancel"><i className="bx bx-x-circle label-icon font-size-16 align-middle"></i></button>
+                                        <button type="button" color="secondary" className="btn btn-secondary btn-icon" onClick={exportToExcel} title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
                                     </div>
 
                                     <Accordion activeIndex={null}>

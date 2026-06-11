@@ -93,7 +93,7 @@ export default class index extends Component {
   render() {
 
     //meta title
-    document.title="Blog Dashboard | BTG Gas & Dashboard Template";
+    document.title="Blog Overview | BTG Gas & Overview Template";
 
     return (
       <React.Fragment>

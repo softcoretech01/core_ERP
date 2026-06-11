@@ -143,8 +143,8 @@ const AddPurchaseOrder = () => {
     const [cylinderTableData, setCylinderTableData] = useState([]);
 
     const [owershiplist] = useState([
-        { label: "BTG (BTG Owned Property)", value: "1" },
-        { label: "COP (Customer Owned Property)", value: "2" },
+        { label: "CoreERP (CoreERP Owned Property)", value: "1" },
+        { label: "COP (Client Owned Property)", value: "2" },
         { label: "SOP (Supplier Owned Property)", value: "3" },
     ]);
     const handleContainerTypeChange = (option) => {

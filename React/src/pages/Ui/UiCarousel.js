@@ -19,7 +19,7 @@ class UiCarousel extends Component {
 
   render() {
     //meta title
-    document.title = "Carousel | BTG Gas & Dashboard Template";
+    document.title = "Carousel | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

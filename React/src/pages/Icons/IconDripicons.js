@@ -13,7 +13,7 @@ class IconDripicons extends Component {
 
   render() {
     //meta title
-    document.title = "Dripicons | BTG Gas & Dashboard Template";
+    document.title = "Dripicons | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

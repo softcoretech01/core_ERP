@@ -48,8 +48,8 @@ const ManagePaymentPlan = () => {
                         <th>PO #</th>
                         <th>Supplier Name</th>
                         <th>Currency</th>
-                        <th>Payable Amount</th>
-                        <th>Already Paid Amount</th>
+                        <th>Payable Value</th>
+                        <th>Already Paid Value</th>
                         <th>Payment Type</th>
                     </tr>
                 </thead>
@@ -90,8 +90,8 @@ const ManagePaymentPlan = () => {
                         <th>Invoice #</th>
                         <th>Supplier Name</th>
                         <th>Currency</th>
-                        <th>Payable Amount</th>
-                        <th>Already Paid Amount</th>
+                        <th>Payable Value</th>
+                        <th>Already Paid Value</th>
                         <th>Payment Type</th>
                     </tr>
                 </thead>
@@ -130,8 +130,8 @@ const ManagePaymentPlan = () => {
                             <Input type="checkbox" />
                         </th>
                         <th>Applicant Name</th>
-                        <th>Claim Amount</th>
-                        <th>Advance Amount</th>
+                        <th>Claim Value</th>
+                        <th>Advance Value</th>
                         <th>Payment Type</th>
                     </tr>
                 </thead>
@@ -168,7 +168,7 @@ const ManagePaymentPlan = () => {
                             <Input type="checkbox" />
                         </th>
                         <th>Applicant Name</th>
-                        <th>Claim Amount</th>
+                        <th>Claim Value</th>
                         <th>Transaction Currency</th>
                         <th>Payment Type</th>
                     </tr>
@@ -207,7 +207,7 @@ const ManagePaymentPlan = () => {
                                 {/* Payment Type Selection */}
                                 <Row className="mb-4">
                                     <Col md={4}>
-                                        <Label for="paymentType">Select Payment Category</Label>
+                                        <Label for="paymentType">Select Payment Group</Label>
                                         <Input
                                             type="select"
                                             name="paymentType"

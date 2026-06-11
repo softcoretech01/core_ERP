@@ -597,10 +597,10 @@ const AddCylinder = ({ props }) => {
 
                                                 <Col md="4">
                                                     <FormGroup>
-                                                        <Label>Gas Description</Label>
+                                                        <Label>Gas Details</Label>
                                                         <Field
                                                             name="gasdescription"
-                                                            placeholder="Enter Gas Description"
+                                                            placeholder="Enter Gas Details"
                                                             className="form-control"
                                                         />
 
@@ -734,7 +734,7 @@ const AddCylinder = ({ props }) => {
                                                             <Label>Location</Label>
                                                             <Field
                                                                 name="location"
-                                                                placeholder="At Customer Site"
+                                                                placeholder="At Client Site"
                                                                 className="form-control"
                                                                 value="At Customer Site"
                                                                 readOnly
@@ -874,11 +874,11 @@ const AddCylinder = ({ props }) => {
 
                                                 <Col md="4">
                                                     <FormGroup>
-                                                        <Label>Remarks</Label>
+                                                        <Label>Notes</Label>
                                                         <Field
                                                             name="remarks"
                                                             as="textarea"
-                                                            placeholder="Enter Remarks"
+                                                            placeholder="Enter Notes"
                                                             className="form-control"
                                                             rows="1"
                                                         />

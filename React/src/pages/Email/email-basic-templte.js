@@ -8,7 +8,7 @@ import Breadcrumbs from "../../components/Common/Breadcrumb"
 export default class EmailBasicTemplte extends Component {
   render() {
     //meta title
-    document.title = "Basic Action | Skote - React Admin & Dashboard Template";
+    document.title = "Basic Action | Skote - React Admin & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

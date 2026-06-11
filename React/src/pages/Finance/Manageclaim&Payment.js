@@ -373,9 +373,9 @@ const ManageClaimsPayment = () => {
         return (
             <div className="row align-items-center g-3 clear-spa">
                 <div className="col-12 col-lg-6">
-                    <Button className="btn btn-danger btn-label" onClick={clearFilter} >
-                        <i className="mdi mdi-filter-off label-icon" /> Clear
-                    </Button>
+                    <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
                 </div>
                 <div className="col-12 col-lg-3 text-end">
                     <span className="me-4"><Tag value="S" severity={getSeverity("Saved")} /> Saved</span>
@@ -1093,15 +1093,15 @@ const ManageClaimsPayment = () => {
                 <th>Claim #</th>
                 <th>Claim Date</th>
                 <th>Purpose</th>
-                <th>Category Type</th>
+                <th>Group Type</th>
                 <th>Applicant Name</th>
                 <th>Department</th>
                 <th>Transaction Currency</th>
-                <th>Claim Amount in TC</th>
+                <th>Claim Value in TC</th>
                
                 <th>Status</th>
             </tr>`;
-        //<th>Claim Amount in IDR</th>
+        //<th>Claim Value in IDR</th>
         const tableRows = salesOrder.map(row => `
             <tr>
                 <td>${row.claimno || ''}</td>
@@ -1544,7 +1544,7 @@ const ManageClaimsPayment = () => {
   </div>
           <table class="info-table">
             <tr>
-              <td class="label">Category Type</td><td>${detail.header?.claimcategory || ''}</td>
+              <td class="label">Group Type</td><td>${detail.header?.claimcategory || ''}</td>
               <td class="label">Application Date</td><td>${detail.header?.ApplicationDatevw || ''}</td>
             </tr>
             <tr>
@@ -1591,8 +1591,8 @@ const ManageClaimsPayment = () => {
               <tr>
                 <th>#</th>
                 <th>Claim Type</th>
-                <th>Description</th>
-                <th>Amount</th>
+                <th>Details</th>
+                <th>Value</th>
                 <th>Expense Date</th>
                 <th>Purpose</th>
               </tr>
@@ -1604,7 +1604,7 @@ const ManageClaimsPayment = () => {
         `;
 
         const remarksSection = `
-          <div class="section-title">Remarks</div>
+          <div class="section-title">Notes</div>
           <div class="remarks-box">
             ${detail.header?.Remarks || ''}
           </div>
@@ -1916,7 +1916,7 @@ const ManageClaimsPayment = () => {
 
 
                                             <div className="col-12 col-lg-4 col-md-4 col-sm-4 text-center">
-                                                <label htmlFor="SO_ID" className="form-label mb-0">Customer</label></div>
+                                                <label htmlFor="SO_ID" className="form-label mb-0">Client</label></div>
                                             <div className="col-12 col-lg-8 col-md-8 col-sm-8">
                                                 <Select
                                                     name="FCustomerId"
@@ -1991,14 +1991,12 @@ const ManageClaimsPayment = () => {
                                     </div>
                                 </div> */}
                                     <div className={`col-12 ${selectedFilterType ? 'col-lg-5' : 'col-lg-9'} d-flex justify-content-end flex-wrap gap-2`} >
-                                        <button type="button" className="btn btn-info" onClick={searchData}> <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search</button>
-                                        <button type="button" className="btn btn-danger" onClick={cancelFilter}><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel</button>
-                                        <button type="button" className="btn btn-secondary" onClick={exportToExcel}> <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i> Export</button>
-                                        <button type="button" data-access="print" className="btn btn-primary" onClick={handlePrint}>
-                                            <i className="bx bx-printer label-icon font-size-16 align-middle me-2"></i> Print
-                                        </button>
+                                        <button type="button" className="btn btn-info btn-icon" onClick={searchData} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                                        <button type="button" className="btn btn-danger btn-icon" onClick={cancelFilter} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                        <button type="button" className="btn btn-secondary btn-icon" onClick={exportToExcel} title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
+                                        <button type="button" data-access="print" className="btn btn-primary btn-icon" onClick={handlePrint} title="Print"><i className="bx bx-printer label-icon font-size-16 align-middle"></i></button>
 
-                                        <button type="button" className="btn btn-success" onClick={dAddOrder}><i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>New</button>
+                                        <button type="button" className="btn btn-success btn-icon" onClick={dAddOrder} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                                     </div>
                                 </div>
                             </Card>
@@ -2017,14 +2015,14 @@ const ManageClaimsPayment = () => {
                                     <Column field="claimdate" sortField="claimdateTimestamp" sortable header="Claim Date" filter className="text-left" filterPlaceholder="Search by Claim Date" />
                                     <Column field="purpose" body={actionpurposeBodyTemplate} header="Purpose" className="text-center" />
 
-                                    <Column field="claimcategory" sortable header="Category Type" filter filterPlaceholder="Search by Category" style={{ width: '155px' }} className="text-left" />
+                                    <Column field="claimcategory" sortable header="Group Type" filter filterPlaceholder="Search by Group" style={{ width: '155px' }} className="text-left" />
 
                                     <Column field="applicantname" sortable header="Applicant Name" filter filterPlaceholder="Search by Applicant Name"
                                         className="text-left" />
                                     <Column field="departmentname" sortable header="Department" filter filterPlaceholder="Search by Department" bodyClassName="text-left" />
                                     <Column field="transactioncurrency" sortable header="Transaction Currency" filter filterPlaceholder="Search by Transaction Currency" className="text-left" />
                                     {access.canViewRate && (
-                                        <Column field="claimamountintc" sortable header="Claim Amount in TC" className="text-end"
+                                        <Column field="claimamountintc" sortable header="Claim Value in TC" className="text-end"
                                             body={(rowData) =>
                                                 rowData.claimamountintc?.toLocaleString('en-US', {
                                                     style: 'decimal',
@@ -2033,7 +2031,7 @@ const ManageClaimsPayment = () => {
                                             }
                                         />
                                     )}
-                                    {/* <Column field="totalamountinidr" header="Claim Amount in IDR" className="text-end"  
+                                    {/* <Column field="totalamountinidr" header="Claim Value in IDR" className="text-end"  
                                         body={(rowData) =>
                                             rowData.totalamountinidr?.toLocaleString('en-US', {
                                             style: 'decimal',
@@ -2060,9 +2058,9 @@ const ManageClaimsPayment = () => {
                                             <tr>
                                                 <th>System Seq. No.</th>
                                                 <th>SO Date</th>
-                                                <th>Customer Name</th>
+                                                <th>Client Name</th>
                                                 <th>Gas Code</th>
-                                                <th>Gas Description</th>
+                                                <th>Gas Details</th>
                                                 <th>Qty</th>
                                                 <th>Delivery Address</th>
                                                 <th>Delivery Instruction</th>
@@ -2255,8 +2253,7 @@ const ManageClaimsPayment = () => {
 
                                     // Attachment moved up
                                     ["Attachment ", selectedDetail.header?.AttachmentName ? (
-                                        <button
-                                            type="button"
+                                        <button type="button"
                                             className="btn d-flex align-items-center justify-content-between"
                                             onClick={handleDownloadFile}
                                             key="attachment"
@@ -2343,9 +2340,9 @@ const ManageClaimsPayment = () => {
                                     />
                                 )}
                                 <Column headerStyle={{ textAlign: 'center' }} field="claimtype" header="Claim Type" />
-                                <Column headerStyle={{ textAlign: 'center' }} field="PaymentDescription" header="Claim & Payment Description" />
+                                <Column headerStyle={{ textAlign: 'center' }} field="PaymentDescription" header="Claim & Payment Details" />
                                 {access.canViewRate && (
-                                    <Column style={{ textAlign: "right" }} field="TotalAmount" header="Amount"
+                                    <Column style={{ textAlign: "right" }} field="TotalAmount" header="Value"
                                         body={(rowData) =>
                                             rowData.TotalAmount?.toLocaleString('en-US', {
                                                 style: 'decimal',
@@ -2361,7 +2358,7 @@ const ManageClaimsPayment = () => {
 
                             <Row className="mt-3">
                                 <Col>
-                                    <Label>Remarks</Label>
+                                    <Label>Notes</Label>
                                     <Input type="textarea" rows="2" disabled value={selectedDetail.header?.Remarks} />
                                 </Col>
                             </Row>
@@ -2442,18 +2439,13 @@ const ManageClaimsPayment = () => {
                 <ModalFooter>
 
                     {selectedDetail?.header?.ClaimCategoryId === 3 && (
-                        <button
-                            type="button"
-                            className="btn btn-success"
+                        <button type="button"
+                            className="btn btn-success btn-icon"
                             onClick={handleOpenPaymentHistory}
-                        >
-                            <i className="mdi mdi-eye font-size-16 me-2"></i> Payment History
-
-                        </button>
+                         title="Payment History"><i className="mdi mdi-eye font-size-16"></i></button>
                     )}
 
-                    <button
-                        type="button"
+                    <button type="button"
                         data-access="print"
                         className="btn btn-primary"
                         onClick={() => handleDetailsPrint()}
@@ -2717,15 +2709,15 @@ const ManageClaimsPayment = () => {
                                 <Column field="DiscountValue" header="Discount" body={(row) => row.DiscountValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
                                 <Column field="taxname" header="Tax" />
                                 <Column field="TaxPerc" header="Tax %" />
-                                <Column field="TaxValue" header="Tax Amount" body={(row) => row.TaxValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
+                                <Column field="TaxValue" header="Tax Value" body={(row) => row.TaxValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
                                 <Column field="vatPerc" header="VAT %" />
-                                <Column field="vatValue" header="VAT Amount" body={(row) => row.vatValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
-                                <Column field="NetTotal" header="Total Amount" body={(row) => <span style={{ color: "#ff5a00" }}>{row.NetTotal?.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>} bodyStyle={{ color: "#ff5a00" }} />
+                                <Column field="vatValue" header="VAT Value" body={(row) => row.vatValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
+                                <Column field="NetTotal" header="Total Value" body={(row) => <span style={{ color: "#ff5a00" }}>{row.NetTotal?.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>} bodyStyle={{ color: "#ff5a00" }} />
                             </DataTable>
 
                             <Row className="mt-3">
                                 <Col>
-                                    <Label>PM Remarks</Label>
+                                    <Label>PM Notes</Label>
                                     <Card className="p-2 bg-light border">
                                         <div style={{ whiteSpace: "pre-wrap" }}>
                                             {selectedPRDetail.Header?.Memoremarks || "No pm remarks"}
@@ -2736,7 +2728,7 @@ const ManageClaimsPayment = () => {
 
                             <Row className="mt-3">
                                 <Col>
-                                    <Label>Remarks</Label>
+                                    <Label>Notes</Label>
                                     <Card className="p-2 bg-light border">
                                         <div style={{ whiteSpace: "pre-wrap" }}>
                                             {selectedPRDetail.Header?.Remarks || "No remarks"}

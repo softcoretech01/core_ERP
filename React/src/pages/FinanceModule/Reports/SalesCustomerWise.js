@@ -208,18 +208,18 @@ const SalesCustomerWise = () => {
     return (
         <div className="page-content">
             <Container fluid>
-                <h4>Sales Customer Wise</h4>
+                <h4>Sales Client Wise</h4>
                 <Card className="p-3 mb-3">
                     <Row className="align-items-end">
                         <Col md={2}>
-                            <label>Customer</label>
+                            <label>Client</label>
                             <Select
                                 styles={customStyles}
                                 options={customers}
                                 value={selectedCustomer}
                                 onChange={setSelectedCustomer}
                                 isClearable
-                                placeholder="Select Customer"
+                                placeholder="Select Client"
                             />
                         </Col>
                         <Col md={2}>
@@ -266,9 +266,7 @@ const SalesCustomerWise = () => {
                             <button className="btn btn-primary" onClick={fetchData}>
                                 <i className="bx bx-search-alt-2"></i>
                             </button>
-                            <button className="btn btn-success" onClick={exportExcel}>
-                                <i className="bx bx-export me-1"></i> Excel
-                            </button>
+                            <button className="btn btn-success btn-icon" onClick={exportExcel} title="Excel"><i className="bx bx-export"></i></button>
                         </Col>
                     </Row>
                 </Card>
@@ -290,7 +288,7 @@ const SalesCustomerWise = () => {
                         className="p-datatable-gridlines"
                         emptyMessage="No records found"
                     >
-                        <Column field="CustomerName" header="Customer Name" sortable hidden /> 
+                        <Column field="CustomerName" header="Client Name" sortable hidden /> 
                         
                         <Column field="Salesinvoicesdate" header="Date" body={dateBodyTemplate} sortable={false} style={{ minWidth: '120px' }} />
                         <Column field="InvoiceCurrency" header="Curr" style={{ maxWidth: '70px', textAlign: 'center' }} sortable={false} />

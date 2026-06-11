@@ -14,7 +14,7 @@ import CarouselPage from "./CarouselPage";
 class ForgetPwd2 extends Component {
   render() {
     //meta title
-    document.title="Forgot Password 2 | BTG Gas & Dashboard Template";
+    document.title="Forgot Password 2 | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div>
@@ -103,8 +103,7 @@ class ForgetPwd2 extends Component {
                                 </div>
 
                                 <div className="text-end">
-                                  <button
-                                    className="btn btn-primary w-md waves-effect waves-light"
+                                  <button className="btn btn-primary w-md waves-effect waves-light"
                                     type="submit"
                                   >
                                     {" "}

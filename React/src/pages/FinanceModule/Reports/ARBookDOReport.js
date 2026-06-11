@@ -230,7 +230,7 @@ const ARBookDOReport = () => {
   return (
     <div className="page-content">
       <Container fluid>
-        <Breadcrumbs title="Reports" breadcrumbItem="AR Book DO" />
+        <Breadcrumbs title="Analytics" breadcrumbItem="AR Book DO" />
         <Row>
           <Col lg="12">
             <Card>
@@ -238,7 +238,7 @@ const ARBookDOReport = () => {
                 {/* Filters Section */}
                 <Row className="mb-3 align-items-end">
                   <Col md="3" className="d-flex align-items-center">
-                    <Label className="me-2 mb-0">Customer:</Label>
+                    <Label className="me-2 mb-0">Client:</Label>
                     <Select options={customers} onChange={setSelectedCustomer} value={selectedCustomer} isClearable className="flex-grow-1" />
                   </Col>
                   <Col md="4" className="d-flex align-items-center">
@@ -261,12 +261,8 @@ const ARBookDOReport = () => {
                       <i className="bx bx-refresh me-1"></i> Convert to Invoice
                     </Button>
 
-                    <button type="button" className="btn btn-info me-2" onClick={fetchARBook}>
-                      <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search
-                    </button>
-                    <button type="button" className="btn btn-secondary me-2" onClick={exportExcel}>
-                      <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i> Export
-                    </button>
+                    <button type="button" className="btn btn-info me-2 btn-icon" onClick={fetchARBook} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                    <button type="button" className="btn btn-secondary me-2 btn-icon" onClick={exportExcel} title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
                     <button type="button" className="btn btn-primary" onClick={() => window.print()}>
                       <i className="bx bx-printer label-icon font-size-16 align-middle me-2"></i> Print
                     </button>
@@ -300,7 +296,7 @@ const ARBookDOReport = () => {
 
                     <Column field="invoice_no" header="Reference No." body={referenceBodyTemplate} headerStyle={{ whiteSpace: 'nowrap' }} sortable />
 
-                    <Column field="invoiceAmount" header="Invoice Amount (A)"
+                    <Column field="invoiceAmount" header="Invoice Value (A)"
                       body={(d) => d.invoiceAmount?.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                       headerStyle={{ whiteSpace: 'nowrap' }} className="text-end" sortable />
 
@@ -365,20 +361,20 @@ const ARBookDOReport = () => {
               <>
                 <div className="mb-4 p-3 bg-light rounded border">
                   <Row>
-                    <Col md="6"><Label className="text-muted small mb-0">Customer</Label><div className="fw-bold">{invoiceDetails.CustomerName}</div></Col>
+                    <Col md="6"><Label className="text-muted small mb-0">Client</Label><div className="fw-bold">{invoiceDetails.CustomerName}</div></Col>
                     <Col md="3"><Label className="text-muted small mb-0">Date</Label><div className="fw-bold">{invoiceDetails.Salesinvoicesdate ? format(new Date(invoiceDetails.Salesinvoicesdate), "dd-MMM-yyyy") : "N/A"}</div></Col>
                     <Col md="3"><Label className="text-muted small mb-0">Currency</Label><div className="fw-bold">{invoiceDetails.CurrencyCode || "IDR"}</div></Col>
                   </Row>
                   <Row className="mt-2 text-primary">
                     <Col md="6"><Label className="text-muted small mb-0">PO Number</Label><div className="fw-bold">{invoiceDetails.PONumber || "-"}</div></Col>
-                    <Col md="6"><Label className="text-muted small mb-0">Total Amount</Label><div className="fw-bold">{parseFloat(invoiceDetails.TotalAmount || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}</div></Col>
+                    <Col md="6"><Label className="text-muted small mb-0">Total Value</Label><div className="fw-bold">{parseFloat(invoiceDetails.TotalAmount || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}</div></Col>
                   </Row>
                 </div>
                 <Table bordered hover responsive className="table-sm align-middle">
                   <thead className="table-light text-center">
                     <tr>
                       <th style={{ width: '50px' }}>#</th>
-                      <th>Item Description</th>
+                      <th>Item Details</th>
                       <th style={{ width: '80px' }}>Qty</th>
                       <th style={{ width: '120px' }}>Unit Price</th>
                       <th style={{ width: '120px' }}>Total</th>

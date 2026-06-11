@@ -320,7 +320,7 @@ const AddOrder = () =>{
                                         <div className="col-md-3">
                                             <div className="form-floating mb-3">
                                                 <Col md="12">
-                                                    <label className="control-label">Customer</label>
+                                                    <label className="control-label">Client</label>
                                                     <Select
                                                         className="basic-single"
                                                         classNamePrefix="select"
@@ -356,9 +356,9 @@ const AddOrder = () =>{
                                         </div>
                                         <div className="col-md-6 justify-content-end text-end" style={{marginTop:"28px"}}> 
                                             <div className="button-items" style={{marginRight:"22px"}}>
-                                                <button type="button" className="btn btn-info" onClick={handleCancel}><i className="bx bx-comment-check label-icon font-size-16 align-middle me-2"></i>Save</button>
-                                                <button type="button" className="btn btn-success" onClick={handleCancel}><i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i>Post</button>
-                                                <button type="button" className="btn btn-danger" onClick={handleCancel}><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel</button>
+                                                <button type="button" className="btn btn-info btn-icon" onClick={handleCancel} title="Save"><i className="bx bx-comment-check label-icon font-size-16 align-middle"></i></button>
+                                                <button type="button" className="btn btn-success btn-icon" onClick={handleCancel} title="Post"><i className="bx bxs-save label-icon font-size-16 align-middle"></i></button>
+                                                <button type="button" className="btn btn-danger btn-icon" onClick={handleCancel} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                                             </div>  
                                         </div> 
                                     </div>
@@ -366,8 +366,7 @@ const AddOrder = () =>{
                                         <div className="accordion accordion-flush" id="accordionFlushExample"> 
                                             <div className="accordion-item">
                                                 <h2 className="accordion-header" id="headingFlushOne" style={{backgroundColor:"#f6f6f9"}}>
-                                                    <button
-                                                        className={`accordion-button fw-medium ${!activeAccord.col1 ? "collapsed" : ""}`}
+                                                    <button className={`accordion-button fw-medium ${!activeAccord.col1 ? "collapsed" : ""}`}
                                                         type="button"
                                                         onClick={() =>showAccord("col1")}
                                                         style={{ cursor: "pointer" }}
@@ -383,7 +382,7 @@ const AddOrder = () =>{
                                                                 <tr className="table-light">
                                                                     <td>SQ Type </td><td className="text-left fw-bold">Type One</td>
                                                                     <td>Main Address  </td><td className="text-left fw-bold"> Test Address, IK Road</td>  
-                                                                    <td>Customer Attention</td><td className="text-left fw-bold">Sample Test Message</td>
+                                                                    <td>Client Attention</td><td className="text-left fw-bold">Sample Test Message</td>
                                                                     <td>Sales Person</td><td className="text-left fw-bold">John</td>
                                                                 </tr> 
                                                                 <tr className="table-info">
@@ -422,7 +421,7 @@ const AddOrder = () =>{
                                                                         Action
                                                                         </span></th>
                                                                         <th className="text-center" >Code</th>
-                                                                        <th className="text-center">Description</th>
+                                                                        <th className="text-center">Details</th>
                                                                         <th className="text-center" style={{width:"8%"}}>Volume</th>
                                                                         <th className="text-center" style={{width:"8%"}}>Pressure</th>
                                                                         <th className="text-center">SQ Qty</th>
@@ -509,8 +508,7 @@ const AddOrder = () =>{
                                             </div>
                                             <div className="accordion-item">
                                                 <h2 className="accordion-header" id="headingFlushTwo" style={{backgroundColor:"#cee3f8"}}>
-                                                    <button
-                                                        className={`accordion-button fw-medium ${!activeAccord.col2 ? "collapsed" : ""}`}
+                                                    <button className={`accordion-button fw-medium ${!activeAccord.col2 ? "collapsed" : ""}`}
                                                         type="button"
                                                         onClick={() =>showAccord("col2")}
                                                         style={{ cursor: "pointer" }}
@@ -526,7 +524,7 @@ const AddOrder = () =>{
                                                                 <tr className="table-light">
                                                                     <td>SQ Type </td><td className="text-left fw-bold">Type One</td>
                                                                     <td>Main Address  </td><td className="text-left fw-bold"> Test Address, IK Road</td>  
-                                                                    <td>Customer Attention</td><td className="text-left fw-bold">Sample Test Message</td>
+                                                                    <td>Client Attention</td><td className="text-left fw-bold">Sample Test Message</td>
                                                                     <td>Sales Person</td><td className="text-left fw-bold">John</td>
                                                                 </tr> 
                                                                 <tr className="table-info">
@@ -565,7 +563,7 @@ const AddOrder = () =>{
                                                                         Action
                                                                         </span></th>
                                                                         <th className="text-center" >Code</th>
-                                                                        <th className="text-center">Description</th>
+                                                                        <th className="text-center">Details</th>
                                                                         <th className="text-center" style={{width:"8%"}}>Volume</th>
                                                                         <th className="text-center" style={{width:"8%"}}>Pressure</th>
                                                                         <th className="text-center">SQ Qty</th>

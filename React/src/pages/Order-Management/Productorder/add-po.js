@@ -576,9 +576,7 @@ const AddPo = () => {
                                                                 <button type="button" className="btn btn-success" onClick={(e) => openpopup(e, 1)} disabled={isSubmitting} >
                                                                     <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i>Post
                                                                 </button>
-                                                                <button type="button" className="btn btn-danger" onClick={handleCancel} disabled={isSubmitting}>
-                                                                    <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel
-                                                                </button>
+                                                                <button type="button" className="btn btn-danger btn-icon" onClick={handleCancel} disabled={isSubmitting} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                                                             </div>
                                                         </div>
                                                     </Col>
@@ -807,7 +805,7 @@ const AddPo = () => {
                                                                                             <div className="col-8 text-left">{cylinderInfo.GasCode || ""}</div>
                                                                                         </div>
                                                                                         <div className="d-flex align-items-center gap-2">
-                                                                                            <div className="col-4 text-left"><strong>Description:</strong></div>
+                                                                                            <div className="col-4 text-left"><strong>Details:</strong></div>
                                                                                             <div className="col-8 text-left">{cylinderInfo.cylindername || ""}</div>
                                                                                         </div>
                                                                                     </div>

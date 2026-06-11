@@ -103,8 +103,7 @@ export default function PasswordModal({ isOpen, onClose }) {
                     className="form-control"
                   />
                   {focusedField === 'oldPass' && (
-                    <button
-                      className="btn btn-light shadow-none"
+                    <button className="btn btn-light shadow-none"
                       type="button"
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => setShowOldPass(!showOldPass)}
@@ -137,14 +136,11 @@ export default function PasswordModal({ isOpen, onClose }) {
                     className="form-control"
                   />
                   {focusedField === 'newPass' && (
-                    <button
-                      className="btn btn-light shadow-none"
+                    <button className="btn btn-light shadow-none"
                       type="button"
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => setShowNewPass(!showNewPass)}
-                    >
-                      <i className={"mdi " + (showNewPass ? "mdi-eye-off-outline" : "mdi-eye-outline")}></i>
-                    </button>
+                    ><i className="bx bx-plus font-size-16 align-middle"></i></button>
                   )}
                 </div>
                 <ErrorMessage
@@ -171,8 +167,7 @@ export default function PasswordModal({ isOpen, onClose }) {
                     className="form-control"
                   />
                   {focusedField === 'confirmPass' && (
-                    <button
-                      className="btn btn-light shadow-none"
+                    <button className="btn btn-light shadow-none"
                       type="button"
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => setShowConfirmPass(!showConfirmPass)}
@@ -190,12 +185,8 @@ export default function PasswordModal({ isOpen, onClose }) {
             </ModalBody>
 
             <ModalFooter>
-              <Button color="secondary" onClick={handleClose} disabled={isSubmitting}>
-                Cancel
-              </Button>
-              <Button color="primary" type="submit" disabled={isSubmitting}>
-                {isSubmitting ? "Saving..." : "Save"}
-              </Button>
+              <Button color="secondary" onClick={handleClose} disabled={isSubmitting} title="Cancel"><i className="bx bx-x-circle font-size-16 align-middle"></i></Button>
+              <Button color="primary" type="submit" disabled={isSubmitting} title={isSubmitting ? "Saving..." : "Save"}><i className="bx bx-save font-size-16 align-middle"></i></Button>
             </ModalFooter>
           </Form>
         )}

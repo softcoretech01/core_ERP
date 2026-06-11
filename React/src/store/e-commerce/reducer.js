@@ -30,7 +30,7 @@ const INIT_STATE = {
   product: {},
   orders: [],
   cartData: {},
-  customers: [],
+  clients: [],
   shops: [],
   error: {},
 }
@@ -130,7 +130,7 @@ const Ecommerce = (state = INIT_STATE, action) => {
     case GET_CUSTOMERS_SUCCESS:
       return {
         ...state,
-        customers: action.payload,
+        clients: action.payload,
       }
 
     case GET_CUSTOMERS_FAIL:
@@ -154,7 +154,7 @@ const Ecommerce = (state = INIT_STATE, action) => {
       case ADD_CUSTOMER_SUCCESS:
         return {
           ...state,
-          customers: [...state.customers, action.payload],
+          clients: [...state.clients, action.payload],
         }
   
       case ADD_CUSTOMER_FAIL:
@@ -166,10 +166,10 @@ const Ecommerce = (state = INIT_STATE, action) => {
         case UPDATE_CUSTOMER_SUCCESS:
           return {
             ...state,
-            customers: state.customers.map(customer =>
-              customer.id.toString() === action.payload.id.toString()
-                ? { customer, ...action.payload }
-                : customer
+            clients: state.clients.map(client =>
+              client.id.toString() === action.payload.id.toString()
+                ? { client, ...action.payload }
+                : client
             ),
           }
     
@@ -182,8 +182,8 @@ const Ecommerce = (state = INIT_STATE, action) => {
         case DELETE_CUSTOMER_SUCCESS:
           return {
             ...state,
-            customers: state.customers.filter(
-              customer => customer.id.toString() !== action.payload.id.toString()
+            clients: state.clients.filter(
+              client => client.id.toString() !== action.payload.id.toString()
             ),
           }
     

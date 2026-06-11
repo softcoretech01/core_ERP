@@ -205,19 +205,11 @@ const PPPApproval = ({ selectedType, setSelectedType }) => {
               <button type="button" className="btn btn-success" onClick={() => setBankModalVisible(true)}>
                 <i className="bx bx-check-circle label-icon font-size-16 align-middle me-2"></i> Choose Bank
               </button>
-              <button type="button" className="btn btn-primary">
-                <i className="bx bx-check-circle label-icon font-size-16 align-middle me-2"></i> Save
-              </button>
-              <button type="button" className="btn btn-danger">
-                <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i> Cancel
-              </button>
-              <button type="button" className="btn btn-secondary">
-                <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i> Export
-              </button>
+              <button type="button" className="btn btn-primary btn-icon" title="Save"><i className="bx bx-check-circle label-icon font-size-16 align-middle"></i></button>
+              <button type="button" className="btn btn-danger btn-icon" title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+              <button type="button" className="btn btn-secondary btn-icon" title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
 
-              <button type="button" className="btn btn-primary">
-                <i className="bx bx-printer label-icon font-size-16 align-middle me-2"></i> Print
-              </button>
+              <button type="button" className="btn btn-primary btn-icon" title="Print"><i className="bx bx-printer label-icon font-size-16 align-middle"></i></button>
             </div>
           </Col>
         </Row>
@@ -337,7 +329,7 @@ const PPPApproval = ({ selectedType, setSelectedType }) => {
             <Column headerStyle={{ textAlign: 'center' }} field="date" header="Claim Date" />
             <Column headerStyle={{ textAlign: 'center' }} field="name" header="Applicant Name" />
             <Column headerStyle={{ textAlign: 'center' }} field="dept" header="Applicant Department" />
-            <Column headerStyle={{ textAlign: 'center' }} field="amount" header="Claim Amount in TC" style={{ textAlign: 'right' }} />
+            <Column headerStyle={{ textAlign: 'center' }} field="amount" header="Claim Value in TC" style={{ textAlign: 'right' }} />
             <Column headerStyle={{ textAlign: 'center' }} field="curr" header="Currency" />
             <Column headerStyle={{ textAlign: 'center' }} field="transactiondate" header="Approved Date" />
 
@@ -349,11 +341,11 @@ const PPPApproval = ({ selectedType, setSelectedType }) => {
               header="Director" style={{ textAlign: 'center' }} headerStyle={{ textAlign: 'center' }}
               body={(r) => <ApproverIndicator approved={r.approvedtwo} discussed={r.discussedtwo} />}
             />
-            <Column header="Remarks" body={(rowData) => rowData.comment} />
+            <Column header="Notes" body={(rowData) => rowData.comment} />
           </DataTable>
         </ModalBody>
         <ModalFooter>
-          <button type="button" className="btn btn-danger" onClick={() => setHistoryVisible(false)} ><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel</button>
+          <button type="button" className="btn btn-danger btn-icon" onClick={() => setHistoryVisible(false)}  title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
 
         </ModalFooter>
       </Modal>
@@ -423,8 +415,8 @@ const PPPApproval = ({ selectedType, setSelectedType }) => {
               <DataTable value={selectedDetail.items}>
                 <Column headerStyle={{ textAlign: 'center' }} header="#" body={(_, { rowIndex }) => rowIndex + 1} />
                 <Column headerStyle={{ textAlign: 'center' }} field="type" header="Claim Type" />
-                <Column headerStyle={{ textAlign: 'center' }} field="description" header="Claim & Payment Description" />
-                <Column style={{ textAlign: "right" }} field="amount" header="Amount" />
+                <Column headerStyle={{ textAlign: 'center' }} field="description" header="Claim & Payment Details" />
+                <Column style={{ textAlign: "right" }} field="amount" header="Value" />
                 <Column headerStyle={{ textAlign: 'center' }} field="expensedate" header="Expense Date" />
                 <Column headerStyle={{ textAlign: 'center' }} field="purpose" header="Purpose" />
               </DataTable>
@@ -435,14 +427,14 @@ const PPPApproval = ({ selectedType, setSelectedType }) => {
               </div> */}
               <Row className="mt-3">
                 <Col>
-                  <Label>Remarks</Label>
+                  <Label>Notes</Label>
                   <Input type="textarea" rows="2" disabled value="Some misinterpreted this claim…" />
                 </Col>
               </Row>
 
               <Row className="mt-3">
                 <Col>
-                  <Label style={{ float: "left", width: "100%" }}>Discussion Remarks</Label>
+                  <Label style={{ float: "left", width: "100%" }}>Discussion Notes</Label>
                   <Input type="textarea" rows="1" />
                 </Col>
               </Row>
@@ -452,9 +444,9 @@ const PPPApproval = ({ selectedType, setSelectedType }) => {
         <ModalFooter>
 
 
-          <button type="button" className="btn btn-success"  > <i className="pi pi-check label-icon font-size-16 align-middle me-2"></i> Approve</button>
-          <button type="button" className="btn btn-warning" ><i className="pi pi-comment label-icon font-size-14 align-middle me-2"></i>Discuss</button>
-          <button type="button" className="btn btn-danger" onClick={() => setDetailVisible(false)}> <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i> Cancel</button>
+          <button type="button" className="btn btn-success btn-icon"   title="Approve"><i className="pi pi-check label-icon font-size-16 align-middle"></i></button>
+          <button type="button" className="btn btn-warning btn-icon"  title="Discuss"><i className="pi pi-comment label-icon font-size-14 align-middle"></i></button>
+          <button type="button" className="btn btn-danger btn-icon" onClick={() => setDetailVisible(false)} title="Cancel"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
 
         </ModalFooter>
       </Modal>
@@ -488,9 +480,9 @@ const ApprovalTable = ({ data, handleDiscuss, handleClick1, handleClick2, select
     return (
       <div className="row align-items-center g-3 clear-spa">
         <div className="col-12 col-lg-6">
-          <Button className="btn btn-danger btn-label"   >
-            <i className="mdi mdi-filter-off label-icon" /> Clear
-          </Button>
+          <button type="button" className="btn btn-danger  btn-icon" title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
         </div>
         <div className="col-12 col-lg-3 text-end">
           <span className="me-4">
@@ -531,7 +523,7 @@ const ApprovalTable = ({ data, handleDiscuss, handleClick1, handleClick2, select
       <Column field="dept" header="Applicant Department" filter filterElement={(opts) => (
         <Dropdown value={opts.value} options={deptOptions} onChange={(e) => opts.filterCallback(e.value, opts.index)} placeholder="All Depts" className="p-column-filter" />
       )} />
-      <Column field="amount" header="Claim Amount in TC" filter style={{ textAlign: 'right' }} />
+      <Column field="amount" header="Claim Value in TC" filter style={{ textAlign: 'right' }} />
       <Column field="curr" header="Currency" filter />
       <Column header="Details" body={(rowData) => (
         <span id={`tt-${rowData.claimno}`} style={{ color: '#007bff', cursor: 'pointer' }} onClick={() => {
@@ -554,7 +546,7 @@ const ApprovalTable = ({ data, handleDiscuss, handleClick1, handleClick2, select
               icon="pi pi-check"
               className={`btn-circle p-button-rounded ${action1[rowData.id] === 'approve'
                   ? 'p-button-success'
-                  : 'p-button-outlined'
+                  : 'p-button-'
                 }`}
               onClick={() => handleClick1('approve', rowData.id)}
               tooltip="Approve"
@@ -564,7 +556,7 @@ const ApprovalTable = ({ data, handleDiscuss, handleClick1, handleClick2, select
               icon="pi pi-comment"
               className={`btn-circle p-button-rounded ${action1[rowData.id] === 'discuss'
                   ? 'p-button-warning'
-                  : 'p-button-outlined'
+                  : 'p-button-'
                 }`}
               onClick={() => { handleClick1('discuss', rowData.id), handleDiscuss(rowData) }}
               tooltip="Discuss"
@@ -582,7 +574,7 @@ const ApprovalTable = ({ data, handleDiscuss, handleClick1, handleClick2, select
               icon="pi pi-check"
               className={`btn-circle p-button-rounded ${action2[rowData.id] === 'approve'
                   ? 'p-button-success'
-                  : 'p-button-outlined'
+                  : 'p-button-'
                 }`}
               onClick={() => handleClick2('approve', rowData.id)}
               tooltip="Approve"
@@ -592,7 +584,7 @@ const ApprovalTable = ({ data, handleDiscuss, handleClick1, handleClick2, select
               icon="pi pi-comment"
               className={`btn-circle p-button-rounded ${action2[rowData.id] === 'discuss'
                   ? 'p-button-warning'
-                  : 'p-button-outlined'
+                  : 'p-button-'
                 }`}
               onClick={() => { handleClick2('discuss', rowData.id), handleDiscuss(rowData) }}
               tooltip="Discuss"
@@ -603,7 +595,7 @@ const ApprovalTable = ({ data, handleDiscuss, handleClick1, handleClick2, select
         )}
       />
       <Column
-        header="Remarks"
+        header="Notes"
         body={(rowData) => rowData.comment}
       />
       {/* <Column header="Convert to PPP" body={() => <input type="checkbox" />} /> */}

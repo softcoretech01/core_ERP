@@ -250,7 +250,7 @@ const WarehouseProject = () => {
         );
     };
 
-    document.title = "Warehouse Project | BTG Gas & Dashboard Template";
+    document.title = "Warehouse Project | BTG Gas & Overview Template";
 
     return (
         <React.Fragment>
@@ -292,18 +292,10 @@ const WarehouseProject = () => {
                                 {/* Action Buttons */}
                                 <div className="col-12 col-lg-7 d-flex justify-content-end flex-wrap gap-2">
                                     <div className="d-flex justify-content-end gap-2 align-items-center h-100">
-                                        <button type="button" className="btn btn-info" onClick={handleSearch}>
-                                            <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i>Search
-                                        </button>
-                                        <button type="button" className="btn btn-danger" onClick={handleClear}>
-                                            <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel
-                                        </button>
-                                        <button type="button" className="btn btn-secondary" onClick={handleExport}>
-                                            <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i>Export
-                                        </button>
-                                        <button type="button" className="btn btn-success" onClick={handleNew}>
-                                            <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>New
-                                        </button>
+                                        <button type="button" className="btn btn-info btn-icon" onClick={handleSearch} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                                        <button type="button" className="btn btn-danger btn-icon" onClick={handleClear} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                        <button type="button" className="btn btn-secondary btn-icon" onClick={handleExport} title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
+                                        <button type="button" className="btn btn-success btn-icon" onClick={handleNew} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                                     </div>
                                 </div>
                             </div>
@@ -311,7 +303,7 @@ const WarehouseProject = () => {
                             {/* Second Row: Clear, Status Badges, Keyword Search */}
                             <div className="row align-items-center g-1 quotation-mid mb-3">
                                 <div className="col-12 col-lg-3">
-                                    <Button className="btn btn-danger btn-label" onClick={handleClear} style={{ padding: "0.48rem 0.96rem", fontSize: "0.8rem", height: "32px", display: "flex", alignItems: "center" }}>
+                                    <Button className="btn btn-danger " onClick={handleClear} style={{ padding: "0.48rem 0.96rem", fontSize: "0.8rem", height: "32px", display: "flex", alignItems: "center" }}>
                                         <i className="mdi mdi-filter-off label-icon me-2" style={{ fontSize: "1rem" }} /> Clear
                                     </Button>
                                 </div>
@@ -423,7 +415,7 @@ const WarehouseProject = () => {
                                             />
                                             <Column
                                                 field="description"
-                                                header="Description"
+                                                header="Details"
                                                 sortable
                                                 style={{ width: "18%", whiteSpace: "nowrap" }}
                                                 className="text-left"
@@ -489,7 +481,7 @@ const WarehouseProject = () => {
                                     <td style={{ padding: "0.6rem 0.8rem" }}>{selectedDetail.itemName}</td>
                                 </tr>
                                 <tr style={{ borderBottom: "1px solid #e9ecef" }}>
-                                    <td style={{ padding: "0.6rem 0.8rem", fontWeight: "bold", backgroundColor: "#f8f9fa" }}>Description</td>
+                                    <td style={{ padding: "0.6rem 0.8rem", fontWeight: "bold", backgroundColor: "#f8f9fa" }}>Details</td>
                                     <td style={{ padding: "0.6rem 0.8rem" }} colSpan="3">{selectedDetail.description}</td>
                                 </tr>
                             </tbody>

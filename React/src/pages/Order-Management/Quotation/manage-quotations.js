@@ -260,9 +260,9 @@ const ManageQuotations = () => {
     return (
       <div className="row align-items-center g-3 clear-spa">
         <div className="col-12 col-lg-4">
-          <Button className="btn btn-danger btn-label" onClick={clearFilter}>
-            <i className="mdi mdi-filter-off label-icon" /> Clear
-          </Button>
+          <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
         </div>
         <div className="col-12 col-lg-5 text-end">
           <span className="me-4">
@@ -807,40 +807,27 @@ const ManageQuotations = () => {
                 <div
                   className="col-12 col-lg-4 text-end button-items"
                 >
-                  <button
-                    type="button"
-                    className="btn btn-info"
-                    onClick={handleSearchClick}
-                  >
-                    {" "}
-                    <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i>{" "}
-                    Search
+                  <button type="button"
+                    className="btn btn-info btn-icon"
+                    onClick={handleSearchClick} title="Search">
+                    <i className="bx bx-search-alt"></i>
                   </button>
-                  <button
-                    type="button"
+                  <button type="button"
                     className="btn btn-danger"
                     onClick={() => { cancelFilter(); clearFilter(); }}
                   >
                     <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>
                     Cancel
                   </button>
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                    onClick={exportToExcel}
-                  >
-                    {" "}
-                    <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i>{" "}
-                    Export
+                  <button type="button"
+                    className="btn btn-secondary btn-icon"
+                    onClick={exportToExcel} title="Export">
+                    <i className="bx bx-export"></i>
                   </button>
-                  <button
-                    type="button"
-                    className="btn btn-success"
+                  <button type="button"
+                    className="btn btn-success btn-icon"
                     onClick={handleAddQuote}
-                  >
-                    <i className="bx bx-plus label-icon font-size-16 align-middle"></i>
-                    New
-                  </button>
+                   title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
 
                   {/* <Button label="Export to CSV" icon="pi pi-file" className="p-button-success" onClick={exportCSV} /> */}
                 </div>
@@ -906,14 +893,14 @@ const ManageQuotations = () => {
                   />
                   <Column
                     field="customername"
-                    header="Customer Name"
+                    header="Client Name"
                     filter
                     filterPlaceholder="Search by customername"
                     className="text-left"
                   />
                   <Column
                     field="customercontact"
-                    header="Customer Contact"
+                    header="Client Contact"
                     filter
                     filterPlaceholder="Search by customercontact"
                     className="text-left"

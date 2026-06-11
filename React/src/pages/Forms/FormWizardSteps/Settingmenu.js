@@ -25,7 +25,7 @@ class SettingMenu extends Component {
             color="primary"
             className="arrow-none"
           >
-            <i className="mdi mdi-settings me-2"></i> Settings
+            <i className="mdi mdi-settings me-2"></i> Preferences
           </DropdownToggle>
           <DropdownMenu className="language-switch" right>
             <DropdownItem tag="a" href="#">

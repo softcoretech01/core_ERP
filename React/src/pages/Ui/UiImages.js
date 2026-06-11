@@ -30,7 +30,7 @@ class UiImages extends Component {
 
   render() {
     //meta title
-    document.title = "Images | BTG Gas & Dashboard Template";
+    document.title = "Images | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

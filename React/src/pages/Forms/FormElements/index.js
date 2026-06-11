@@ -42,7 +42,7 @@ class FormElements extends Component {
 
   render() {
     //meta title
-    document.title = "Form Elements | BTG Gas & Dashboard Template";
+    document.title = "Form Elements | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

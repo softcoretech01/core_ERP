@@ -175,7 +175,7 @@ class Chat extends Component {
   render() {
 
     //meta title
-    document.title="Chat | BTG Gas & Dashboard Template";
+    document.title="Chat | BTG Gas & Overview Template";
 
     const { chats, groups, contacts, messages } = this.props;
     const { currentRoomId, currentUser } = this.state;

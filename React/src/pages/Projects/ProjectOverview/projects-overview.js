@@ -32,7 +32,7 @@ class ProjectsOverview extends Component {
   render() {
     //meta title
     document.title =
-      "Project Overview | BTG Gas & Dashboard Template";
+      "Project Overview | BTG Gas & Overview Template";
 
     const { projectDetail } = this.props;
 

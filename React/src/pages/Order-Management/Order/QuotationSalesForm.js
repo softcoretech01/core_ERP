@@ -446,8 +446,7 @@ const QuotationSalesForm = ({
                 id={`heading-${colKey}`}
                 style={{ backgroundColor: "#e0e4e7" }}
               >
-                <button
-                  className={`accordion-button fw-medium ${!activeAccord[colKey]?.isOpen ? "collapsed" : ""
+                <button className={`accordion-button fw-medium ${!activeAccord[colKey]?.isOpen ? "collapsed" : ""
                     }`}
                   type="button"
                   onClick={() => showAccord(colKey)}

@@ -74,7 +74,7 @@ class PagesPricing extends Component {
   }
   render() {
     //meta title
-    document.title = "Pricing | BTG Gas & Dashboard Template";
+    document.title = "Pricing | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

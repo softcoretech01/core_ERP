@@ -33,7 +33,7 @@ class ChartsKnob extends Component {
 
   render() {
     //meta title
-    document.title = "Knob Chart | BTG Gas & Dashboard Template";
+    document.title = "Knob Chart | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

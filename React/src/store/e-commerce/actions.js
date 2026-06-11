@@ -143,9 +143,9 @@ export const getCustomers = () => ({
   type: GET_CUSTOMERS,
 })
 
-export const getCustomersSuccess = customers => ({
+export const getCustomersSuccess = clients => ({
   type: GET_CUSTOMERS_SUCCESS,
-  payload: customers,
+  payload: clients,
 })
 
 export const getCustomersFail = error => ({
@@ -167,14 +167,14 @@ export const getShopsFail = error => ({
   payload: error,
 })
 
-export const addNewCustomer = customer => ({
+export const addNewCustomer = client => ({
   type: ADD_NEW_CUSTOMER,
-  payload: customer,
+  payload: client,
 })
 
-export const addCustomerSuccess = customer => ({
+export const addCustomerSuccess = client => ({
   type: ADD_CUSTOMER_SUCCESS,
-  payload: customer,
+  payload: client,
 })
 
 export const addCustomerFail = error => ({
@@ -182,14 +182,14 @@ export const addCustomerFail = error => ({
   payload: error,
 })
 
-export const updateCustomer = customer => ({
+export const updateCustomer = client => ({
   type: UPDATE_CUSTOMER,
-  payload: customer,
+  payload: client,
 })
 
-export const updateCustomerSuccess = customer => ({
+export const updateCustomerSuccess = client => ({
   type: UPDATE_CUSTOMER_SUCCESS,
-  payload: customer,
+  payload: client,
 })
 
 export const updateCustomerFail = error => ({
@@ -197,14 +197,14 @@ export const updateCustomerFail = error => ({
   payload: error,
 })
 
-export const deleteCustomer = customer => ({
+export const deleteCustomer = client => ({
   type: DELETE_CUSTOMER,
-  payload: customer,
+  payload: client,
 })
 
-export const deleteCustomerSuccess = customer => ({
+export const deleteCustomerSuccess = client => ({
   type: DELETE_CUSTOMER_SUCCESS,
-  payload: customer,
+  payload: client,
 })
 
 export const deleteCustomerFail = error => ({

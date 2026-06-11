@@ -434,9 +434,9 @@ const AddSalesCommission = () => {
     const renderHeader = () => (
         <div className="row align-items-center g-3">
             <div className="col-lg-3">
-                <Button className="btn btn-danger" onClick={clearFilter} outlined>
-                    <i className="mdi mdi-filter-off label-icon" /> Clear
-                </Button>
+                <button type="button" className="btn btn-danger btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
             </div>
             <div className="col-lg-3 offset-lg-6">
                 <Input
@@ -463,7 +463,7 @@ const AddSalesCommission = () => {
                                 <div className="col-12 col-lg-8">
                                     <div className="row align-items-center">
                                         <div className="col-md-5 d-flex align-items-center">
-                                            <Label className="mb-0 me-2" style={{ minWidth: '80px' }}>Customer</Label>
+                                            <Label className="mb-0 me-2" style={{ minWidth: '80px' }}>Client</Label>
                                             <div style={{ flex: 1 }}>
                                                 <Select
                                                     options={customerList}
@@ -493,15 +493,9 @@ const AddSalesCommission = () => {
                                     </div>
                                 </div>
                                 <div className="col-12 col-lg-4 text-end button-items">
-                                    <button type="button" className="btn btn-info" onClick={handleSearch}>
-                                        <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search
-                                    </button>
-                                    <button type="button" className="btn btn-danger" onClick={handleSearchCancel}>
-                                        <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i> Cancel
-                                    </button>
-                                    <button type="button" className="btn btn-success" onClick={openNewModal}>
-                                        <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i> New
-                                    </button>
+                                    <button type="button" className="btn btn-info btn-icon" onClick={handleSearch} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                                    <button type="button" className="btn btn-danger btn-icon" onClick={handleSearchCancel} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                    <button type="button" className="btn btn-success btn-icon" onClick={openNewModal} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                                 </div>
                             </div>
                         </Card>
@@ -517,7 +511,7 @@ const AddSalesCommission = () => {
                                     header={renderHeader()}
                                     emptyMessage="No commissions found." onFilter={(e) => setFilters(e.filters)}>
                                     <Column field="contactNameDisplay" header="Contact Name" filter filterPlaceholder="Search Contact" />
-                                    <Column field="CustomerName" header="Customer" filter filterPlaceholder="Search Customer" />
+                                    <Column field="CustomerName" header="Client" filter filterPlaceholder="Search Client" />
                                     <Column field="GasName" header="Gas" filter filterPlaceholder="Search Gas" />
                                     <Column field="rateDisplay" header="Rate" sortable />
                                     <Column field="sellingPrice" header="Selling Price" />
@@ -548,7 +542,7 @@ const AddSalesCommission = () => {
                                     <Row>
                                         <Col md="6">
                                             <FormGroup>
-                                                <Label className="fw-bold required-label">Customer</Label>
+                                                <Label className="fw-bold required-label">Client</Label>
                                                 <Select
                                                     options={customerList}
                                                     value={customerList.find(c => String(c.value) === String(values.customerId)) || null}
@@ -559,7 +553,7 @@ const AddSalesCommission = () => {
                                                             handleComboChange(val, values.gasId);
                                                         }
                                                     }}
-                                                    placeholder="Select Customer"
+                                                    placeholder="Select Client"
                                                     isClearable
                                                     isSearchable
                                                     classNamePrefix="react-select"
@@ -710,9 +704,9 @@ const AddSalesCommission = () => {
                                                 {isSubmitting ? "Updating..." : "Update"}
                                             </StrapButton>
                                         )}
-                                        <StrapButton type="button" color="danger" className="fw-bold px-4 py-2" style={{ backgroundColor: "#e74c3c", borderColor: "#e74c3c" }} onClick={toggleModal}>
-                                            <i className="bx bx-x-circle font-size-18 align-middle me-2"></i> Cancel
-                                        </StrapButton>
+                                        <button type="button"  color="danger" className="fw-bold px-4 py-2 btn-icon" style={{ backgroundColor: "#e74c3c", borderColor: "#e74c3c" }} onClick={toggleModal} title="Cancel">
+                    <i className="bx bx-x-circle"></i>
+                  </button>
                                     </div>
                                 </Form>
                             )}

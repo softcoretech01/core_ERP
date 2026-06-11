@@ -80,7 +80,7 @@ const ProfitAndLossReport = () => {
         <React.Fragment>
             <div className="page-content">
                 <Container fluid>
-                    <Breadcrumbs title="Reports" breadcrumbItem="Profit & Loss Account (Comparative)" />
+                    <Breadcrumbs title="Analytics" breadcrumbItem="Profit & Loss Account (Comparative)" />
                     <Row>
                         {errormsg && (
                             <UncontrolledAlert color="danger">{errormsg}</UncontrolledAlert>
@@ -105,12 +105,9 @@ const ProfitAndLossReport = () => {
                                         </div>
                                     </Col>
                                     <Col lg="auto">
-                                        <button
-                                            className="btn btn-primary"
+                                        <button className="btn btn-primary btn-icon"
                                             onClick={fetchProfitAndLossData}
-                                        >
-                                            <i className="bx bx-search-alt me-1"></i>Search
-                                        </button>
+                                         title="Search"><i className="bx bx-search-alt"></i></button>
                                     </Col>
                                 </Row>
                             </CardBody>

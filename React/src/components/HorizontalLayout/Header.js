@@ -119,8 +119,7 @@ class Header extends Component {
                 </Link>
               </div>
 
-              <button
-                type="button"
+              <button type="button"
                 className="btn btn-sm px-3 font-size-16 d-lg-none header-item"
                 data-toggle="collapse"
                 onClick={this.toggleMenu}
@@ -294,16 +293,13 @@ class Header extends Component {
 
             <div className="d-flex">
               <div className="dropdown d-inline-block d-lg-none ms-2">
-                <button
-                  type="button"
+                <button type="button"
                   className="btn header-item noti-icon"
                   id="page-header-search-dropdown"
                   onClick={() => {
                     this.setState({ isSearch: !this.state.isSearch });
                   }}
-                >
-                  <i className="mdi mdi-magnify" />
-                </button>
+                ><i className="bx bx-search-alt font-size-16 align-middle"></i></button>
                 <div
                   className={
                     this.state.isSearch
@@ -395,8 +391,7 @@ class Header extends Component {
               </Dropdown>
 
               <div className="dropdown d-none d-lg-inline-block ms-1">
-                <button
-                  type="button"
+                <button type="button"
                   className="btn header-item noti-icon"
                   onClick={this.toggleFullscreen}
                   data-toggle="fullscreen"
@@ -410,8 +405,7 @@ class Header extends Component {
               <ProfileMenu />
 
               <div className="dropdown d-inline-block">
-                <button
-                  onClick={() => {
+                <button onClick={() => {
                     this.toggleRightbar();
                   }}
                   type="button"

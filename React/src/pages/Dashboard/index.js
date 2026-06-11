@@ -100,7 +100,7 @@ class Dashboard extends Component {
 
   render() {
     //meta title
-    document.title = "Dashboard | BTG Gas & Dashboard Template";
+    document.title = "Overview | BTG Gas & Overview Template";
 
     return (
       <React.Fragment>
@@ -250,8 +250,7 @@ class Dashboard extends Component {
         >
           <div className="modal-content">
             <div className="modal-header border-bottom-0">
-              <button
-                type="button"
+              <button type="button"
                 className="btn-close"
                 onClick={() => this.setState({ subscribemodal: false })}
                 data-bs-dismiss="modal"
@@ -304,7 +303,7 @@ class Dashboard extends Component {
             <ModalHeader toggle={this.togglemodal}>Order Details</ModalHeader>
             <ModalBody>
               <p className="mb-2">
-                Product id: <span className="text-primary">#SK2540</span>
+                Item id: <span className="text-primary">#SK2540</span>
               </p>
               <p className="mb-4">
                 Billing Name:{" "}
@@ -315,8 +314,8 @@ class Dashboard extends Component {
                 <Table className="table align-middle table-nowrap">
                   <thead>
                     <tr>
-                      <th scope="col">Product</th>
-                      <th scope="col">Product Name</th>
+                      <th scope="col">Item</th>
+                      <th scope="col">Item Name</th>
                       <th scope="col">Price</th>
                     </tr>
                   </thead>

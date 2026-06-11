@@ -104,7 +104,7 @@ const SQPrint = forwardRef(({ data }, ref) => {
             </div>
 
             <div style={sectionStyle}>
-                <strong>Customer:</strong> {Header.CustomerName} <br />
+                <strong>Client:</strong> {Header.CustomerName} <br />
                 <strong>Main Address:</strong> {Header.MainAddress} <br />
                 <strong>Delivery Address:</strong> {Header.DeliveryAddress} <br />
                 <strong>Phone No:</strong> {Header.PhoneNumber} <br />
@@ -114,8 +114,8 @@ const SQPrint = forwardRef(({ data }, ref) => {
             </div>
 
             <div style={sectionStyle}>
-                <strong>Customer Contact:</strong> {Header.contactname} <br />
-                <strong>Customer Operation Contact:</strong> {contactdata} <br />
+                <strong>Client Contact:</strong> {Header.contactname} <br />
+                <strong>Client Operation Contact:</strong> {contactdata} <br />
                 {(isValidValue(Header.Qtn_Month) || isValidValue(Header.Qtn_Day)) && (
                     <>
                         <strong>Quotation validity:</strong>{' '}

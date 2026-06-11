@@ -8,7 +8,7 @@ import error from "../../assets/images/error-img.png"
 class Pages404 extends Component {
   render() {
     //meta title
-    document.title = "404 Error Page | BTG Gas & Dashboard Template";
+    document.title = "404 Error Page | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="account-pages my-5 pt-5">
@@ -27,7 +27,7 @@ class Pages404 extends Component {
                       className="btn btn-primary"
                       to="/dashboard"
                     >
-                      Back to Dashboard
+                      Back to Overview
                     </Link>
                   </div>
                 </div>

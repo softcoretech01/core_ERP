@@ -278,9 +278,9 @@ const ManageProcurementsGRN = () => {
     return (
       <div className="row align-items-center g-3 clear-spa">
         <div className="col-12 col-lg-6">
-          <Button className="btn btn-danger btn-label" onClick={clearFilter}>
-            <i className="mdi mdi-filter-off label-icon" /> Clear
-          </Button>
+          <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
         </div>
         <div className="col-12 col-lg-3 text-end">
           <span className="me-4">
@@ -477,10 +477,10 @@ const ManageProcurementsGRN = () => {
               )}
 
               <div className={`col-12 ${selectedFilterType ? 'col-lg-5' : 'col-lg-9'} d-flex justify-content-end flex-wrap gap-2`} >
-                <button type="button" className="btn btn-info" onClick={searchData}> <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search</button>
-                <button type="button" className="btn btn-danger" onClick={cancelFilter}><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel</button>
+                <button type="button" className="btn btn-info btn-icon" onClick={searchData} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                <button type="button" className="btn btn-danger btn-icon" onClick={cancelFilter} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                 {!isRestrictedUser && (
-                  <button type="button" className="btn btn-success" onClick={linkAddGRN}><i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>New</button>
+                  <button type="button" className="btn btn-success btn-icon" onClick={linkAddGRN} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                 )}
               </div>
             </div>
@@ -548,7 +548,7 @@ const ManageProcurementsGRN = () => {
                 {/* 
                 <Column
                   field="grnvalue"
-                  header="Total Amount"
+                  header="Total Value"
                   className="text-lg-end"
                   // filter
                   style={{ width: "15%" }}
@@ -593,7 +593,7 @@ const ManageProcurementsGRN = () => {
                 <textarea
                   className="form-control"
                   rows="2"
-                  placeholder="Remarks"
+                  placeholder="Notes"
                   value={remark}
                   onChange={e => setRemark(e.target.value)}
                 />
@@ -649,7 +649,7 @@ const ManageProcurementsGRN = () => {
               <DataTable value={selectedDetail.Details}>
                 <Column header="#" body={(_, { rowIndex }) => rowIndex + 1} />
                 <Column field="pono" header="PO No." />
-                <Column field="itemDescription" header="Item Description" />
+                <Column field="itemDescription" header="Item Details" />
 
                 <Column field="dono" header="DO No." />
                 <Column field="dodate" header="DO Date" body={(row) => row.dodate?.split("T")[0]} />

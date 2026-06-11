@@ -49,7 +49,7 @@ const AddRequestAllocation = () => {
 
   // Initialize with auto-generated values
   useEffect(() => {
-    document.title = "Add Request | BTG Gas & Dashboard Template";
+    document.title = "Add Request | BTG Gas & Overview Template";
   }, []);
 
   const handleDepartmentChange = (e) => {
@@ -226,27 +226,21 @@ const AddRequestAllocation = () => {
                   <div className="d-flex justify-content-between align-items-center mb-4">
                     <CardTitle className="mb-0 h4">Request</CardTitle>
                     <div className="d-flex gap-2">
-                      <Button
+                      <button type="button"
                         color="primary"
                         onClick={handleSave}
                         disabled={loading}
-                      >
-                        <i className="bx bx-check me-2"></i>Save
-                      </Button>
-                      <Button
+                       title="Save" className="btn-icon"><i className="bx bx-check"></i></button>
+                      <button type="button"
                         color="success"
                         onClick={handlePost}
                         disabled={loading}
-                      >
-                        <i className="bx bx-lock me-2"></i>Post
-                      </Button>
-                      <Button
+                       title="Post" className="btn-icon"><i className="bx bx-lock"></i></button>
+                      <button type="button"
                         color="danger"
                         onClick={handleClose}
                         disabled={loading}
-                      >
-                        <i className="bx bx-x me-2"></i>Close
-                      </Button>
+                       title="Close" className="btn-icon"><i className="bx bx-x"></i></button>
                     </div>
                   </div>
 
@@ -396,14 +390,12 @@ const AddRequestAllocation = () => {
                         </Col>
                         <Col lg="2" className="d-flex align-items-end">
                           <FormGroup className="w-100">
-                            <Button
+                            <button type="button"
                               color="info"
                               onClick={handleAddItem}
-                              className="w-100"
+                              className="w-100 btn-icon"
                               style={{ height: "40px" }}
-                            >
-                              <i className="bx bx-plus me-2"></i>Add
-                            </Button>
+                             title="Add"><i className="bx bx-plus"></i></button>
                           </FormGroup>
                         </Col>
                       </Row>

@@ -902,9 +902,8 @@ const ProcurementsAddPurchaseOrder = () => {
                                                             )}
                                                         </div>
                                                         <div className="col-12 col-lg-4 col-md-4 col-sm-4 button-items">
-                                                            <button type="button" className="btn btn-danger fa-pull-right" onClick={handleCancel} disabled={isPostButtonDisabled || isSubmitting}><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Close</button>
-                                                            <button
-                                                                type="button"
+                                                            <button type="button" className="btn btn-danger fa-pull-right btn-icon" onClick={handleCancel} disabled={isPostButtonDisabled || isSubmitting} title="Close"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                                            <button type="button"
                                                                 className="btn btn-success fa-pull-right"
                                                                 // onClick={async () => {
                                                                 //     setTouched(markAllTouched(values), true);
@@ -941,8 +940,7 @@ const ProcurementsAddPurchaseOrder = () => {
                                                             </button>
 
                                                             {/* {isEditMode ? (
-                                                                <button
-                                                                    type="button"
+                                                                <button type="button"
                                                                     className="btn btn-warning fa-pull-right"
                                                                     onClick={async () => {
                                                                         setTouched(markAllTouched(values), true);
@@ -956,8 +954,7 @@ const ProcurementsAddPurchaseOrder = () => {
                                                                     Update
                                                                 </button>
                                                             ) : (
-                                                                <button
-                                                                    type="button"
+                                                                <button type="button"
                                                                     className="btn btn-info fa-pull-right"
                                                                     onClick={async () => {
                                                                         setTouched(markAllTouched(values), true);

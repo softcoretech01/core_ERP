@@ -73,7 +73,7 @@ const BalanceSheetReport = () => {
     <React.Fragment>
       <div className="page-content">
         <Container fluid>
-          <Breadcrumbs title="Reports" breadcrumbItem="Balance Sheet (Comparative)" />
+          <Breadcrumbs title="Analytics" breadcrumbItem="Balance Sheet (Comparative)" />
           <Row>
             {errormsg && (
               <UncontrolledAlert color="danger">{errormsg}</UncontrolledAlert>
@@ -117,8 +117,7 @@ const BalanceSheetReport = () => {
                   )}
 
                   <Col lg="auto">
-                    <button
-                      className={`btn ${isComparing ? 'btn-warning' : 'btn-info'}`}
+                    <button className={`btn ${isComparing ? 'btn-warning' : 'btn-info'}`}
                       onClick={() => setIsComparing(!isComparing)}
                     >
                       <i className={`bx ${isComparing ? 'bx-x' : 'bx-git-compare'} me-1`}></i>
@@ -127,12 +126,9 @@ const BalanceSheetReport = () => {
                   </Col>
 
                   <Col lg="auto">
-                    <button
-                      className="btn btn-primary"
+                    <button className="btn btn-primary btn-icon"
                       onClick={fetchBalanceSheetData}
-                    >
-                      <i className="bx bx-search-alt me-1"></i>Search
-                    </button>
+                     title="Search"><i className="bx bx-search-alt"></i></button>
                   </Col>
                 </Row>
               </CardBody>

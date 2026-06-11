@@ -142,9 +142,9 @@ const ManageReturn = () => {
         return (
             <div className="row align-items-center g-3 clear-spa">
                 <div className="col-12 col-lg-6">
-                    <Button className="btn btn-danger btn-label" onClick={clearFilter} >
-                        <i className="mdi mdi-filter-off label-icon" /> Clear
-                    </Button>
+                    <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
                 </div>
                 <div className="col-12 col-lg-3 text-end">
                     <span className="me-4"><Tag value="S" severity={getSeverity("Saved")} /> Saved</span>
@@ -416,7 +416,7 @@ const ManageReturn = () => {
                                 <div className="col-12 col-lg-3 mt-1">
                                     <div className="align-items-center gap-2">
                                         {/* <div className="col-12 col-lg-12 col-md-4 col-sm-4">
-                                            <label htmlFor="CustomerName" className="form-label mb-0">Customer</label>
+                                            <label htmlFor="CustomerName" className="form-label mb-0">Client</label>
                                         </div> */}
                                         <div className="col-12 col-lg-12 col-md-8 col-sm-8">
                                             {/* <input id="CustomerName" type="text" className="form-control" /> */}
@@ -431,7 +431,7 @@ const ManageReturn = () => {
                                                 isClearable={isClearable}
                                                 isRtl={isRtl}
                                                 isSearchable={isSearchable}
-                                                placeholder="Select Customer"
+                                                placeholder="Select Client"
                                                 onChange={handleCustomerChange}
                                             />
                                         </div>
@@ -516,18 +516,10 @@ const ManageReturn = () => {
                                     </div>
                                 </div>
                                 <div className="col-12 col-lg-4 text-end button-items">
-                                    <button type="button" className="btn btn-info" onClick={handleSearch}>
-                                        <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i>Search
-                                    </button>
-                                    <button type="button" className="btn btn-danger" onClick={cancelFilter}>
-                                        <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel
-                                    </button>
-                                    <button type="button" className="btn btn-secondary" onClick={exportToExcel}>
-                                        <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i> Export
-                                    </button>
-                                    <button type="button" className="btn btn-success" onClick={handleAddpk}>
-                                        <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>New
-                                    </button>
+                                    <button type="button" className="btn btn-info btn-icon" onClick={handleSearch} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                                    <button type="button" className="btn btn-danger btn-icon" onClick={cancelFilter} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                    <button type="button" className="btn btn-secondary btn-icon" onClick={exportToExcel} title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
+                                    <button type="button" className="btn btn-success btn-icon" onClick={handleAddpk} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                                 </div>
                             </div>
                         </Card>
@@ -536,7 +528,7 @@ const ManageReturn = () => {
                                 <DataTable value={quotes} paginator showGridlines rows={10} loading={loading} dataKey="Rtn_ID" filters={filters} globalFilterFields={['RtndNo', 'RtnDate', 'customername', 'DONumber']} header={header} emptyMessage="No order found." onFilter={(e) => setFilters(e.filters)} className='blue-bg' sortField="Rtn_ID" sortOrder={-1}>
                                     <Column field="RtndNo" header="Return Order No." filter filterPlaceholder="Search by System Seq. No." style={{ width: "15%" }} />
                                     <Column field="RtnDate" header="Return Date" filter filterPlaceholder="Search by date" className="text-left" style={{ width: "12%" }} />
-                                    <Column field="customername" header="Customer" filter filterPlaceholder="Search by customer" />
+                                    <Column field="customername" header="Client" filter filterPlaceholder="Search by customer" />
                                     <Column field="DONumber" header="DO No." filter filterPlaceholder="Search by name" />
                                     <Column field="Status" header="Status" body={statusBodyTemplate} filter filterElement={statusFilterTemplate} className="text-center"  />
                                     <Column field="Rtn_ID" header="Action" showFilterMatchModes={false} body={actionBodyTemplate} className="text-center" />

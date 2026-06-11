@@ -42,8 +42,7 @@ const TrialBalanceRow = React.memo(({ row, index, dispatch }) => {
             <td className="text-end align-middle bg-light">{formatCurrency(row.closingDebit)}</td>
             <td className="text-end align-middle bg-light">{formatCurrency(row.closingCredit)}</td>
             <td className="text-center align-middle">
-                <button
-                    className="btn btn-link text-danger p-0"
+                <button className="btn btn-link text-danger p-0"
                     onClick={() => dispatch({ type: 'DELETE_ROW', payload: row.id })}>
                     <i className="bx bx-trash font-size-18"></i>
                 </button>

@@ -83,7 +83,7 @@ class TotalSellingProduct extends Component {
               </div>
 
               <div className="text-muted text-center">
-                <p className="mb-2">Product A</p>
+                <p className="mb-2">Item A</p>
                 <h4>$ 6385</h4>
                 <p className="mt-4 mb-0">
                   <span className="badge badge-soft-success font-size-11 me-2">

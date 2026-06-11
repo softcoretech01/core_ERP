@@ -86,7 +86,7 @@ const Pendingpo = () => {
   return (
     <div className="page-content">
       <Container fluid>
-        <Breadcrumbs title="Reports" breadcrumbItem="Outstanding POs" />
+        <Breadcrumbs title="Analytics" breadcrumbItem="Outstanding POs" />
         <Row>
           <Col lg="12">
             <Card>
@@ -126,24 +126,18 @@ const Pendingpo = () => {
     />
   </Col>
                   <Col md="6" className="text-end">
-                    <button
-                      type="button"
+                    <button type="button"
                       className="btn btn-primary me-2"
                       onClick={() => handleSearch(dueFromDate, dueToDate)}
                     >
                       <i className="bx bx-search-alt align-middle me-1"></i>
                       Search
                     </button>
-                    <button
-                      type="button"
-                      className="btn btn-success me-2"
+                    <button type="button"
+                      className="btn btn-success me-2 btn-icon"
                       onClick={exportCSV}
-                    >
-                      <i className="bx bx-export align-middle me-1"></i>
-                      Export
-                    </button>
-                    <button
-                      type="button"
+                     title="Export"><i className="bx bx-export align-middle"></i></button>
+                    <button type="button"
                       className="btn btn-secondary"
                       onClick={() => window.print()}
                     >
@@ -180,12 +174,12 @@ const Pendingpo = () => {
                     <Column field="grnNo" header="GRN No"></Column>
                     <Column
                       field="poAmount"
-                      header="PO Amount"
+                      header="PO Value"
                       style={{ textAlign: "right" }}
                     ></Column>
                     <Column
                       field="balanceAmount"
-                      header="Balance Amount"
+                      header="Balance Value"
                       style={{ textAlign: "right" }}
                     ></Column>
                   </DataTable>

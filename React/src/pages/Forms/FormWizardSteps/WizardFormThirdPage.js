@@ -119,8 +119,7 @@ class WizardFormThirdPage extends Component {
           </fieldset>
 
           <div id="btn_div" className="float-right">
-            <button
-              type="button"
+            <button type="button"
               className="btn btn-primary previous"
               onClick={previousPage}
             >

@@ -1421,11 +1421,11 @@ const ManageApproval = ({ selectedType, setSelectedType }) => {
         <th>Date</th>
         <th>Name</th>
         <th>Department</th>
-        <th>Amount</th>
+        <th>Value</th>
         <th>Currency</th>
         <th>GM</th>
         <th>Director</th>
-        <th>Remarks</th>
+        <th>Notes</th>
       </tr>`;
 
     const tableRows = data
@@ -1726,7 +1726,7 @@ word-break: break-word;
 </div>
       <table class="info-table">
         <tr>
-          <td class="label">Category Type</td><td>${detail.header?.claimcategory || ''}</td>
+          <td class="label">Group Type</td><td>${detail.header?.claimcategory || ''}</td>
           <td class="label">Application Date</td><td>${detail.header?.ApplicationDatevw || ''}</td>
         </tr>
         <tr>
@@ -1773,8 +1773,8 @@ word-break: break-word;
           <tr>
             <th>#</th>
             <th>Claim Type</th>
-            <th>Description</th>
-            <th>Amount</th>
+            <th>Details</th>
+            <th>Value</th>
             <th>Expense Date</th>
             <th>Purpose</th>
           </tr>
@@ -1786,7 +1786,7 @@ word-break: break-word;
     `;
 
     const remarksSection = `
-      <div class="section-title">Remarks</div>
+      <div class="section-title">Notes</div>
       <div class="remarks-box">
         ${detail.header?.Remarks || ''}
       </div>
@@ -2075,10 +2075,10 @@ word-break: break-word;
         <Column header="Claim Date" rowSpan={2} />
         <Column header="Applicant Name" rowSpan={2} />
         <Column header="Applicant Department" rowSpan={2} />
-        <Column header="Claim Amount in TC" rowSpan={2} />
+        <Column header="Claim Value in TC" rowSpan={2} />
         <Column header="Currency" rowSpan={2} />
         <Column header="Approved Date" rowSpan={2} />
-        <Column header="Remarks" rowSpan={2} />
+        <Column header="Notes" rowSpan={2} />
 
         {/* Claim group */}
         <Column header="Claim" colSpan={2} />
@@ -2153,19 +2153,10 @@ word-break: break-word;
 
                 <div className="text-end button-items">
                   <label style={{ color: "red" }}>Please click Save button to approve the selected rows</label>
-                  <button type="button" data-access="save" className="btn btn-primary" onClick={handleSave}>
-
-                    <i className="bx bx-check-circle label-icon font-size-16 align-middle me-2"></i> Submit
-                  </button>
-                  {/* <button type="button" className="btn btn-warning">
-    <i className="bx bx-chat label-icon font-size-16 align-middle me-2"></i> Discuss
-  </button> */}
-                  <button type="button" className="btn btn-danger" onClick={cleardata}>
-                    <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i> Cancel
-                  </button>
-                  <button type="button" className="btn btn-secondary" onClick={exportToExcel}>
-                    <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i> Export
-                  </button>
+                  <button type="button" data-access="save" className="btn btn-primary btn-icon" onClick={handleSave} title="Submit"><i className="bx bx-check-circle label-icon font-size-16 align-middle"></i></button>
+                  {/* <button type="button" className="btn btn-warning btn-icon" title="Discuss"><i className="bx bx-chat label-icon font-size-16 align-middle"></i></button> */}
+                  <button type="button" className="btn btn-danger btn-icon" onClick={cleardata} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                  <button type="button" className="btn btn-secondary btn-icon" onClick={exportToExcel} title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
 
                   {/* <button className="btn btn-primary" onClick={() => printArrayData(claims)}>
                     <i className="bx bx-printer label-icon font-size-16 align-middle me-2"></i> Print
@@ -2371,7 +2362,7 @@ word-break: break-word;
         </div>
       </Dialog>
       <Dialog
-        header="Remarks"
+        header="Notes"
         visible={showModal}
         onHide={() => setShowModal(false)}
         style={{ width: '50vw', maxWidth: '600px' }}
@@ -2397,7 +2388,7 @@ word-break: break-word;
 
 
       <Dialog
-        header="Remarks"
+        header="Notes"
         visible={showModalPPP}
         onHide={() => setShowModalPPP(false)}
         style={{ width: '50vw', maxWidth: '600px' }}
@@ -2686,8 +2677,7 @@ word-break: break-word;
 
 
 
-                <button
-                  type="button"
+                <button type="button"
                   className="btn btn-danger"
                   onClick={() => setConvertModalVisible(false)}
                 >
@@ -2869,7 +2859,7 @@ word-break: break-word;
                 <table className="table table-sm table-bordered align-middle mb-2">
                   <thead>
                     <tr className="table-secondary">
-                      <th>Category</th>
+                      <th>Group</th>
                       {currencies.map(curr => (
                         <th key={curr} className="text-center">{curr}</th>
                       ))}
@@ -3011,7 +3001,7 @@ word-break: break-word;
                   <Column field="name" sortable header="Name" />
                   <Column field="suppliername" sortable header="Supplier Name" />
                   <Column field="type" sortable header="Type" />
-                  <Column field="amount" sortable header="Amount"
+                  <Column field="amount" sortable header="Value"
                     body={(rowData) =>
                       rowData.amount?.toLocaleString('en-US', {
                         style: 'decimal',
@@ -3065,8 +3055,7 @@ word-break: break-word;
                   ["HOD", selectedDetail.header?.HOD_Name],
                   ["Trans Currency ", selectedDetail.header?.transactioncurrency],
                   ["Attachment ", selectedDetail.header?.AttachmentName ? (
-                    <button
-                      type="button"
+                    <button type="button"
                       className="btn d-flex align-items-center justify-content-between"
                       onClick={handleDownloadFile}
                       key="attachment"
@@ -3127,8 +3116,8 @@ word-break: break-word;
                 )}
 
                 <Column headerStyle={{ textAlign: 'center' }} field="claimtype" header="Claim Type" />
-                <Column headerStyle={{ textAlign: 'center' }} field="PaymentDescription" header="Claim & Payment Description" />
-                <Column style={{ textAlign: "right" }} field="TotalAmount" header="Amount"
+                <Column headerStyle={{ textAlign: 'center' }} field="PaymentDescription" header="Claim & Payment Details" />
+                <Column style={{ textAlign: "right" }} field="TotalAmount" header="Value"
                   body={(rowData) =>
                     rowData.TotalAmount?.toLocaleString('en-US', {
                       style: 'decimal',
@@ -3141,7 +3130,7 @@ word-break: break-word;
 
               <Row className="mt-3">
                 <Col>
-                  <Label>Remarks</Label>
+                  <Label>Notes</Label>
                   <Input type="textarea" rows="2" disabled value={selectedDetail.header?.Remarks} />
                 </Col>
               </Row>
@@ -3218,8 +3207,7 @@ word-break: break-word;
         </ModalBody>
         <ModalFooter>
           {selectedDetail?.header?.ClaimCategoryId === 3 && (
-            <button
-              type="button"
+            <button type="button"
               className="btn btn-success"
               onClick={() => setShowPaymentHistoryModal(true)}
             >
@@ -3227,8 +3215,7 @@ word-break: break-word;
             </button>
           )}
 
-          <button
-            type="button"
+          <button type="button"
             data-access="print"
             className="btn btn-primary"
             onClick={() => handleDetailsPrint()}
@@ -3482,15 +3469,15 @@ word-break: break-word;
                 <Column field="DiscountValue" header="Discount" body={(row) => row.DiscountValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
                 <Column field="taxname" header="Tax" />
                 <Column field="TaxPerc" header="Tax %" />
-                <Column field="TaxValue" header="Tax Amount" body={(row) => row.TaxValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
+                <Column field="TaxValue" header="Tax Value" body={(row) => row.TaxValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
                 <Column field="vatPerc" header="VAT %" />
-                <Column field="vatValue" header="VAT Amount" body={(row) => row.vatValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
-                <Column field="NetTotal" bodyStyle={{ color: "orange" }} header="Total Amount" body={(row) => row.NetTotal?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
+                <Column field="vatValue" header="VAT Value" body={(row) => row.vatValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
+                <Column field="NetTotal" bodyStyle={{ color: "orange" }} header="Total Value" body={(row) => row.NetTotal?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
               </DataTable>
 
               <Row className="mt-3">
                 <Col>
-                  <Label>PM Remarks</Label>
+                  <Label>PM Notes</Label>
                   <Card className="p-2 bg-light border">
                     <div style={{ whiteSpace: "pre-wrap" }}>
                       {selectedPRDetail.Header?.Memoremarks || "No pm remarks"}
@@ -3501,7 +3488,7 @@ word-break: break-word;
 
               <Row className="mt-3">
                 <Col>
-                  <Label>Remarks</Label>
+                  <Label>Notes</Label>
                   <Card className="p-2 bg-light border">
                     <div style={{ whiteSpace: "pre-wrap" }}>
                       {selectedPRDetail.Header?.Remarks || "No remarks"}
@@ -3531,7 +3518,7 @@ word-break: break-word;
 
       <Modal isOpen={showDiscussModal} toggle={() => setShowDiscussModal(false)}>
         <ModalHeader toggle={() => setShowDiscussModal(false)}>
-          Add Remarks
+          Add Notes
         </ModalHeader>
         <ModalBody>
           <textarea
@@ -3704,9 +3691,9 @@ const ApprovalTable = ({
     return (
       <div className="row align-items-center g-3 clear-spa">
         <div className="col-12 col-lg-6">
-          <Button className="btn btn-danger btn-label" onClick={clearFilter} >
-            <i className="mdi mdi-filter-off label-icon" /> Clear
-          </Button>
+          <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
         </div>
         <div className="col-12 col-lg-3 text-end">
           <span className="me-4">
@@ -3744,9 +3731,9 @@ const ApprovalTable = ({
       <div className="row align-items-center g-3 clear-spa">
 
         <div className="col-12 col-lg-2">
-          <Button className="btn btn-danger btn-label" onClick={clearFilter} >
-            <i className="mdi mdi-filter-off label-icon" /> Clear
-          </Button>
+          <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
         </div>
         {ApproverFive == false && (
 
@@ -3848,8 +3835,7 @@ const ApprovalTable = ({
             );
           } else {
             return (
-              <button
-                style={{ color: 'gray', background: 'none', border: 'none', cursor: 'default', padding: 0 }}
+              <button style={{ color: 'gray', background: 'none', border: 'none', cursor: 'default', padding: 0 }}
                 disabled
                 onClick={handleClaimClick}
               >
@@ -3861,7 +3847,7 @@ const ApprovalTable = ({
         <Column field="date" header="Claim Date" filter />
         <Column field="name" header="Applicant Name" filter />
         <Column field="dept" filter header="Applicant Department" />
-        <Column field="amount" filter header="Claim Amount in TC"
+        <Column field="amount" filter header="Claim Value in TC"
           body={(rowData) =>
             rowData.amount?.toLocaleString('en-US', {
               style: 'decimal',
@@ -3896,7 +3882,7 @@ const ApprovalTable = ({
               <div className="d-flex gap-2">
                 <Button
                   icon="pi pi-check"
-                  className={`btn-circle p-button-rounded ${pppAction1[rowData.id] === 'approve' ? 'p-button-success' : 'p-button-outlined'
+                  className={`btn-circle p-button-rounded ${pppAction1[rowData.id] === 'approve' ? 'p-button-success' : 'p-button-'
                     }`}
                   onClick={() => handlePPPClick1('approve', rowData.id)}
                   tooltip="Approve"
@@ -3905,7 +3891,7 @@ const ApprovalTable = ({
                 />
                 <Button
                   icon="pi pi-comment"
-                  className={`btn-circle p-button-rounded ${pppAction1[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-outlined'
+                  className={`btn-circle p-button-rounded ${pppAction1[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-'
                     }`}
                   onClick={() => {
                     handlePPPClick1('discuss', rowData.id);
@@ -3931,7 +3917,7 @@ const ApprovalTable = ({
                 <div className="d-flex gap-2">
                   <Button
                     icon="pi pi-check"
-                    className={`btn-circle p-button-rounded ${pppAction1[rowData.id] === 'approve' ? 'p-button-success' : 'p-button-outlined'
+                    className={`btn-circle p-button-rounded ${pppAction1[rowData.id] === 'approve' ? 'p-button-success' : 'p-button-'
                       }`}
                     onClick={() => handlePPPClick1('approve', rowData.id, rowData)}
 
@@ -3940,7 +3926,7 @@ const ApprovalTable = ({
                   />
                   <Button
                     icon="pi pi-comment"
-                    className={`btn-circle p-button-rounded ${pppAction1[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-outlined'
+                    className={`btn-circle p-button-rounded ${pppAction1[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-'
                       }`}
                     onClick={() => {
                       handlePPPClick1('discuss', rowData.id, rowData);
@@ -3978,7 +3964,7 @@ const ApprovalTable = ({
                         'p-button-success'
                         : pppAction2[rowData.id] === 'approve'
                           ? 'p-button-success'
-                          : 'p-button-outlined'
+                          : 'p-button-'
                         }`}
                       onClick={() => handlePPPClick2('approve', rowData.id, rowData)}
 
@@ -3991,7 +3977,7 @@ const ApprovalTable = ({
                         ? 'p-button-warning'
                         : pppAction2[rowData.id] === 'discuss'
                           ? 'p-button-warning'
-                          : 'p-button-outlined'
+                          : 'p-button-'
                         }`}
                       onClick={() => {
                         handlePPPClick2('discuss', rowData.id, rowData);
@@ -4027,7 +4013,7 @@ const ApprovalTable = ({
                         'p-button-success'
                         : pppAction3[rowData.id] === 'approve'
                           ? 'p-button-success'
-                          : 'p-button-outlined'
+                          : 'p-button-'
                         }`}
                       onClick={() => handlePPPClick3('approve', rowData.id, rowData)}
 
@@ -4042,7 +4028,7 @@ const ApprovalTable = ({
                         ? 'p-button-warning'
                         : pppAction3[rowData.id] === 'discuss'
                           ? 'p-button-warning'
-                          : 'p-button-outlined'
+                          : 'p-button-'
                         }`}
                       onClick={() => {
                         handlePPPClick3('discuss', rowData.id, data);
@@ -4069,7 +4055,7 @@ const ApprovalTable = ({
       <div className="d-flex gap-2">
         <Button
           icon="pi pi-check"
-          className={`btn-circle p-button-rounded ${pppAction1[rowData.id] === 'approve' ? 'p-button-success' : 'p-button-outlined'}`}
+          className={`btn-circle p-button-rounded ${pppAction1[rowData.id] === 'approve' ? 'p-button-success' : 'p-button-'}`}
           onClick={() => handlePPPClick1('approve', rowData.id)}
           tooltip="Approve"
           tooltipOptions={{ position: 'top' }}
@@ -4077,7 +4063,7 @@ const ApprovalTable = ({
         />
         <Button
           icon="pi pi-comment"
-          className={`btn-circle p-button-rounded ${pppAction1[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-outlined'}`}
+          className={`btn-circle p-button-rounded ${pppAction1[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-'}`}
           onClick={() => {
             handlePPPClick1('discuss', rowData.id);
             handleDiscuss(rowData);
@@ -4100,7 +4086,7 @@ const ApprovalTable = ({
       <div className="d-flex gap-2">
         <Button
           icon="pi pi-check"
-          className={`btn-circle p-button-rounded ${pppAction2[rowData.id] === 'approve' ? 'p-button-success' : 'p-button-outlined'}`}
+          className={`btn-circle p-button-rounded ${pppAction2[rowData.id] === 'approve' ? 'p-button-success' : 'p-button-'}`}
           onClick={() => handlePPPClick2('approve', rowData.id)}
           tooltip="Approve"
           tooltipOptions={{ position: 'top' }}
@@ -4108,7 +4094,7 @@ const ApprovalTable = ({
         />
         <Button
           icon="pi pi-comment"
-          className={`btn-circle p-button-rounded ${pppAction2[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-outlined'}`}
+          className={`btn-circle p-button-rounded ${pppAction2[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-'}`}
           onClick={() => {
             handlePPPClick2('discuss', rowData.id);
             handleDiscuss(rowData);
@@ -4123,7 +4109,7 @@ const ApprovalTable = ({
 /> */}
 
         {/* <Column
-          header="Remarks"
+          header="Notes"
           body={(rowData) => rowData.comment}
         /> */}
         {/* <Column header="Convert to PPP" body={() => <input type="checkbox" />} /> */}
@@ -4163,7 +4149,7 @@ const ApprovalTable = ({
           <Column field="date" header="Claim Date" filter />
           <Column field="name" header="Applicant Name" filter />
           <Column field="dept" header="Applicant Department" filter />
-          <Column field="amount" header="Claim Amount in TC"
+          <Column field="amount" header="Claim Value in TC"
             body={(rowData) =>
               rowData.amount?.toLocaleString('en-US', {
                 style: 'decimal',
@@ -4176,7 +4162,7 @@ const ApprovalTable = ({
 
           <Column field="curr" header="Currency" filter />
           <Column header="History" body={(rowData) => (
-            <span onClick={() => handleViewRemarks(rowData.id)} title="View Remarks" style={{ cursor: 'pointer' }}>
+            <span onClick={() => handleViewRemarks(rowData.id)} title="View Notes" style={{ cursor: 'pointer' }}>
               <i className="mdi mdi-comment-text-outline" style={{ fontSize: '1.5rem', color: '#17a2b8' }}></i>
             </span>
 
@@ -4211,7 +4197,7 @@ const ApprovalTable = ({
                   <div className={`d-flex gap-2`} id={tooltipId}>
                     <Button
                       icon="pi pi-check"
-                      className={`btn-circle p-button-rounded ${hodApproved ? 'p-button-success' : 'p-button-outlined'}`}
+                      className={`btn-circle p-button-rounded ${hodApproved ? 'p-button-success' : 'p-button-'}`}
                       onClick={() => handleClick3('approve', rowData.id)}
 
                       tooltipOptions={{ position: 'top' }}
@@ -4219,7 +4205,7 @@ const ApprovalTable = ({
                     />
                     <Button
                       icon="pi pi-comment"
-                      className={`btn-circle p-button-rounded ${action3[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-outlined'}`}
+                      className={`btn-circle p-button-rounded ${action3[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-'}`}
                       onClick={() => {
                         handleHodDiscuss(rowData);
                       }}
@@ -4269,7 +4255,7 @@ const ApprovalTable = ({
                       <div className={`d-flex gap-2`} id={tooltipId}>
                         <Button
                           icon="pi pi-check"
-                          className={`btn-circle p-button-rounded ${gmApproved ? 'p-button-success' : 'p-button-outlined'}`}
+                          className={`btn-circle p-button-rounded ${gmApproved ? 'p-button-success' : 'p-button-'}`}
                           onClick={() => handleClick1('approve', rowData.id)}
 
                           tooltipOptions={{ position: 'top' }}
@@ -4277,7 +4263,7 @@ const ApprovalTable = ({
                         />
                         <Button
                           icon="pi pi-comment"
-                          className={`btn-circle p-button-rounded ${action1[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-outlined'}`}
+                          className={`btn-circle p-button-rounded ${action1[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-'}`}
                           onClick={() => {
                             handleClick1('discuss', rowData.id);
                             handleHodGmDiscuss(rowData, 'GM');
@@ -4295,7 +4281,7 @@ const ApprovalTable = ({
                     <div className="d-flex gap-2  ">
                       <Button
                         icon="pi pi-check"
-                        className={`btn-circle p-button-rounded ${action1[rowData.id] === 'approve' ? 'p-button-success' : 'p-button-outlined'
+                        className={`btn-circle p-button-rounded ${action1[rowData.id] === 'approve' ? 'p-button-success' : 'p-button-'
                           }`}
 
                         tooltip="Approve"
@@ -4304,7 +4290,7 @@ const ApprovalTable = ({
                       />
                       <Button
                         icon="pi pi-comment"
-                        className={`btn-circle p-button-rounded ${action1[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-outlined'
+                        className={`btn-circle p-button-rounded ${action1[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-'
                           }`}
                         tooltip={rowData.comment}
                         tooltipOptions={{ position: 'top' }}
@@ -4343,7 +4329,7 @@ const ApprovalTable = ({
                     <div className="d-flex gap-2">
                       <Button
                         icon="pi pi-check"
-                        className={`btn-circle p-button-rounded ${action2[rowData.id] === 'approve' ? 'p-button-success' : 'p-button-outlined'
+                        className={`btn-circle p-button-rounded ${action2[rowData.id] === 'approve' ? 'p-button-success' : 'p-button-'
                           }`}
                         onClick={() => handleClick2('approve', rowData.id)}
                         tooltip="Approve"
@@ -4352,7 +4338,7 @@ const ApprovalTable = ({
                       />
                       <Button
                         icon="pi pi-comment"
-                        className={`btn-circle p-button-rounded ${action2[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-outlined'
+                        className={`btn-circle p-button-rounded ${action2[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-'
                           }`}
                         onClick={() => {
                           handleClick2('discuss', rowData.id);
@@ -4370,7 +4356,7 @@ const ApprovalTable = ({
                     <div className="d-flex gap-2  ">
                       <Button
                         icon="pi pi-check"
-                        className={`btn-circle p-button-rounded ${action2[rowData.id] === 'approve' ? 'p-button-success' : 'p-button-outlined'
+                        className={`btn-circle p-button-rounded ${action2[rowData.id] === 'approve' ? 'p-button-success' : 'p-button-'
                           }`}
 
                         tooltip="Approve"
@@ -4379,7 +4365,7 @@ const ApprovalTable = ({
                       />
                       <Button
                         icon="pi pi-comment"
-                        className={`btn-circle p-button-rounded ${action2[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-outlined'
+                        className={`btn-circle p-button-rounded ${action2[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-'
                           }`}
                         tooltip={rowData.comment}
                         tooltipOptions={{ position: 'top' }}
@@ -4391,7 +4377,7 @@ const ApprovalTable = ({
             />
           )}
           {/* <Column
-            header="Remarks"
+            header="Notes"
             body={(rowData) => (
               <div
                 style={{
@@ -4430,7 +4416,7 @@ const ApprovalTable = ({
         //   <Column field="dept" header="Applicant Department" filter filterElement={(opts) => (
         //     <Dropdown value={opts.value} options={deptOptions} onChange={(e) => opts.filterCallback(e.value, opts.index)} placeholder="All Depts" className="p-column-filter" />
         //   )} />
-        //   <Column field="amount" header="Claim Amount in TC" filter style={{ textAlign: 'right' }} />
+        //   <Column field="amount" header="Claim Value in TC" filter style={{ textAlign: 'right' }} />
         //   <Column field="curr" header="Currency" filter />
         //   <Column header="Details" body={(rowData) => (
         //     <span id={`tt-${rowData.claimno}`} style={{ color: '#007bff', cursor: 'pointer' }} onClick={() => {
@@ -4457,7 +4443,7 @@ const ApprovalTable = ({
         //             icon="pi pi-check"
         //             className={`btn-circle p-button-rounded ${(PPPPVAction1[rowData.id] ?? (approved ? 'approve' : '')) === 'approve'
         //               ? 'p-button-success'
-        //               : 'p-button-outlined'
+        //               : 'p-button-'
         //               }`}
         //             onClick={() => handlePPPPVDirector('approve', rowData.id)}
         //             tooltip="Approve"
@@ -4470,7 +4456,7 @@ const ApprovalTable = ({
         //             icon="pi pi-comment"
         //             className={`btn-circle p-button-rounded ${(PPPPVAction1[rowData.id] ?? (discussed ? 'discuss' : '')) === 'discuss'
         //               ? 'p-button-warning'
-        //               : 'p-button-outlined'
+        //               : 'p-button-'
         //               }`}
         //             onClick={() => handlePPPPVDirector('discuss', rowData.id)}
         //             tooltip="Discuss"
@@ -4497,7 +4483,7 @@ const ApprovalTable = ({
         //             icon="pi pi-check"
         //             className={`btn-circle p-button-rounded ${(PPPPVAction2[rowData.id] ?? (approved ? 'approve' : '')) === 'approve'
         //               ? 'p-button-success'
-        //               : 'p-button-outlined'
+        //               : 'p-button-'
         //               }`}
         //             onClick={() => handlePPPPVClick3('approve', rowData.id)}
         //             tooltip="Approve"
@@ -4510,7 +4496,7 @@ const ApprovalTable = ({
         //             icon="pi pi-comment"
         //             className={`btn-circle p-button-rounded ${(PPPPVAction2[rowData.id] ?? (discussed ? 'discuss' : '')) === 'discuss'
         //               ? 'p-button-warning'
-        //               : 'p-button-outlined'
+        //               : 'p-button-'
         //               }`}
         //             onClick={() => handlePPPPVClick3('discuss', rowData.id)}
         //             tooltip="Discuss"

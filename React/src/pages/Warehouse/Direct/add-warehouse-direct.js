@@ -48,7 +48,7 @@ const AddWarehouseDirect = () => {
     const [gridRows, setGridRows] = useState([]);
 
     useEffect(() => {
-        document.title = "Direct Allocation | BTG Gas & Dashboard Template";
+        document.title = "Direct Allocation | BTG Gas & Overview Template";
     }, []);
 
     const handleInputChange = (e) => {
@@ -173,15 +173,9 @@ const AddWarehouseDirect = () => {
                                     <div className="d-flex justify-content-between align-items-center mb-4">
                                         <CardTitle className="mb-0 h4">Direct Allocation Form</CardTitle>
                                         <div className="d-flex gap-2">
-                                            <Button color="primary" onClick={handleSave} disabled={loading}>
-                                                <i className="bx bx-check me-2"></i>Save
-                                            </Button>
-                                            <Button color="success" onClick={handlePost} disabled={loading}>
-                                                <i className="bx bx-lock me-2"></i>Post
-                                            </Button>
-                                            <Button color="danger" onClick={handleClose} disabled={loading}>
-                                                <i className="bx bx-x me-2"></i>Close
-                                            </Button>
+                                            <button type="button" color="primary" onClick={handleSave} disabled={loading} title="Save" className="btn-icon"><i className="bx bx-check"></i></button>
+                                            <button type="button" color="success" onClick={handlePost} disabled={loading} title="Post" className="btn-icon"><i className="bx bx-lock"></i></button>
+                                            <button type="button" color="danger" onClick={handleClose} disabled={loading} title="Close" className="btn-icon"><i className="bx bx-x"></i></button>
                                         </div>
                                     </div>
 
@@ -277,7 +271,7 @@ const AddWarehouseDirect = () => {
                                                 <Col lg="12">
                                                     <FormGroup className="mb-0">
                                                         <Label htmlFor="description" className="form-label">
-                                                            Description
+                                                            Details
                                                         </Label>
                                                         <Input
                                                             type="textarea"

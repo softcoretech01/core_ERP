@@ -10,7 +10,7 @@ export default class EmailVerification2 extends Component {
   render() {
     //meta title
     document.title =
-      "Email Verification 2 | BTG Gas & Dashboard Template";
+      "Email Verification 2 | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div>

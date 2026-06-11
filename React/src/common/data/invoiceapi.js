@@ -279,7 +279,7 @@ export const downloadExcel = async (PackId, PackNo) => {
             const ampm = hours >= 12 ? "pm" : "am";
             hours = hours % 12 || 12;
             const timeStr = `${hours}:${minutes}${ampm}`;
-            let fileName = `BTG-${PackNo}-${day}${month}${year}-${timeStr}.xlsx`;
+            let fileName = `CoreERP-${PackNo}-${day}${month}${year}-${timeStr}.xlsx`;
 
             if (contentDisposition) {
                 const matches = contentDisposition.match(/filename="?(.+)"?/);
@@ -393,7 +393,7 @@ export const downloadPackingExportExcel = async (packerid, FromDate, ToDate, bra
             const ampm = hours >= 12 ? "pm" : "am";
             hours = hours % 12 || 12;
             const timeStr = `${hours}:${minutes}${ampm}`;
-            let fileName = `BTG-Packing-${day}${month}${year}-${timeStr}.xlsx`;
+            let fileName = `CoreERP-Packing-${day}${month}${year}-${timeStr}.xlsx`;
             if (contentDisposition) {
                 const matches = contentDisposition.match(/filename="?(.+)"?/);
                 if (matches && matches[1]) {
@@ -766,7 +766,7 @@ export const searchReturnOrders = async (filters) => {
         const queryParams = new URLSearchParams();
 
         if (filters.GasCode) queryParams.append("GasCode", filters.GasCode);
-        if (filters.Customer) queryParams.append("Customer", filters.Customer);
+        if (filters.Client) queryParams.append("Client", filters.Client);
         if (filters.FromDate) queryParams.append("FromDate", filters.FromDate);
         if (filters.ToDate) queryParams.append("ToDate", filters.ToDate);
         if (filters.BranchId) queryParams.append("BranchId", filters.BranchId);

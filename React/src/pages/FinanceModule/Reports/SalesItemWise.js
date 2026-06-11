@@ -238,14 +238,14 @@ const SalesItemWise = () => {
                 <Card className="p-3 mb-3">
                     <Row className="align-items-end">
                         <Col md={2}>
-                            <label>Customer</label>
+                            <label>Client</label>
                             <Select
                                 styles={customStyles}
                                 options={customers}
                                 value={selectedCustomer}
                                 onChange={setSelectedCustomer}
                                 isClearable
-                                placeholder="Select Customer"
+                                placeholder="Select Client"
                             />
                         </Col>
                         <Col md={2}>
@@ -292,9 +292,7 @@ const SalesItemWise = () => {
                             <button className="btn btn-primary" onClick={fetchData}>
                                 <i className="bx bx-search-alt-2"></i>
                             </button>
-                            <button className="btn btn-success" onClick={exportExcel}>
-                                <i className="bx bx-export me-1"></i> Excel
-                            </button>
+                            <button className="btn btn-success btn-icon" onClick={exportExcel} title="Excel"><i className="bx bx-export"></i></button>
                         </Col>
                     </Row>
                 </Card>
@@ -328,7 +326,7 @@ const SalesItemWise = () => {
                         <Column field="DONumber" header="DO No." sortable={false} />
                         
                         {/* Display Customer Name in the grid since we are grouped by Item */}
-                        <Column field="CustomerName" header="Customer Name" sortable={false} />
+                        <Column field="CustomerName" header="Client Name" sortable={false} />
 
                         <Column field="Qty" header="Qty" className="text-end" sortable={false} />
                         <Column field="UnitPrice" header="Unit Price" className="text-end" body={(r) => r.UnitPrice?.toLocaleString('en-US', { minimumFractionDigits: 2 })} sortable={false} />

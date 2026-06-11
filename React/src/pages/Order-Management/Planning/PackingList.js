@@ -537,7 +537,7 @@ const PackingList = () => {
       <div className="row align-items-center g-3 clear-spa">
         <div className="col-12 col-lg-6">
          <Button 
-        className="btn btn-danger btn-label" 
+        className="btn btn-danger " 
         onClick={() => { setKeyword(""); setFilters({}); setSalesOrders(allPackingData); }}
          >
         <i className="mdi mdi-filter-off label-icon" /> Clear
@@ -843,9 +843,9 @@ const PackingList = () => {
       <tr>
         <th>PDL No.</th>
         <th>PDL Date</th>
-        <th>Customer</th>
+        <th>Client</th>
         <th>Gas Code</th>
-        <th>Gas Description</th>
+        <th>Gas Details</th>
         <th>SO Qty</th>
         <th>Plan Deliv Qty</th>
         <th>Seq Time</th>
@@ -1233,7 +1233,7 @@ const PackingList = () => {
                   }}
                 >
                   <option value="">Select</option>
-                  <option value="customer">Customer</option>
+                  <option value="customer">Client</option>
                   <option value="gasCode">Gas Code</option>
                   <option value="packer">Packer</option>
                 </Input>
@@ -1241,7 +1241,7 @@ const PackingList = () => {
               <Col lg="1" md="6">
                 <Label htmlFor="Search_Value">
                   {searchBy === "customer"
-                    ? "Customer"
+                    ? "Client"
                     : searchBy === "gasCode"
                       ? "Gas Code"
                       : searchBy === "packer"
@@ -1293,8 +1293,7 @@ const PackingList = () => {
 
               <Col lg={searchBy === "" ? 8 : 6} md="6">
                 <div className="text-end button-items">
-                  <button
-                    type="button"
+                  <button type="button"
                     className="btn btn-info"
                     onClick={async () => {
                       setLoading(true);
@@ -1307,8 +1306,7 @@ const PackingList = () => {
                     Search
                   </button>
 
-                  <button
-                    type="button"
+                  <button type="button"
                     className="btn btn-danger"
                     onClick={async () => {
                       setLoading(true);
@@ -1324,23 +1322,15 @@ const PackingList = () => {
                     Cancel
                   </button>
 
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
+                  <button type="button"
+                    className="btn btn-secondary btn-icon"
                     onClick={exportToExcel}
-                  >
-                    <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i>
-                    Export
-                  </button>
+                   title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
 
-                  <button
-                    type="button"
-                    className="btn btn-primary"
+                  <button type="button"
+                    className="btn btn-primary btn-icon"
                     onClick={handlePrint}
-                  >
-                    <i className="bx bx-printer label-icon font-size-16 align-middle me-2"></i>
-                    Print
-                  </button>
+                   title="Print"><i className="bx bx-printer label-icon font-size-16 align-middle"></i></button>
                 </div>
               </Col>
             </Row>
@@ -1406,11 +1396,11 @@ const PackingList = () => {
                   />
                   <Column 
                     field="customer" 
-                    header="Customer" 
+                    header="Client" 
                     style={{ width: "20%" }} 
                     headerStyle={{ textAlign: 'center' }}
                     filter
-                    filterPlaceholder="Search by Customer"
+                    filterPlaceholder="Search by Client"
                   />
                   <Column 
                     field="gasCode" 
@@ -1421,10 +1411,10 @@ const PackingList = () => {
                   />
                   <Column 
                     field="gasDescription" 
-                    header="Gas Description" 
+                    header="Gas Details" 
                     headerStyle={{ textAlign: 'center' }}
                     filter
-                    filterPlaceholder="Search by Gas Description"
+                    filterPlaceholder="Search by Gas Details"
                   />
                   <Column 
                     field="soQty" 
@@ -1526,7 +1516,7 @@ const PackingList = () => {
             <>
               <p><strong>SO Type:</strong> {selectedSO.soType}</p>
               <p><strong>SO Date:</strong> {selectedSO.soDate}</p>
-              <p><strong>Customer:</strong> {selectedSO.customer}</p>
+              <p><strong>Client:</strong> {selectedSO.customer}</p>
               <p><strong>Phone No:</strong> {selectedSO.phone}</p>
               <p><strong>Email:</strong> {selectedSO.email}</p>
               <p><strong>Order By:</strong> {selectedSO.orderBy}</p>
@@ -1540,7 +1530,7 @@ const PackingList = () => {
                     <th>SQ No.</th>
                     <th>PO Number</th>
                     <th>Gas Code</th>
-                    <th>Gas Description</th>
+                    <th>Gas Details</th>
                     <th>Volume</th>
                     <th>Pressure</th>
                     <th>SO Qty</th>

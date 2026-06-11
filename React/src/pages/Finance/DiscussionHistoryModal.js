@@ -186,9 +186,7 @@ const DiscussionHistoryModal = ({ isOpen, toggle, claimId, currentUser, mode, se
                 </div>
             </ModalBody>
             <ModalFooter>
-                <Button color="primary" onClick={handleSend} style={{ backgroundColor: '#5b73e8', border: 'none' }}>
-                    <i className="mdi mdi-send me-1"></i> Send Reply
-                </Button>
+                <button type="button" color="primary" onClick={handleSend} style={{ backgroundColor: '#5b73e8', border: 'none' }} title="Send Reply" className="btn-icon"><i className="mdi mdi-send"></i></button>
                 <Button color="secondary" onClick={toggle} outline>Cancel</Button>
             </ModalFooter>
         </Modal>

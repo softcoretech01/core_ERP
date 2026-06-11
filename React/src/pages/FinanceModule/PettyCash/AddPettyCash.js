@@ -378,13 +378,13 @@
 
 //                               <Col md="4">
 //                                 <FormGroup>
-//                                   <Label className="required-label">Expense Description</Label>
+//                                   <Label className="required-label">Expense Details</Label>
 //                                   <Select
 //                                     name="expenseDescription"
 //                                     options={expenseOptions}
 //                                     value={expenseOptions.find(o => o.value === values.expenseDescription) || null}
 //                                     onChange={selectedOption => setFieldValue("expenseDescription", selectedOption?.value || "")}
-//                                     placeholder="Select Description"
+//                                     placeholder="Select Details"
 //                                   />
 //                                   {errors.expenseDescription && touched.expenseDescription && <div className="text-danger small mt-1">{errors.expenseDescription}</div>}
 //                                 </FormGroup>
@@ -440,8 +440,8 @@
 
 //                               <Col md="4">
 //                                 <FormGroup>
-//                                   <Label className="required-label">Amount(IDR)</Label>
-//                                   <Input type="number" name="amountIDR" placeholder="Enter Amount" value={values.amountIDR} onChange={e => setFieldValue("amountIDR", e.target.value)} />
+//                                   <Label className="required-label">Value(IDR)</Label>
+//                                   <Input type="number" name="amountIDR" placeholder="Enter Value" value={values.amountIDR} onChange={e => setFieldValue("amountIDR", e.target.value)} />
 //                                   {errors.amountIDR && touched.amountIDR && <div className="text-danger small mt-1">{errors.amountIDR}</div>}
 //                                 </FormGroup>
 //                               </Col>

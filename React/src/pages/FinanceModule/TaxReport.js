@@ -101,9 +101,7 @@ const TaxReport = () => {
   const renderHeader = () => {
     return (
       <div className="d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <Button color="danger" onClick={clearFilter}>
-          <i className="mdi mdi-filter-off me-1"></i> Clear
-        </Button>
+        <button type="button" color="danger" onClick={clearFilter} title="Clear" className="btn-icon"><i className="mdi mdi-filter-off"></i></button>
         <span className="p-input-icon-left">
           
           <InputText
@@ -153,9 +151,7 @@ const TaxReport = () => {
               />
             </Col>
             <Col md="6" className="text-end">
-              <Button color="primary" className="me-2">
-                <i className="mdi mdi-magnify"></i> Search
-              </Button>
+              <button type="button" color="primary" className="me-2 btn-icon" title="Search"><i className="mdi mdi-magnify"></i></button>
              
               <Button color="secondary" className="me-2">Export</Button>
               <Button color="danger" className="me-2">Cancel</Button>
@@ -187,7 +183,7 @@ const TaxReport = () => {
                 <Column field="monthName" header="Month Name" sortable filter />
                 <Column field="supplierName" header="Supplier Name" sortable filter />
                 <Column field="supplierAddress" header="Supplier Address" />
-                <Column field="description" header="Description" />
+                <Column field="description" header="Details" />
                 <Column field="tin" header="TIN" />
                 <Column field="poNo" header="PO No." sortable />
                 <Column field="invNo" header="Inv No." sortable />
@@ -197,7 +193,7 @@ const TaxReport = () => {
                 <Column field="govtRateConversion" header="Govt Rate Conversion" />
                 <Column field="taxType" header="Tax Type" sortable />
                 <Column field="taxRate" header="Tax Rate" />
-                <Column field="taxAmount" header="Tax Amount" body={(d) => d.taxAmount.toLocaleString()} className="text-end" />
+                <Column field="taxAmount" header="Tax Value" body={(d) => d.taxAmount.toLocaleString()} className="text-end" />
                 <Column field="depositCode" header="Deposit Code" />
                 <Column field="govtReceiptNo" header="Govt Receipt No." />
                 <Column field="bankSlipNo" header="Bank Slip No." />

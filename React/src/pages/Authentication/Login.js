@@ -25,9 +25,7 @@ import * as Yup from "yup";
 import { apiError, loginUser, socialLogin } from "../../store/actions";
 
 import profile from "../../assets/images/profile-img.png";
-import logo from "assets/images/logo.png";
-import lightlogo from "../../assets/images/logo-light.svg";
-import loginpagebackground from "../../assets/images/loginpagebackground.jpg";
+import loginpagebackground from "../../assets/images/login_background.png";
 
 class Login extends Component {
   constructor(props) {
@@ -72,85 +70,49 @@ class Login extends Component {
     return (
       <React.Fragment>
         <div
-          className="account-pages my-5 pt-sm-5"
+          className="account-pages"
           style={{
             backgroundImage: `url(${loginpagebackground})`,
             backgroundSize: "cover",
             backgroundRepeat: "no-repeat",
             backgroundPosition: "center",
-            height: "80vh",
+            height: "100vh",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
             overflow: "hidden"
           }}
         >
-          <Container
-            style={{
-              maxWidth: "1350px",
-            }}
-          >
-            <Row className="justify-content-md-end">
-              <Col md={8} lg={6} xl={5} style={{ width: "30%" }}>
+          <Container>
+            <Row className="justify-content-center w-100">
+              <Col md={8} lg={6} xl={5}>
                 <Card
-                  className="overflow-hidden"
+                  className="overflow-hidden mb-0"
                   style={{
-                    background: "rgba(255, 255, 255, 0.15)",
-                    backdropFilter: "blur(10px)",
-                    WebkitBackdropFilter: "blur(10px)",
-                    border: "1px solid rgba(255, 255, 255, 0.2)",
-                    boxShadow: "0 8px 32px 0 rgba(31, 38, 135, 0.37)",
-                    borderRadius: "10px",
+                    background: "rgba(20, 15, 10, 0.75)",
+                    backdropFilter: "blur(15px)",
+                    WebkitBackdropFilter: "blur(15px)",
+                    border: "1px solid rgba(201, 154, 92, 0.3)",
+                    boxShadow: "0 8px 32px 0 rgba(0, 0, 0, 0.5)",
+                    borderRadius: "15px",
                   }}
                 >
-                  <div className="bg-primary bg-soft">
+                  <div style={{ backgroundColor: 'rgba(0, 0, 0, 0.2)', borderBottom: '1px solid rgba(201, 154, 92, 0.2)' }}>
                     <Row>
-                      <Col className="col-7">
-                        <div className="text-primary p-4">
-                          <h5 className="text-primary">Welcome !</h5>
-                          <p>Sign in to continue.</p>
+                      <Col className="col-12 text-center pt-4 pb-2">
+                        <div className="auth-logo mb-3">
+                          <Link to="/" onClick={(e) => e.preventDefault()} style={{ cursor: 'default', textDecoration: 'none' }}>
+                            <h2 className="m-0" style={{ fontWeight: '800', letterSpacing: '1px', color: '#e0d6cc' }}>
+                              core<span style={{ color: '#c99a5c' }}>ERP</span>
+                            </h2>
+                          </Link>
                         </div>
-                      </Col>
-                      <Col className="col-5 align-self-end">
-                        <img src={profile} alt="" className="img-fluid" />
+                        <h5 style={{ color: '#c99a5c', fontWeight: 'bold' }}>Welcome Back!</h5>
+                        <p style={{ color: '#b3a89e' }}>Sign in to continue to CoreERP.</p>
                       </Col>
                     </Row>
                   </div>
-                  <CardBody className="pt-0">
-                    <div className="auth-logo">
-                      <Link
-                        to="/"
-                        className="auth-logo-light"
-                        onClick={(e) => e.preventDefault()}
-                        style={{ cursor: 'default' }}
-                      >
-                        <div className="avatar-md profile-user-wid mb-4">
-                          <span className="avatar-title rounded-circle bg-light">
-                            <img
-                              src={lightlogo}
-                              alt=""
-                              className="rounded-circle"
-                              height="34"
-                            />
-                          </span>
-                        </div>
-                      </Link>
-
-                      <Link
-                        to="/"
-                        className="auth-logo-dark"
-                        onClick={(e) => e.preventDefault()}
-                        style={{ cursor: 'default' }}
-                      >
-                        <div className="avatar-md profile-user-wid mb-4">
-                          <span className="avatar-title rounded-circle bg-light">
-                            <img
-                              src={logo}
-                              alt=""
-                              className="rounded-circle"
-                              height="34"
-                            />
-                          </span>
-                        </div>
-                      </Link>
-                    </div>
+                  <CardBody className="pt-4">
 
                     <div className="p-2">
                       {this.props.error && <Alert color="danger">{typeof this.props.error === 'string' ? this.props.error : this.props.error.message || 'An error occurred'}</Alert>}
@@ -171,7 +133,7 @@ class Login extends Component {
                         {({ errors, touched }) => (
                           <Form className="form-horizontal">
                             <div className="mb-3">
-                              <Label for="email" className="form-label">
+                              <Label for="email" className="form-label" style={{ color: '#e0d6cc' }}>
                                 Username
                               </Label>
                               <Field
@@ -188,7 +150,7 @@ class Login extends Component {
                               />
                             </div>
                             <div className="mb-3">
-                              <Label for="password" className="form-label">
+                              <Label for="password" className="form-label" style={{ color: '#e0d6cc' }}>
                                 Password
                               </Label>
                               <div className="input-group auth-pass-inputgroup">
@@ -201,8 +163,7 @@ class Login extends Component {
                                     (errors.password && touched.password ? " is-invalid" : "")
                                   }
                                 />
-                                <button
-                                  className="btn btn-light"
+                                <button className="btn btn-light"
                                   type="button"
                                   onClick={() => this.setState({ showPassword: !this.state.showPassword })}
                                 >

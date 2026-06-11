@@ -32,7 +32,8 @@ def get_db_connection_sync():
         user=os.getenv('DB_USER'),
         password=os.getenv('DB_PASSWORD'),
         database=os.getenv('DB_NAME_PURCHASE'),
-        ssl_disabled=True
+        port=int(os.getenv('DB_PORT', 3306)),
+        ssl_disabled=False
     )
 
 @router.post("/save_pr_reply")

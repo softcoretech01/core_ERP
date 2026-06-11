@@ -116,9 +116,7 @@ const AssetRegister = () => {
 
   const renderHeader = () => (
     <div className="d-flex justify-content-between align-items-center flex-wrap gap-2">
-      <Button color="danger" onClick={clearColumnFilter}>
-        <i className="mdi mdi-filter-off me-1"></i> Clear
-      </Button>
+      <button type="button" color="danger" onClick={clearColumnFilter} title="Clear" className="btn-icon"><i className="mdi mdi-filter-off"></i></button>
       <span className="p-input-icon-right">
         <InputText
           value={globalFilterValue}
@@ -169,9 +167,7 @@ const AssetRegister = () => {
               />
             </Col>
             <Col md="6" className="text-end">
-            <Button color="primary" className="me-2" onClick={handleSearch}>
-                <i className="mdi mdi-magnify"></i> Search
-              </Button>
+            <button type="button" color="primary" className="me-2 btn-icon" onClick={handleSearch} title="Search"><i className="mdi mdi-magnify"></i></button>
              
               <Button color="secondary" className="me-2" onClick={handleExport}>
                 Export

@@ -207,22 +207,14 @@ export default function LedgerReport() {
                 value={categoryFilter}
                 onChange={setCategoryFilter}
                 options={categoryOptions}
-                placeholder="Category"
+                placeholder="Group"
                 isClearable
                 styles={{ container: base => ({ ...base, minWidth: 200 }) }}
               />
-              <Button color="primary" onClick={fetchData} disabled={!fromDate || !toDate} style={{ backgroundColor: "#6297e1", borderColor: "#6297e1" }}>
-                <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i>Search
-              </Button>
-              <Button color="danger" onClick={cancelFilter} style={{ backgroundColor: "#ba6c66", borderColor: "#ba6c66" }}>
-                <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel
-              </Button>
-              <Button color="secondary" onClick={exportExcel} disabled={withBalance.length === 0} style={{ backgroundColor: "#777b8e", borderColor: "#777b8e" }}>
-                <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i>Export
-              </Button>
-              <Button color="info" onClick={printTable} disabled={withBalance.length === 0} style={{ backgroundColor: "#6794dc", borderColor: "#6794dc" }}>
-                <i className="bx bx-printer label-icon font-size-16 align-middle me-2"></i>Print
-              </Button>
+              <button type="button" color="primary" onClick={fetchData} disabled={!fromDate || !toDate} style={{ backgroundColor: "#6297e1", borderColor: "#6297e1" }} title="Search" className="btn-icon"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+              <button type="button" color="danger" onClick={cancelFilter} style={{ backgroundColor: "#ba6c66", borderColor: "#ba6c66" }} title="Cancel" className="btn-icon"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+              <button type="button" color="secondary" onClick={exportExcel} disabled={withBalance.length === 0} style={{ backgroundColor: "#777b8e", borderColor: "#777b8e" }} title="Export" className="btn-icon"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
+              <button type="button" color="info" onClick={printTable} disabled={withBalance.length === 0} style={{ backgroundColor: "#6794dc", borderColor: "#6794dc" }} title="Print" className="btn-icon"><i className="bx bx-printer label-icon font-size-16 align-middle"></i></button>
             </div>
           </Col>
         </Row>
@@ -320,13 +312,13 @@ export default function LedgerReport() {
               />
               <Column
                 field="category"
-                header="Category"
+                header="Group"
                 body={r => categoryBadge(r.category)}
                 sortable
                 style={{ minWidth: 140 }}
               />
               <Column field="reference_no" header="Reference" sortable style={{ minWidth: 130 }} />
-              <Column field="description" header="Description" style={{ minWidth: 180 }} />
+              <Column field="description" header="Details" style={{ minWidth: 180 }} />
               <Column field="party" header="Party" sortable style={{ minWidth: 180 }} />
               <Column
                 field="debit"

@@ -180,12 +180,9 @@ export default class FileRightBar extends Component {
                     <h5 className="text-success">Upgrade Features</h5>
                     <p>Cum sociis natoque penatibus et</p>
                     <div className="text-center">
-                      <button
-                        type="button"
-                        className="btn btn-link text-decoration-none text-success"
-                      >
-                        Upgrade <i className="mdi mdi-arrow-right"></i>
-                      </button>
+                      <button type="button"
+                        className="btn btn-link text-decoration-none text-success btn-icon"
+                       title="Upgrade"><i className="mdi mdi-arrow-right"></i></button>
                     </div>
                   </div>
                 </UncontrolledAlert>

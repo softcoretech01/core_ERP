@@ -13,7 +13,7 @@ class UiGrid extends Component {
 
   render() {
     //meta title
-    document.title = "Grid | BTG Gas & Dashboard Template";
+    document.title = "Grid | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

@@ -20,7 +20,7 @@ class ReCharts extends Component {
 
   render() {
     //meta title
-    document.title = "Re Chart | BTG Gas & Dashboard Template";
+    document.title = "Re Chart | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <React.Fragment>

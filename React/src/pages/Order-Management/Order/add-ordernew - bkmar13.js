@@ -601,30 +601,24 @@ const AddOrdernew = () => {
                         className="button-items"
                         style={{ marginRight: "2px" }}
                       >
-                        <button
-                          type="button"
+                        <button type="button"
                           className="btn btn-info"
                           onClick={e => handleSubmit(e, "save")}
                         >
                           <i className="bx bx-comment-check label-icon font-size-16 align-middle me-2"></i>
                           Save
                         </button>
-                        <button
-                          type="button"
+                        <button type="button"
                           className="btn btn-success"
                           onClick={e => handleSubmit(e, "post")}
                         >
                           <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i>
                           Post
                         </button>
-                        <button
-                          type="button"
-                          className="btn btn-danger"
+                        <button type="button"
+                          className="btn btn-danger btn-icon"
                           onClick={handleCancel}
-                        >
-                          <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>
-                          Cancel
-                        </button>
+                         title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                       </div>
                     </div>
                   </div>
@@ -693,7 +687,7 @@ const AddOrdernew = () => {
                       <Col md="4">
                         <FormGroup>
                           <Label htmlFor="horizontal-firstname-Input">
-                            Customer
+                            Client
                           </Label>
                           <Select
                             name="CustomerId"
@@ -828,7 +822,7 @@ const AddOrdernew = () => {
                                 PO Number
                               </th>
                               <th className="text-center">Gas Code</th>
-                              <th className="text-center">Gas Description</th>
+                              <th className="text-center">Gas Details</th>
                               <th
                                 className="text-center"
                                 style={{ width: "8%" }}
@@ -991,7 +985,7 @@ const AddOrdernew = () => {
                       <Col md="4">
                         <FormGroup>
                           <Label htmlFor="horizontal-firstname-Input">
-                            Customer
+                            Client
                           </Label>
                           <Select
                             classNamePrefix="select"
@@ -1018,7 +1012,7 @@ const AddOrdernew = () => {
                       <Col md="4">
                         <FormGroup>
                           <Label htmlFor="horizontal-firstname-Input">
-                            Customer Email
+                            Client Email
                           </Label>
                           <Input
                             type="email"
@@ -1202,7 +1196,7 @@ const AddOrdernew = () => {
                                           Gas Code
                                         </th>
                                         <th className="text-center">
-                                          Gas Description
+                                          Gas Details
                                         </th>
                                         <th className="text-center">Volume</th>
                                         <th className="text-center">
@@ -1378,8 +1372,7 @@ const AddOrdernew = () => {
                                     id={`heading-${colKey}`}
                                     style={{ backgroundColor: "#e0e4e7" }}
                                   >
-                                    <button
-                                      className={`accordion-button fw-medium ${
+                                    <button className={`accordion-button fw-medium ${
                                         !isOpen ? "collapsed" : ""
                                       }`}
                                       type="button"
@@ -1444,7 +1437,7 @@ const AddOrdernew = () => {
                                                 Gas Code
                                               </th>
                                               <th className="text-center">
-                                                Gas Description
+                                                Gas Details
                                               </th>
                                               <th
                                                 className="text-center"
@@ -1692,14 +1685,11 @@ const AddOrdernew = () => {
             </div>
           </ModalBody>
           <ModalFooter>
-            <Button
-              type="button"
-              className="btn btn-info"
+            <button type="button"
+              
+              className="btn btn-info btn-icon"
               onClick={toggleModal}
-            >
-              <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i>
-              Save
-            </Button>
+             title="Save"><i className="bx bxs-save label-icon font-size-16 align-middle"></i></button>
             <Button type="button" color="secondary" onClick={toggleModal}>
               Close
             </Button>

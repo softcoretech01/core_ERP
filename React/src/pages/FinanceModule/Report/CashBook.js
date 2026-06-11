@@ -327,9 +327,9 @@ const CashBook = () => {
         return (
             <div className="d-flex justify-content-between align-items-center">
                 <div className="d-flex align-items-center gap-2">
-                    <button type="button" className="btn btn-danger" onClick={handleCancelFilters}>
-                        <i className="bx bx-window-close font-size-14 align-middle me-2" /> Cancel
-                    </button>
+                    <button type="button" className="btn btn-danger btn-icon" onClick={handleCancelFilters} title="Cancel">
+                                        <i className="bx bx-window-close"></i>
+                                    </button>
                 </div>
                 <div className="d-flex align-items-center gap-3">
                     <input
@@ -425,15 +425,9 @@ const CashBook = () => {
                         />
                     </Col>
                     <Col lg="4" className="d-flex gap-2 align-items-center justify-content-end">
-                        <button type="button" className="btn btn-info" onClick={fetchCashBook}>
-                            <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i>Search
-                        </button>
-                        <button type="button" className="btn btn-primary" onClick={handlePrint}>
-                            <i className="bx bx-printer label-icon font-size-16 align-middle me-2"></i>Print
-                        </button>
-                        <button type="button" className="btn btn-secondary" onClick={exportToExcel}>
-                            <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i>Export
-                        </button>
+                        <button type="button" className="btn btn-info btn-icon" onClick={fetchCashBook} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                        <button type="button" className="btn btn-primary btn-icon" onClick={handlePrint} title="Print"><i className="bx bx-printer label-icon font-size-16 align-middle"></i></button>
+                        <button type="button" className="btn btn-secondary btn-icon" onClick={exportToExcel} title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
                     </Col>
                 </Row>
 
@@ -460,7 +454,7 @@ const CashBook = () => {
                                     filter
                                 >
                                     <Column field="date" header="Date" body={dateBodyTemplate} sortable />
-                                    <Column field="voucherNo" header="Reference" filter filterPlaceholder="Search Description" sortable />
+                                    <Column field="voucherNo" header="Reference" filter filterPlaceholder="Search Details" sortable />
                                     <Column field="transactionType" header="Transaction Type" filter filterPlaceholder="Search Type" sortable />
                                     <Column field="party" header="Party / Account" filter filterPlaceholder="Search Party" sortable />
 
@@ -485,7 +479,7 @@ const CashBook = () => {
                                             <tr>
                                                 <th>S.No.</th>
                                                 <th>Date</th>
-                                                <th>Description</th>
+                                                <th>Details</th>
                                                 <th>Transaction Type</th>
                                                 <th>Party / Account</th>
 

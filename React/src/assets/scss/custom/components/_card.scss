@@ -4,7 +4,9 @@
 
 .card {
   margin-bottom: $grid-gutter-width;
-  box-shadow: $box-shadow;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
 }
 
 .card-drop {
@@ -20,4 +22,21 @@
 .card-title-desc {
   color: $card-title-desc;
   margin-bottom: 24px;
+}
+
+// Global Filter Wrapper Styling
+.filter-wrapper {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  border: 1px solid rgba(0,0,0,0.05);
+  margin-bottom: 1.5rem;
+  
+  .filter-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+  }
 }

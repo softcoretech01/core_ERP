@@ -17,7 +17,7 @@ class ForgetPasswordPage extends Component {
   }
   render() {
     //meta title
-    document.title="Forgot Password | BTG Gas & Dashboard Template";
+    document.title="Forgot Password | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="home-btn d-none d-sm-block">
@@ -101,8 +101,7 @@ class ForgetPasswordPage extends Component {
                             </div>
 
                             <div className="text-end mt-2">
-                              <button
-                                className="btn btn-primary w-md"
+                              <button className="btn btn-primary w-md"
                                 type="submit"
                               >
                                 Reset
@@ -118,7 +117,7 @@ class ForgetPasswordPage extends Component {
                   <p>
                     Go back to{" "}
                     <Link to="pages-login" className="fw-medium text-primary">
-                      Login
+                      Sign In
                     </Link>{" "}
                   </p>
                   <p>

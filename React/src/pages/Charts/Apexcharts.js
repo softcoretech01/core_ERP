@@ -23,7 +23,7 @@ class Dashboard extends Component {
 
   render() {
     //meta title
-    document.title = "Confirm Mail | BTG Gas & Dashboard Template";
+    document.title = "Confirm Mail | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

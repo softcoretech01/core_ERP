@@ -51,7 +51,7 @@ class EcommerceAddProduct extends Component {
   render() {
 
     //meta title
-    document.title = "Add Product | BTG Gas & Dashboard Template";
+    document.title = "Add Item | BTG Gas & Overview Template";
 
     const options = [
       { value: "AK", label: "Alaska" },
@@ -66,7 +66,7 @@ class EcommerceAddProduct extends Component {
         <div className="page-content">
           <Container fluid>
             {/* Render Breadcrumb */}
-            <Breadcrumbs title="Ecommerce" breadcrumbItem="Add Product" />
+            <Breadcrumbs title="Ecommerce" breadcrumbItem="Add Item" />
 
             <Row>
               <Col xs="12">
@@ -79,7 +79,7 @@ class EcommerceAddProduct extends Component {
                       <Row>
                         <Col sm="6">
                           <FormGroup className="mb-3">
-                            <Label htmlFor="productname">Product Name</Label>
+                            <Label htmlFor="productname">Item Name</Label>
                             <Input
                               id="productname"
                               name="productname"
@@ -122,7 +122,7 @@ class EcommerceAddProduct extends Component {
 
                         <Col sm="6">
                           <FormGroup className="mb-3">
-                            <Label className="control-label">Category</Label>
+                            <Label className="control-label">Group</Label>
                             <select className="form-control select2">
                               <option>Select</option>
                               <option value="AK">Alaska</option>
@@ -141,7 +141,7 @@ class EcommerceAddProduct extends Component {
                           </FormGroup>
                           <FormGroup className="mb-3">
                             <Label htmlFor="productdesc">
-                              Product Description
+                              Item Details
                             </Label>
                             <textarea
                               className="form-control"
@@ -171,7 +171,7 @@ class EcommerceAddProduct extends Component {
 
                 <Card>
                   <CardBody>
-                    <CardTitle className="mb-3 h4">Product Images</CardTitle>
+                    <CardTitle className="mb-3 h4">Item Images</CardTitle>
                     <Form className="dropzone">
                       <Dropzone
                         onDrop={acceptedFiles =>
@@ -270,7 +270,7 @@ class EcommerceAddProduct extends Component {
                         <Col sm={6}>
                           <div className="mb-3">
                             <Label htmlFor="metadescription">
-                              Meta Description
+                              Meta Details
                             </Label>
                             <textarea
                               className="form-control"

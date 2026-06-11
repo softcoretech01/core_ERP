@@ -14,7 +14,7 @@ export default class TwostepVerification2 extends Component {
   render() {
     //meta title
     document.title =
-      "Two Step Verification 2 | BTG Gas & Dashboard Template";
+      "Two Step Verification 2 | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div>

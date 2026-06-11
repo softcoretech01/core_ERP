@@ -50,7 +50,7 @@ class Dashboard extends Component {
   render() {
 
     //meta title
-    document.title="Saas Dashboard | BTG Gas & Dashboard Template";
+    document.title="Saas Overview | BTG Gas & Overview Template";
 
     return (
       <React.Fragment>

@@ -192,23 +192,20 @@ const PCBookReport = () => {
                                         />
                                     </Col>
                                     <Col md="auto" className="d-flex justify-content-start gap-2 align-items-center mb-2">
-                                        <button
-                                            type="button"
+                                        <button type="button"
                                             className="btn btn-primary"
                                             onClick={fetchPCBook}
                                             disabled={loadingData}
                                         >
                                             {loadingData ? "Loading..." : "Search"}
                                         </button>
-                                        <button
-                                            type="button"
+                                        <button type="button"
                                             className="btn btn-success"
                                             onClick={exportExcel}
                                         >
                                             Export
                                         </button>
-                                        <button
-                                            type="button"
+                                        <button type="button"
                                             className="btn btn-secondary"
                                             onClick={() => window.print()}
                                         >
@@ -306,7 +303,7 @@ const PCBookReport = () => {
                                         />
                                         <Column
                                             field="description"
-                                            header="Description"
+                                            header="Details"
                                             sortable
                                         />
                                         <Column
@@ -333,7 +330,7 @@ const PCBookReport = () => {
                                         />
                                         <Column
                                             field="cumulativeAmount"
-                                            header="Cumulative Amount"
+                                            header="Cumulative Value"
                                             body={(r) => (
                                                 <span
                                                     className="fw-bold"

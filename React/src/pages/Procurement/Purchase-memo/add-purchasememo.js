@@ -733,10 +733,8 @@ const AddPurchaseMemo = () => {
                                                         )}
                                                     </div>
                                                     <div className="col-12 col-lg-4 col-md-4 col-sm-4 button-items">
-                                                        <button type="button" className="btn btn-danger fa-pull-right" onClick={handleCancel}>
-                                                            <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Close</button>
-                                                        <button
-                                                            type="button"
+                                                        <button type="button" className="btn btn-danger fa-pull-right btn-icon" onClick={handleCancel} title="Close"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                                        <button type="button"
                                                             className="btn btn-success fa-pull-right"
                                                             disabled={isRestrictedUser}
                                                             onClick={async () => {
@@ -751,8 +749,7 @@ const AddPurchaseMemo = () => {
                                                             <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i>Post
                                                         </button>
 
-                                                        <button
-                                                            type="button"
+                                                        <button type="button"
                                                             className="btn btn-info fa-pull-right"
                                                             disabled={isRestrictedUser}
                                                             onClick={async () => {
@@ -933,7 +930,7 @@ const AddPurchaseMemo = () => {
                                                     {/* <div className="col-xl-12">
                                                         <Col md="12">
                                                             <FormGroup>
-                                                                <Label for="remarks">Remarks <span className="text-danger">*</span></Label>
+                                                                <Label for="remarks">Notes <span className="text-danger">*</span></Label>
                                                                 <Field as="textarea" name="remarks" rows={3} className="form-control" />
                                                             </FormGroup>
                                                         </Col>
@@ -1178,8 +1175,7 @@ const AddPurchaseMemo = () => {
                                                                                     {/* {i > 0 && ( */}
 
                                                                                     {editingRowIndex === i ? (
-                                                                                        <button
-                                                                                            type="button"
+                                                                                        <button type="button"
 
                                                                                             onClick={() => setEditingRowIndex(null)}
                                                                                             style={{ background: 'none', border: 'none', padding: 0, marginRight: '10px' }}
@@ -1191,8 +1187,7 @@ const AddPurchaseMemo = () => {
 
                                                                                         </button>
                                                                                     ) : (
-                                                                                        <button
-                                                                                            type="button"
+                                                                                        <button type="button"
 
                                                                                             onClick={() => { if (item?.itemGroupId) { loadItemNameOptions(item.itemGroupId, i); } setEditingRowIndex(i); }}
                                                                                             // disabled={editingRowIndex !== null}
@@ -1202,8 +1197,7 @@ const AddPurchaseMemo = () => {
                                                                                         </button>
                                                                                     )}
 
-                                                                                    <button
-                                                                                        type="button"
+                                                                                    <button type="button"
                                                                                         className="btn btn-sm btn-danger"
                                                                                         onClick={() => handleRemoveItem(i, remove)}
                                                                                         title="Remove Row"
@@ -1229,8 +1223,7 @@ const AddPurchaseMemo = () => {
                                                                         <tr>
                                                                             {/* Add Row Button across first 4 columns */}
                                                                             <td colSpan="3">
-                                                                                <button
-                                                                                    type="button"
+                                                                                <button type="button"
                                                                                     className="btn btn-sm"
                                                                                     style={{ borderColor: "black", color: "black" }}
                                                                                     disabled={values.isNew}
@@ -1284,7 +1277,7 @@ const AddPurchaseMemo = () => {
                                                 <div className="col-xl-12 mt-lg-4">
                                                     <Col md="12">
                                                         <FormGroup>
-                                                            <Label for="remarks">Remarks </Label>
+                                                            <Label for="remarks">Notes </Label>
                                                             <Field maxLength={500} as="textarea" checked={values.isNew === 1} name="remarks" rows={3} className="form-control" />
                                                         </FormGroup>
                                                     </Col>
@@ -1293,8 +1286,7 @@ const AddPurchaseMemo = () => {
                                                     <Col md="12">
                                                     <div className="d-flex align-items-end gap-2">
                                                         <Label for="remarks"  >Attachment  </Label>
-                                                        <button disabled={!values.isNew} type="button" className="btn btn-success " onClick={toggleAttachmentModal}>
-                                                            <i className="fa fa-paperclip label-icon font-size-14 align-middle me-2"></i>Add</button>
+                                                        <button disabled={!values.isNew} type="button" className="btn btn-success  btn-icon" onClick={toggleAttachmentModal} title="Add"><i className="fa fa-paperclip label-icon font-size-14 align-middle"></i></button>
 
 </div>
                                                     </Col>
@@ -1330,8 +1322,7 @@ const AddPurchaseMemo = () => {
                                         <i className="mdi mdi-trash-can-outline" style={{ fontSize: '1.5rem' }}  ></i>
                                     </span>
 
-                                    {/* <button
-                                        type="button"
+                                    {/* <button type="button"
                                         className="btn btn-sm btn-danger"
                                         onClick={() => removeAttachment(index)}
                                     >

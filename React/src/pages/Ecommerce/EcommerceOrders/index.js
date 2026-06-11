@@ -271,7 +271,7 @@ class EcommerceOrders extends Component {
   render() {
 
     //meta title
-    document.title = "Orders | BTG Gas & Dashboard Template";
+    document.title = "Orders | BTG Gas & Overview Template";
 
     const { orders } = this.props;
 
@@ -613,8 +613,7 @@ class EcommerceOrders extends Component {
                                           <Row>
                                             <Col>
                                               <div className="text-end">
-                                                <button
-                                                  type="submit"
+                                                <button type="submit"
                                                   className="btn btn-success save-user"
                                                 >
                                                   Save

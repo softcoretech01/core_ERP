@@ -1416,9 +1416,8 @@ const CopyPurchaseRequisition = () => {
                                                             )}
                                                         </div>
                                                         <div className="col-12 col-lg-4 col-md-4 col-sm-4 button-items">
-                                                            <button type="button" className="btn btn-danger fa-pull-right" onClick={handleCancel}><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Close</button>
-                                                            <button
-                                                                type="button"
+                                                            <button type="button" className="btn btn-danger fa-pull-right btn-icon" onClick={handleCancel} title="Close"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                                            <button type="button"
                                                                 className="btn btn-success fa-pull-right"
                                                                 onClick={async () => {
                                                                     setTouched(markAllTouched(values), true);
@@ -1432,8 +1431,7 @@ const CopyPurchaseRequisition = () => {
                                                                 <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i>Post
                                                             </button>
 
-                                                            <button
-                                                                type="button"
+                                                            <button type="button"
                                                                 className="btn btn-info fa-pull-right"
                                                                 onClick={async () => {
                                                                     setTouched(markAllTouched(values), true);
@@ -1882,9 +1880,7 @@ const CopyPurchaseRequisition = () => {
                                                                 <Col md="12">
                                                                     <div className="d-flex align-items-end gap-2">
                                                                         <Label for="remarks"  >Quotation Attachment  </Label>
-                                                                        <button type="button" className="btn btn-success " onClick={toggleModal}>
-                                                                            <i className="fa fa-paperclip label-icon font-size-14 align-middle me-2"></i>Add
-                                                                        </button>
+                                                                        <button type="button" className="btn btn-success  btn-icon" onClick={toggleModal} title="Add"><i className="fa fa-paperclip label-icon font-size-14 align-middle"></i></button>
                                                                     </div>
                                                                     <small className="form-text text-danger">
                                                                         Only PDF, JPEG, PNG. File Size should be within 2 MB
@@ -1993,8 +1989,7 @@ const CopyPurchaseRequisition = () => {
                                                             {/* Preview Button */}
                                                             {/* {isEditMode && previewUrl && (
                                                                     <Col xs={6} className="pt-1 text-align-right">
-                                                                        <button
-                                                                            type="button"
+                                                                        <button type="button"
                                                                             className="btn d-flex align-items-center justify-content-between"
                                                                             onClick={handleDownloadFile}
                                                                             style={{
@@ -2026,13 +2021,13 @@ const CopyPurchaseRequisition = () => {
 
                                                         <Col md={12}>
                                                             <FormGroup>
-                                                                <Label>PM Remarks</Label>
+                                                                <Label>PM Notes</Label>
                                                                 <Field name="pm_remarks" as="textarea" className="form-control" disabled />
                                                             </FormGroup>
                                                         </Col>
                                                         <Col md={12}>
                                                             <FormGroup>
-                                                                <Label>Remarks</Label>
+                                                                <Label>Notes</Label>
 
 
 
@@ -2057,11 +2052,11 @@ const CopyPurchaseRequisition = () => {
                                                                     <th className="text-center" style={{ width: "6%" }}>Tax</th>
                                                                     <th className="text-center" style={{ width: "4%" }}>Tax %</th>
                                                                     {/* <th className="text-center" style={{ width: "8%" }}>Tax (+/-)</th> */}
-                                                                    <th className="text-center" style={{ width: "5%" }}>Tax Amount</th>
+                                                                    <th className="text-center" style={{ width: "5%" }}>Tax Value</th>
                                                                     <th className="text-center" style={{ width: "6%" }}>VAT</th>
                                                                     <th className="text-center" style={{ width: "4%" }}>VAT %</th>
-                                                                    <th className="text-center" style={{ width: "5%" }}>VAT Amount</th>
-                                                                    <th className="text-center" style={{ width: "8%" }}>Total Amount</th>
+                                                                    <th className="text-center" style={{ width: "5%" }}>VAT Value</th>
+                                                                    <th className="text-center" style={{ width: "8%" }}>Total Value</th>
                                                                 </tr>
                                                             </thead>
 
@@ -2076,8 +2071,7 @@ const CopyPurchaseRequisition = () => {
 
                                                                                     {/* Remove Button */}
                                                                                     <td className="text-center align-middle">
-                                                                                        <button
-                                                                                            type="button"
+                                                                                        <button type="button"
                                                                                             className="btn btn-sm btn-danger"
                                                                                             onClick={() => remove(i)}
                                                                                             title="Remove Row"
@@ -2535,8 +2529,7 @@ const CopyPurchaseRequisition = () => {
                                                                         <tfoot>
                                                                             <tr>
                                                                                 <td colSpan={11} rowSpan={7}>
-                                                                                    <button
-                                                                                        type="button"
+                                                                                    <button type="button"
                                                                                         className="btn btn-sm"
                                                                                         style={{ borderColor: "black", color: "black" }}
                                                                                         onClick={() =>

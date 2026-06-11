@@ -97,7 +97,7 @@ class CryptoLending extends Component {
   render() {
 
     //meta title
-    document.title = "Lending | BTG Gas & Dashboard Template";
+    document.title = "Lending | BTG Gas & Overview Template";
 
     return (
       <React.Fragment>

@@ -55,7 +55,7 @@ class FormRepeater extends Component {
 
   render() {
      //meta title
-     document.title = "Form Repeater | BTG Gas & Dashboard Template";
+     document.title = "Form Repeater | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

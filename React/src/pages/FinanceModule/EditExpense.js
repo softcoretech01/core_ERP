@@ -353,9 +353,7 @@ const EditExpense = () => {
     const renderHeader = () => {
         return (
             <div className="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                <Button color="danger" onClick={clearFilter}>
-                    <i className="mdi mdi-filter-off me-1"></i> Clear
-                </Button>
+                <button type="button" color="danger" onClick={clearFilter} title="Clear" className="btn-icon"><i className="mdi mdi-filter-off"></i></button>
                 <span className="p-input-icon-left">
                     <i className="pi pi-search" />
                     <InputText
@@ -465,16 +463,14 @@ const EditExpense = () => {
                                                             <Col md="8"></Col>
                                                             <Col md="4" className="text-end mb-3">
                                                                 <div className="button-items">
-                                                                    <button
-                                                                        type="submit"
+                                                                    <button type="submit"
                                                                         className="btn btn-info me-2"
                                                                         onClick={() => handleSaveOrUpdate(values, resetForm, 0)}
                                                                         disabled={pettyCashData?.IsSubmitted}
                                                                     >
                                                                         <i className="bx bx-comment-check label-icon font-size-16 align-middle me-2" ></i>{pettyCashData ? "Update" : "Save"}
                                                                     </button>
-                                                                    <button
-                                                                        type="submit"
+                                                                    <button type="submit"
                                                                         className="btn btn-success me-2"
                                                                         onClick={() => handleSaveOrUpdate(values, resetForm, 1)}
                                                                         disabled={pettyCashData?.IsSubmitted}
@@ -546,7 +542,7 @@ const EditExpense = () => {
 
                                                             <Col md="4">
                                                                 <FormGroup>
-                                                                    <Label className="required-label">Category</Label>
+                                                                    <Label className="required-label">Group</Label>
                                                                     <Select
                                                                         name="category"
                                                                         options={categoryOptions}
@@ -562,7 +558,7 @@ const EditExpense = () => {
                                                                                 loadExpenseDescriptions(catId);
                                                                             }
                                                                         }}
-                                                                        placeholder="Select Category"
+                                                                        placeholder="Select Group"
                                                                         isClearable
                                                                     />
                                                                     {errors.category && touched.category && <div className="text-danger small mt-1">{errors.category}</div>}
@@ -591,13 +587,13 @@ const EditExpense = () => {
 
                                                             <Col md="4">
                                                                 <FormGroup>
-                                                                    <Label className="required-label">Expense Description</Label>
+                                                                    <Label className="required-label">Expense Details</Label>
                                                                     {/* <Select
                                     name="expenseDescription"
                                     options={expenseOptions}
                                     value={expenseOptions.find(o => o.value === values.expenseDescription) || null}
                                     onChange={selectedOption => setFieldValue("expenseDescription", selectedOption?.value || "")}
-                                    placeholder="Select Description"
+                                    placeholder="Select Details"
                                   /> */}
 
                                                                     <Input
@@ -690,8 +686,8 @@ const EditExpense = () => {
 
                                                             <Col md="4">
                                                                 <FormGroup>
-                                                                    <Label className="required-label">Amount </Label>
-                                                                    {/* <Input type="number" name="amount" placeholder="Enter Amount" value={values.amount} onChange={e =>
+                                                                    <Label className="required-label">Value </Label>
+                                                                    {/* <Input type="number" name="amount" placeholder="Enter Value" value={values.amount} onChange={e =>
                                     { 
                                       
                                       setFieldValue("amount", e.target.value);
@@ -706,7 +702,7 @@ const EditExpense = () => {
                                                                     <Input
                                                                         type="text"
                                                                         name="amount"
-                                                                        placeholder="Enter Amount"
+                                                                        placeholder="Enter Value"
                                                                         value={values.amount ? formatDisplay(values.amount) : ""}
                                                                         disabled={pettyCashData?.IsSubmitted}
                                                                         onChange={(e) => {
@@ -763,8 +759,8 @@ const EditExpense = () => {
 
                                                             <Col md="4">
                                                                 <FormGroup>
-                                                                    <Label className="required-label">Amount(IDR)</Label>
-                                                                    <Input disabled={true} type="text" name="amountIDR" placeholder="Enter Amount"
+                                                                    <Label className="required-label">Value(IDR)</Label>
+                                                                    <Input disabled={true} type="text" name="amountIDR" placeholder="Enter Value"
 
 
                                                                         value={values.amountIDR ? formatDisplay(values.amountIDR) : ""}

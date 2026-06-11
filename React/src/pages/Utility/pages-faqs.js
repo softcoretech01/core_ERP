@@ -37,7 +37,7 @@ class PagesFaqs extends Component {
 
   render() {
     //meta title
-    document.title = "FAQs | BTG Gas & Dashboard Template";
+    document.title = "FAQs | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

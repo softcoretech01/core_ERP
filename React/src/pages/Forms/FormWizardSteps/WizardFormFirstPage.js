@@ -175,7 +175,7 @@ class WizardFormFirstPage extends Component {
                     htmlFor="txtTelephoneBilling"
                     className="col-lg-3 col-form-label"
                   >
-                    Product Category
+                    Item Group
                   </label>
                   <Col lg={9}>
                     <input
@@ -193,7 +193,7 @@ class WizardFormFirstPage extends Component {
                     htmlFor="txtFaxBilling"
                     className="col-lg-3 col-form-label"
                   >
-                    Product Sub Category
+                    Item Sub Group
                   </label>
                   <Col lg={9}>
                     <input
@@ -209,8 +209,7 @@ class WizardFormFirstPage extends Component {
           </fieldset>
 
           <div id="btn_div" className="float-right">
-            <button
-              type="button"
+            <button type="button"
               className="btn btn-primary previous"
               disabled
               style={{ cursor: "no-drop" }}

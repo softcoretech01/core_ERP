@@ -291,9 +291,9 @@
 //                     <Column field="voucherNo" header="Sys Seq No." sortable />
 //                     <Column field="expDate" header="Date" body={(d) => new Date(d.expDate).toLocaleDateString()} sortable />
 //                     <Column field="expenseType" header="Type" sortable />
-//                     <Column field="expenseDescription" header="Description" sortable />
+//                     <Column field="expenseDescription" header="Details" sortable />
 //                     <Column field="billNumber" header="Bill #" sortable />
-//                     <Column field="amountIDR" header="Amount" body={(d) => Number(d.amountIDR).toLocaleString()} className="text-end" />
+//                     <Column field="amountIDR" header="Value" body={(d) => Number(d.amountIDR).toLocaleString()} className="text-end" />
 //                     <Column field="attachment" header="Attachment" body={(d) => d.attachment ? d.attachment.name : "-"} />
 //                     <Column field="status" header="Status" body={statusBodyTemplate} sortable />
 //                     <Column header="Action" body={actionBodyTemplate} />

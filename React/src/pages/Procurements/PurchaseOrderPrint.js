@@ -121,10 +121,10 @@ const PurchaseOrderPrint = ({ poModalVisible, setPoModalVisible, poData }) => {
             <thead>
               <tr>
                 <th>No.</th>
-                <th>Description</th>
+                <th>Details</th>
                 <th>Quantity</th>
                 <th>Unit Price</th>
-                <th>Amount</th>
+                <th>Value</th>
               </tr>
             </thead>
             <tbody>

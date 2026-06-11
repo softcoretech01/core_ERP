@@ -358,9 +358,7 @@ const AddPallet = () => {
                                                     </div>
 
                                                     <div className="col-12 col-lg-4 col-md-4 col-sm-4 button-items">
-                                                        <button type="button" className="btn btn-danger fa-pull-right" onClick={handleCancel}>
-                                                            <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel
-                                                        </button>
+                                                        <button type="button" className="btn btn-danger fa-pull-right btn-icon" onClick={handleCancel} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                                                         {/* {selectedRows.length > 0 && (                                                                 */}
                                                         <Button
                                                             type="button"

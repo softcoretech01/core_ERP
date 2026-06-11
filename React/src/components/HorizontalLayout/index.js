@@ -59,7 +59,7 @@ class Layout extends Component {
     // let currentage = title.charAt(1).toUpperCase() + title.slice(2)
 
     // document.title =
-    //   currentage + " | BTG Gas & Dashboard Template"
+    //   currentage + " | CoreERP"
 
     this.props.changeLayout("horizontal")
     if (this.props.topbarTheme) {

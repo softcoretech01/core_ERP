@@ -67,7 +67,7 @@ export default class index extends Component {
   }
   render() {
     //meta title
-    document.title = "File Manager | BTG Gas & Dashboard Template";
+    document.title = "File Manager | BTG Gas & Overview Template";
 
     return (
       <React.Fragment>

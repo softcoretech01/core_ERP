@@ -10,8 +10,6 @@ import * as Yup from "yup";
 
 // import images
 import profile from "../../assets/images/profile-img.png";
-import logo from "../../assets/images/logo.svg";
-import lightlogo from "../../assets/images/logo-light.svg";
 
 class Login extends Component {
   constructor(props) {
@@ -21,7 +19,7 @@ class Login extends Component {
 
   render() {
     //meta title
-    document.title="Login | BTG Gas & Dashboard Template";
+    document.title="Sign In | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="home-btn d-none d-sm-block">
@@ -34,43 +32,31 @@ class Login extends Component {
             <Row className="justify-content-center">
               <Col md={8} lg={6} xl={5}>
                 <Card className="overflow-hidden">
-                  <div className="bg-primary bg-soft">
+                  <div style={{ backgroundColor: 'rgba(201, 154, 92, 0.1)', borderBottom: '1px solid rgba(201, 154, 92, 0.2)' }}>
                     <Row>
                       <Col className="col-7">
-                        <div className="text-primary p-4">
-                          <h5 className="text-primary">Welcome Back !</h5>
-                          <p>Sign in to continue to Skote.</p>
+                        <div className="p-4">
+                          <h5 style={{ color: '#c99a5c', fontWeight: 'bold' }}>Welcome Back !</h5>
+                          <p style={{ color: '#e0d6cc' }}>Sign in to continue to CoreERP.</p>
                         </div>
                       </Col>
-                      <Col className="col-5 align-self-end">
-                        <img src={profile} alt="" className="img-fluid" />
+                      <Col className="col-5 align-self-end text-center">
+                        <img src={profile} alt="App Preview" className="img-fluid" style={{ padding: '10px', maxHeight: '120px', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.3))' }} />
                       </Col>
                     </Row>
                   </div>
                   <CardBody className="pt-0">
-                    <div className="auth-logo">
-                      <Link to="/" className="auth-logo-light">
-                        <div className="avatar-md profile-user-wid mb-4">
-                          <span className="avatar-title rounded-circle bg-light">
-                            <img
-                              src={lightlogo}
-                              alt=""
-                              className="rounded-circle"
-                              height="34"
-                            />
-                          </span>
-                        </div>
-                      </Link>
-                      <Link to="/" className="auth-logo-dark">
-                        <div className="avatar-md profile-user-wid mb-4">
-                          <span className="avatar-title rounded-circle bg-light">
-                            <img
-                              src={logo}
-                              alt=""
-                              className="rounded-circle"
-                              height="34"
-                            />
-                          </span>
+                    <div className="auth-logo" style={{ textAlign: 'center', marginBottom: '20px', marginTop: '-35px' }}>
+                      <Link
+                        to="/"
+                        className=""
+                        onClick={(e) => e.preventDefault()}
+                        style={{ cursor: 'default', textDecoration: 'none', display: 'inline-block' }}
+                      >
+                        <div style={{ backgroundColor: '#fff', padding: '10px 25px', borderRadius: '50px', boxShadow: '0 4px 15px rgba(0,0,0,0.2)', display: 'inline-block', border: '1px solid #e0e0e0' }}>
+                          <h2 className="m-0" style={{ fontWeight: '800', letterSpacing: '1px', color: '#4a3b32' }}>
+                            core<span style={{ color: '#c99a5c' }}>ERP</span>
+                          </h2>
                         </div>
                       </Link>
                     </div>
@@ -155,8 +141,7 @@ class Login extends Component {
                             </div>
 
                             <div className="mt-3 d-grid">
-                              <button
-                                className="btn btn-primary btn-block"
+                              <button className="btn btn-primary btn-block"
                                 type="submit"
                               >
                                 Log In

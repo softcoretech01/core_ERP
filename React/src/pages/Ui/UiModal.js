@@ -106,7 +106,7 @@ class UiModal extends Component {
 
   render() {
     //meta title
-    document.title = "Modals | BTG Gas & Dashboard Template";
+    document.title = "Modals | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">
@@ -135,8 +135,7 @@ class UiModal extends Component {
                         <div className="modal-content">
                           <div className="modal-header">
                             <h5 className="modal-title">Modal title</h5>
-                            <button
-                              type="button"
+                            <button type="button"
                               className="btn-close"
                               data-dismiss="modal"
                               aria-label="Close"
@@ -150,8 +149,7 @@ class UiModal extends Component {
                             <button type="button" className="btn btn-primary">
                               Save changes
                             </button>
-                            <button
-                              type="button"
+                            <button type="button"
                               className="btn btn-secondary"
                               data-dismiss="modal"
                             >
@@ -174,8 +172,7 @@ class UiModal extends Component {
                     </CardTitle>
                     <p className="card-title-desc">Toggle a working modal demo by clicking the button below. It will slide down and fade in from the top of the page.</p>
                     <div>
-                      <button
-                        type="button"
+                      <button type="button"
                         onClick={this.tog_standard}
                         className="btn btn-primary"
                         data-toggle="modal"
@@ -192,8 +189,7 @@ class UiModal extends Component {
                           <h5 className="modal-title mt-0" id="myModalLabel">
                             Modal Heading
                           </h5>
-                          <button
-                            type="button"
+                          <button type="button"
                             onClick={() =>
                               this.setState({ modal_standard: false })
                             }
@@ -242,16 +238,14 @@ class UiModal extends Component {
                           </p>
                         </div>
                         <div className="modal-footer">
-                          <button
-                            type="button"
+                          <button type="button"
                             onClick={this.tog_standard}
                             className="btn btn-secondary"
                             data-dismiss="modal"
                           >
                             Close
                           </button>
-                          <button
-                            type="button"
+                          <button type="button"
                             className="btn btn-primary"
                           >
                             Save changes
@@ -271,8 +265,7 @@ class UiModal extends Component {
                     </CardTitle>
                     <p className="card-title-desc">Another override is the option to pop up a modal that covers the user viewport, available via modifier classes that are placed on a <code>.modal-dialog</code>.</p>
                     <div>
-                      <button
-                        type="button"
+                      <button type="button"
                         onClick={this.tog_fullscreen}
                         className="btn btn-primary"
                         data-toggle="modal"
@@ -292,8 +285,7 @@ class UiModal extends Component {
                           >
                             Fullscreen Modal
                           </h5>
-                          <button
-                            onClick={() =>
+                          <button onClick={() =>
                               this.setState({ modal_fullscreen: false })
                             }
                             type="button"
@@ -336,16 +328,14 @@ class UiModal extends Component {
                             consectetur ac, vestibulum at eros.</p>
                         </div>
                         <div className="modal-footer">
-                          <button
-                            type="button"
+                          <button type="button"
                             onClick={this.tog_fullscreen}
                             className="btn btn-secondary"
                             data-dismiss="modal"
                           >
                             Close
                           </button>
-                          <button
-                            type="button"
+                          <button type="button"
                             className="btn btn-primary"
                           >
                             Save changes
@@ -367,8 +357,7 @@ class UiModal extends Component {
                     </CardTitle>
                     <p className="card-title-desc">Modals have three optional sizes, available via modifier classes to be placed on a <code>.modal-dialog</code>.</p>
                     <div className="button-items">
-                      <button
-                        type="button"
+                      <button type="button"
                         onClick={this.tog_xlarge}
                         className="btn btn-primary"
                         data-toggle="modal"
@@ -376,8 +365,7 @@ class UiModal extends Component {
                       >
                         Extra large modal
                       </button>
-                      <button
-                        type="button"
+                      <button type="button"
                         onClick={this.tog_large}
                         className="btn btn-light"
                         data-toggle="modal"
@@ -385,8 +373,7 @@ class UiModal extends Component {
                       >
                         Large modal
                       </button>
-                      <button
-                        type="button"
+                      <button type="button"
                         onClick={this.tog_small}
                         className="btn btn-success"
                         data-toggle="modal"
@@ -409,8 +396,7 @@ class UiModal extends Component {
                           >
                             Extra large modal
                           </h5>
-                          <button
-                            onClick={() =>
+                          <button onClick={() =>
                               this.setState({ modal_xlarge: false })
                             }
                             type="button"
@@ -448,8 +434,7 @@ class UiModal extends Component {
                           >
                             Large Modal
                           </h5>
-                          <button
-                            onClick={() =>
+                          <button onClick={() =>
                               this.setState({ modal_large: false })
                             }
                             type="button"
@@ -487,8 +472,7 @@ class UiModal extends Component {
                           >
                             Small Modal
                           </h5>
-                          <button
-                            onClick={() =>
+                          <button onClick={() =>
                               this.setState({ modal_small: false })
                             }
                             type="button"
@@ -532,8 +516,7 @@ class UiModal extends Component {
                     </CardTitle>
                     <p className="card-title-desc">Add <code>.modal-dialog-centered</code> to <code>.modal-dialog</code> to vertically center the modal.</p>
                     <div>
-                      <button
-                        type="button"
+                      <button type="button"
                         className="btn btn-primary"
                         onClick={this.tog_center}
                         data-toggle="modal"
@@ -548,8 +531,7 @@ class UiModal extends Component {
                       >
                         <div className="modal-header">
                           <h5 className="modal-title mt-0">Center Modal</h5>
-                          <button
-                            type="button"
+                          <button type="button"
                             onClick={() =>
                               this.setState({ modal_center: false })
                             }
@@ -593,8 +575,7 @@ class UiModal extends Component {
                     </CardTitle>
                     <p className="card-title-desc">Another override is the option to pop up a modal that covers the user viewport, available via modifier classes that are placed on a <code>.modal-dialog</code>.</p>
                     <div>
-                      <button
-                        type="button"
+                      <button type="button"
                         className="btn btn-primary"
                         onClick={this.tog_scroll}
                         data-toggle="modal"
@@ -610,8 +591,7 @@ class UiModal extends Component {
                           <h5 className="modal-title mt-0">
                             Scrollable modal
                           </h5>
-                          <button
-                            type="button"
+                          <button type="button"
                             onClick={() =>
                               this.setState({ modal_scroll: false })
                             }
@@ -726,8 +706,7 @@ class UiModal extends Component {
                             ullamcorper nulla non metus auctor fringilla.
                           </p>
                           <div className="modal-footer">
-                            <button
-                              type="button"
+                            <button type="button"
                               className="btn btn-secondary"
                               onClick={() =>
                                 this.setState({ modal_scroll: false })
@@ -752,8 +731,7 @@ class UiModal extends Component {
                     <p className="card-title-desc">When backdrop is set to static, the modal will not close when clicking outside it. Click the button below to try it.</p>
                     <div>
 
-                      <button
-                        type="button"
+                      <button type="button"
                         className="btn btn-primary"
                         onClick={this.tog_backdrop}
                         data-toggle="modal"

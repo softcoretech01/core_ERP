@@ -67,7 +67,7 @@ class TasksCreate extends Component {
 
      //meta title
      document.title =
-     "Create Task | BTG Gas & Dashboard Template";
+     "Create Task | BTG Gas & Overview Template";
 
     return (
       <React.Fragment>
@@ -103,7 +103,7 @@ class TasksCreate extends Component {
                           </FormGroup>
                           <FormGroup className="mb-4" row>
                             <Label className="col-form-label col-lg-2">
-                              Task Description
+                              Task Details
                             </Label>
                             <Col lg="10">
                               <Editor

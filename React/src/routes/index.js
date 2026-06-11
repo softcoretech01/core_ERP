@@ -371,7 +371,7 @@ const authProtectedRoutes = [
     { path: "/BankBook", component: BankBook },
     { path: "/AddBankBook", component: AddBankBook },
     { path: "/cash-book-entry", component: AddCashBook },
-    { path: "/verify-customer", component: VerifyCustomer },
+    { path: "/verify-client", component: VerifyCustomer },
     { path: "/bank-book-entries", component: AddBankBook },
 
 
@@ -454,7 +454,7 @@ const authProtectedRoutes = [
 
     // --- ADDED NEW REPORT ROUTES HERE ---
     { path: "/sales-item-wise", component: SalesItemWise },
-    { path: "/sales-customer-wise", component: SalesCustomerWise },
+    { path: "/sales-client-wise", component: SalesCustomerWise },
 
     { path: "/dashboard", component: Dashboard },
     { path: "/dashboard-saas", component: DashboardSaas },
@@ -487,7 +487,7 @@ const authProtectedRoutes = [
     { path: "/ecommerce-product-details/:id", component: EcommerceProductDetail },
 
     { path: "/ecommerce-orders", component: EcommerceOrders },
-    { path: "/ecommerce-customers", component: EcommerceCustomers },
+    { path: "/ecommerce-clients", component: EcommerceCustomers },
     { path: "/ecommerce-cart", component: EcommerceCart },
     { path: "/ecommerce-checkout", component: EcommerceCheckout },
     { path: "/ecommerce-shops", component: EcommerceShops },
@@ -600,14 +600,14 @@ const authProtectedRoutes = [
     // this route should be at the end of all other routes
     // eslint-disable-next-line react/display-name
     { path: "/", exact: true, component: () => <Redirect to="/manage-quotation" /> },
-    { path: "/manage-customer", component: ManageCustomer },
+    { path: "/manage-client", component: ManageCustomer },
     { path: "/manage-order", component: ManageOrders },
 
     { path: "/TransportPlanner", component: TransportPlanner },
     { path: "/PackingList", component: PackingList },
 
     { path: "/manage-quotation", component: ManageQuotations },
-    { path: "/add-customer", component: AddCustomers },
+    { path: "/add-client", component: AddCustomers },
     { path: "/add-quotation", component: AddQuotation },
     { path: "/edit-quotation/:id", component: EditQuotation },
     { path: "/price-quotation/:id", component: PriceQuotation },

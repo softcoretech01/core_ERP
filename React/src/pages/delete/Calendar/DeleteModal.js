@@ -27,15 +27,13 @@ class DeleteModal extends Component {
             <Row>
               <Col>
                 <div className="text-center mt-3">
-                  <button
-                    type="button"
+                  <button type="button"
                     className="btn btn-success btn-lg me-2"
                     onClick={this.props.onDeleteClick}
                   >
                     Yes, delete it!
                   </button>
-                  <button
-                    type="button"
+                  <button type="button"
                     className="btn btn-danger btn-lg me-2"
                     onClick={this.props.onCloseClick}
                   >

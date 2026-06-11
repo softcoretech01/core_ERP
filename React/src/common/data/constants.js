@@ -92,7 +92,7 @@ export const Modules = [
   //{ id: 3, module_code: "M003", module_name: "Company", main_menu: "Employee" },
   { id: 4, module_code: "M004", module_name: "Country", main_menu: "Employee" },
   { id: 5, module_code: "M005", module_name: "Currency", main_menu: "Employee" },
-  { id: 6, module_code: "M006", module_name: "Customer", main_menu: "Employee" },
+  { id: 6, module_code: "M006", module_name: "Client", main_menu: "Employee" },
   { id: 7, module_code: "M007", module_name: "Cylinder Master", main_menu: "Employee" },
   { id: 8, module_code: "M008", module_name: "Department", main_menu: "Employee" },
   { id: 9, module_code: "M009", module_name: "Gas Master", main_menu: "Employee" },

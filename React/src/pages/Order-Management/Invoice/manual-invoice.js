@@ -140,9 +140,9 @@ const ManualInvoice = () => {
     return (
       <div className="row align-items-center g-3 clear-spa">
         <div className="col-12 col-lg-6">
-          <Button className="btn btn-danger btn-label" onClick={clearFilter}>
-            <i className="mdi mdi-filter-off label-icon" /> Clear
-          </Button>
+          <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
         </div>
         <div className="col-12 col-lg-3 text-end">
           {/* Show P legend for Super Admin since they see posted entries too */}
@@ -366,7 +366,7 @@ const ManualInvoice = () => {
                 {/* Customer Filter */}
                 <div className="col-12 col-lg-4 mt-1">
                   <div className="d-flex align-items-center gap-2">
-                    <div className="col-4 text-center"><label className="form-label mb-0">Customer</label></div>
+                    <div className="col-4 text-center"><label className="form-label mb-0">Client</label></div>
                     <div className="col-8">
                       <Select
                         options={CustomerList}
@@ -416,24 +416,15 @@ const ManualInvoice = () => {
                 </div>
                 {/* Action Buttons */}
                 <div className="col-12 col-lg-4 text-end button-items d-flex justify-content-end gap-2 flex-wrap">
-                  <button type="button" className="btn btn-info" onClick={GetALLInvoiceList}>
-                    <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i>
-                    Search
-                  </button>
-                  <button type="button" className="btn btn-danger" onClick={cancelFilter}>
-                    <i className="bx bx-x-circle label-icon font-size-16 align-middle me-2"></i>
-                    Cancel
-                  </button>
+                  <button type="button" className="btn btn-info btn-icon" onClick={GetALLInvoiceList} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                  <button type="button" className="btn btn-danger btn-icon" onClick={cancelFilter} title="Cancel"><i className="bx bx-x-circle label-icon font-size-16 align-middle"></i></button>
 
                   <button type="button" className="btn btn-secondary" onClick={() => setShowHistory(true)}>
                     <i className="bx bx-time-five label-icon font-size-16 align-middle me-2"></i>
                     History
                   </button>
 
-                  <button type="button" className="btn btn-success" onClick={linkAddinvoice}>
-                    <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>
-                    New
-                  </button>
+                  <button type="button" className="btn btn-success btn-icon" onClick={linkAddinvoice} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                 </div>
               </div>
             </Card>
@@ -443,7 +434,7 @@ const ManualInvoice = () => {
                 <DataTable value={invoiceList} paginator rows={10} loading={loading} header={header} filters={filters} className="blue-bg" dataKey="InvoiceId">
                   <Column field="InvoiceNbr" header="Invoice No." filter filterPlaceholder="Search" />
                   <Column field="Salesinvoicesdate" header="Date" filter filterPlaceholder="Date" />
-                  <Column field="CustomerName" header="Customer" filter filterPlaceholder="Customer" />
+                  <Column field="CustomerName" header="Client" filter filterPlaceholder="Client" />
                   <Column field="PONumber" header="PO No." body={poNumberBody} filter filterPlaceholder="PO" />
                   <Column field="TotalAmount" header="Total" className="text-end" body={(r) => r.TotalAmount ? r.TotalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }) : '0.00'} />
                   <Column field="Status" header="Status" body={statusBodyTemplate} filterElement={statusFilterTemplate} className="text-center" />
@@ -494,16 +485,14 @@ const ManualInvoice = () => {
                 />
               </div>
               <div className="col-md-2 mt-4">
-                <button className="btn btn-primary w-100" onClick={GetHistoryList}>
-                  <i className="bx bx-refresh"></i> Refresh
-                </button>
+                <button className="btn btn-primary w-100 btn-icon" onClick={GetHistoryList} title="Refresh"><i className="bx bx-refresh"></i></button>
               </div>
             </div>
 
             <DataTable value={historyList} paginator rows={10} loading={historyLoading} className="p-datatable-sm p-datatable-gridlines">
               <Column field="InvoiceNbr" header="Invoice No." sortable filter filterPlaceholder="Search" />
               <Column field="Salesinvoicesdate" header="Date" sortable />
-              <Column field="CustomerName" header="Customer" sortable filter filterPlaceholder="Customer" />
+              <Column field="CustomerName" header="Client" sortable filter filterPlaceholder="Client" />
               <Column field="PONumber" header="PO No." />
               <Column field="TotalAmount" header="Total" className="text-end" body={(r) => r.TotalAmount?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
               <Column field="Status" header="Status" body={() => <Tag value="Posted" severity="success" />} />

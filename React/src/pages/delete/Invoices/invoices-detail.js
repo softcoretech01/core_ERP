@@ -33,7 +33,7 @@ class InvoiceDetail extends Component {
   render() {
 
     //meta title
-    document.title = "Invoice Detail | BTG Gas & Dashboard Template";
+    document.title = "Invoice Detail | BTG Gas & Overview Template";
 
     const { invoiceDetail } = this.props;
 

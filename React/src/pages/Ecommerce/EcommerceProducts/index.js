@@ -185,7 +185,7 @@ class EcommerceProducts extends Component {
 
   render() {
     //meta title
-    document.title = "Product | BTG Gas & Dashboard Template";
+    document.title = "Item | BTG Gas & Overview Template";
 
     const { history } = this.props;
     const { discountData, products, page, totalPage } = this.state;
@@ -245,7 +245,7 @@ class EcommerceProducts extends Component {
                     </div>
 
                     <div className="mt-4 pt-3">
-                      <h5 className="font-size-14 mb-3">Customer Rating</h5>
+                      <h5 className="font-size-14 mb-3">Client Rating</h5>
                       <div>
                         <div className="form-check mt-2">
                           <Input

@@ -147,22 +147,17 @@ class Header extends Component {
         <header id="page-topbar">
           <div className="navbar-header">
             <div className="d-flex">
-              <div className="navbar-brand-box d-lg-none d-md-block">
-                <Link to="/manage-quotation" className="logo logo-dark">
-                  <span className="logo-sm">
-                    <img src={logo} alt="" height="22" />
-                  </span>
+              <div className="navbar-brand-box d-lg-none d-md-block" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Link to="/manage-quotation" className="logo logo-dark" style={{ textDecoration: 'none' }}>
+                  <span className="logo-sm" style={{ fontSize: "18px", fontWeight: "800", color: "#8c583c", fontFamily: "'Inter', sans-serif" }}>C</span>
                 </Link>
 
-                <Link to="/manage-quotation" className="logo logo-light">
-                  <span className="logo-sm">
-                    <img src={logo} alt="" height="22" />
-                  </span>
+                <Link to="/manage-quotation" className="logo logo-light" style={{ textDecoration: 'none' }}>
+                  <span className="logo-sm" style={{ fontSize: "18px", fontWeight: "800", color: "#ffffff", fontFamily: "'Inter', sans-serif" }}>C</span>
                 </Link>
               </div>
 
-              <button
-                type="button"
+              <button type="button"
                 onClick={this.toggleMenu}
                 className="btn btn-sm px-3 font-size-16 header-item"
                 id="vertical-menu-btn"

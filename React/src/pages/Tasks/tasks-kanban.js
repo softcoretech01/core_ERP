@@ -28,7 +28,7 @@ class TasksKanban extends Component {
   render() {
     //meta title
     document.title =
-      "Kanban Board | BTG Gas & Dashboard Template";
+      "Kanban Board | BTG Gas & Overview Template";
 
     const { tasks } = this.props;
     const data = map(tasks, task => ({ ...task, cards: task.tasks }));

@@ -33,7 +33,7 @@ class EcommerceOrdersModal extends Component {
             <ModalHeader toggle={this.props.toggle}>Order Details</ModalHeader>
             <ModalBody>
               <p className="mb-2">
-                Product id: <span className="text-primary">#SK2540</span>
+                Item id: <span className="text-primary">#SK2540</span>
               </p>
               <p className="mb-4">
                 Billing Name:{" "}
@@ -44,8 +44,8 @@ class EcommerceOrdersModal extends Component {
                 <Table className="table align-middle table-nowrap">
                   <thead>
                     <tr>
-                      <th scope="col">Product</th>
-                      <th scope="col">Product Name</th>
+                      <th scope="col">Item</th>
+                      <th scope="col">Item Name</th>
                       <th scope="col">Price</th>
                     </tr>
                   </thead>

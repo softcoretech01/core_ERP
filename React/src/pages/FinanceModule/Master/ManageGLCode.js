@@ -178,10 +178,10 @@ const GLCode = () => {
                     showGridlines
                   >
                     <Column header="S.No." body={(_, { rowIndex }) => rowIndex + 1} />
-                    <Column field="glCodeCategory" header="GL Code Category" sortable />
+                    <Column field="glCodeCategory" header="GL Code Group" sortable />
                     <Column field="glCodeType" header="GL Code Type" sortable />
                     <Column field="glCode" header="GL Code" sortable />
-                    <Column field="glDescription" header="GL Description" sortable />
+                    <Column field="glDescription" header="GL Details" sortable />
                     <Column field="isActive" header="IsActive" body={statusBodyTemplate} sortable />
                     <Column field="createdBy" header="Created By / Date" body={(row) => `${row.createdBy} / ${row.createdDate}`} />
                     <Column field="modifiedBy" header="Modified By / Date" body={(row) => `${row.modifiedBy} / ${row.modifiedDate}`} />

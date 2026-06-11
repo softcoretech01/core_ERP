@@ -1461,7 +1461,7 @@ const EditDirectSalesForm = forwardRef((props, ref) => {
                                                                     <Col md="12">
                                                                         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
 
-                                                                            <Label for="SQ Type" className="required-label">Existing Customer </Label>
+                                                                            <Label for="SQ Type" className="required-label">Existing Client </Label>
 
 
                                                                             <ToggleButton checked={sqbasicinfo.IsWithCustomer} className="bg-success text-white border-0 rounded" onChange={(e) => {
@@ -1536,7 +1536,7 @@ const EditDirectSalesForm = forwardRef((props, ref) => {
                                                                 <div className="col-xl-4">
                                                                     <Col md="12">
                                                                         <FormGroup>
-                                                                            <Label for="CustomerId" className="required-label">Customer</Label>
+                                                                            <Label for="CustomerId" className="required-label">Client</Label>
                                                                             <div className="d-flex align-items-center gap-2">
 
 
@@ -1564,8 +1564,7 @@ const EditDirectSalesForm = forwardRef((props, ref) => {
                                                                                   /> */}
 
 
-                                                                                <button
-                                                                                    type="button"
+                                                                                <button type="button"
                                                                                     className="btn btn-info fa-pull-right"
                                                                                     onClick={e => setIsModalOpen3(true)}
                                                                                     disabled={sqbasicinfo.IsWithCustomer}
@@ -1658,7 +1657,7 @@ const EditDirectSalesForm = forwardRef((props, ref) => {
                                                                 <div className="col-xl-4">
                                                                     <Col md="12">
                                                                         <FormGroup>
-                                                                            <Label for="CustomerContactId" className="required-label">Customer Contact</Label>
+                                                                            <Label for="CustomerContactId" className="required-label">Client Contact</Label>
                                                                             <Input
                                                                                 type="select"
                                                                                 name="CustomerContactId"
@@ -1679,7 +1678,7 @@ const EditDirectSalesForm = forwardRef((props, ref) => {
                                                                     <Col md="12">
                                                                         <FormGroup>
                                                                             <Label for="CustomerContactId" className="required-label">
-                                                                                Customer Operation Contact
+                                                                                Client Operation Contact
                                                                             </Label>
                                                                             <Select
                                                                                 components={animatedComponents}
@@ -1952,7 +1951,7 @@ const EditDirectSalesForm = forwardRef((props, ref) => {
                                                                                                         <div className="col-12 col-lg-8 col-md-8 col-sm-8 text-left">{quotationDetails[index].Pressure}</div>
                                                                                                     </div>
                                                                                                     <div className="d-flex align-items-center gap-2">
-                                                                                                        <div className="col-12 col-lg-4 col-md-4 col-sm-4 text-left"><strong>Description:</strong></div>
+                                                                                                        <div className="col-12 col-lg-4 col-md-4 col-sm-4 text-left"><strong>Details:</strong></div>
                                                                                                         <div className="col-12 col-lg-8 col-md-8 col-sm-8 text-left">{quotationDetails[index].GasDescription}</div>
                                                                                                     </div>
                                                                                                 </div>

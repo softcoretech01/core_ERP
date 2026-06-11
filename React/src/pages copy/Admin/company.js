@@ -49,8 +49,8 @@ const ManageCompany = () => {
         setCustomers(customerData);
 
         const initialSwitchStates = {};
-        customerData.forEach(customer => {
-            initialSwitchStates[customer.Code] = customer.Active === 1;
+        customerData.forEach(client => {
+            initialSwitchStates[client.Code] = client.Active === 1;
         });
         setSwitchStates(initialSwitchStates);
     }, []);
@@ -91,10 +91,7 @@ const ManageCompany = () => {
         return (
             <div className="row align-items-center g-3 clear-spa">
                 <div className="col-12 col-lg-3">
-                    <Button className="btn btn-danger btn-label" onClick={clearFilter} outlined >
-                        <i className="mdi mdi-filter-off label-icon" />
-                        Clear
-                    </Button>
+                    <Button className="btn btn-danger " onClick={clearFilter} title="Clear"><i className="bx bx-x font-size-16 align-middle"></i></Button>
                 </div>
                 <div className="col-12 col-lg-3">
                     <input className="form-control" type="text" value={globalFilterValue} onChange={onGlobalFilterChange} placeholder="Keyword Search" />
@@ -145,11 +142,11 @@ const ManageCompany = () => {
         }));
 
         setCustomers(prevCustomers =>
-            prevCustomers.map(customer =>
-                customer.Code === selectedRow.Code ? { ...customer, Active: newStatus ? 1 : 0 } : customer
+            prevCustomers.map(client =>
+                client.Code === selectedRow.Code ? { ...client, Active: newStatus ? 1 : 0 } : client
             )
         );
-        console.log(`Customer ${selectedRow.Code} Active Status:`, newStatus ? 1 : 0);
+        console.log(`Client ${selectedRow.Code} Active Status:`, newStatus ? 1 : 0);
         setIsModalOpen(false);
     };
 
@@ -217,8 +214,7 @@ const ManageCompany = () => {
                                     Yes
                                 </Button>
                                 <Button color="danger" size="lg" className="btn btn-danger" onClick={() => setIsModalOpen(false)}>
-                                    Cancel
-                                </Button>
+                                    Cancel><i className="bx bx-x-circle font-size-16 align-middle"></i></Button>
                             </div>
                         </Col>
                     </Row>

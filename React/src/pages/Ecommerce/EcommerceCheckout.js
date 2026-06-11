@@ -91,7 +91,7 @@ class EcommerceCheckout extends Component {
   render() {
 
     //meta title
-    document.title = "Checkout | BTG Gas & Dashboard Template";
+    document.title = "Checkout | BTG Gas & Overview Template";
 
     const { selectedGroup } = this.state
     return (
@@ -680,8 +680,8 @@ class EcommerceCheckout extends Component {
                                 <Table className="align-middle mb-0 table-nowrap">
                                   <thead className="table-light">
                                     <tr>
-                                      <th scope="col">Product</th>
-                                      <th scope="col">Product Desc</th>
+                                      <th scope="col">Item</th>
+                                      <th scope="col">Item Desc</th>
                                       <th scope="col">Price</th>
                                     </tr>
                                   </thead>

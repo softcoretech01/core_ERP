@@ -57,3 +57,16 @@ D:\BTG\Git-Live-Latest\gasify\API\UserPanel\Core\obj\Debug\net9.0\Core.dll
 D:\BTG\Git-Live-Latest\gasify\API\UserPanel\Core\obj\Debug\net9.0\refint\Core.dll
 D:\BTG\Git-Live-Latest\gasify\API\UserPanel\Core\obj\Debug\net9.0\Core.pdb
 D:\BTG\Git-Live-Latest\gasify\API\UserPanel\Core\obj\Debug\net9.0\ref\Core.dll
+D:\core_ERP\BTG-GASIGY-COMBINED\API\UserPanel\Core\bin\Debug\net9.0\Core.deps.json
+D:\core_ERP\BTG-GASIGY-COMBINED\API\UserPanel\Core\bin\Debug\net9.0\Core.dll
+D:\core_ERP\BTG-GASIGY-COMBINED\API\UserPanel\Core\bin\Debug\net9.0\Core.pdb
+D:\core_ERP\BTG-GASIGY-COMBINED\API\UserPanel\Core\obj\Debug\net9.0\Core.csproj.AssemblyReference.cache
+D:\core_ERP\BTG-GASIGY-COMBINED\API\UserPanel\Core\obj\Debug\net9.0\Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\core_ERP\BTG-GASIGY-COMBINED\API\UserPanel\Core\obj\Debug\net9.0\Core.AssemblyInfoInputs.cache
+D:\core_ERP\BTG-GASIGY-COMBINED\API\UserPanel\Core\obj\Debug\net9.0\Core.AssemblyInfo.cs
+D:\core_ERP\BTG-GASIGY-COMBINED\API\UserPanel\Core\obj\Debug\net9.0\Core.csproj.CoreCompileInputs.cache
+D:\core_ERP\BTG-GASIGY-COMBINED\API\UserPanel\Core\obj\Debug\net9.0\Core.sourcelink.json
+D:\core_ERP\BTG-GASIGY-COMBINED\API\UserPanel\Core\obj\Debug\net9.0\Core.dll
+D:\core_ERP\BTG-GASIGY-COMBINED\API\UserPanel\Core\obj\Debug\net9.0\refint\Core.dll
+D:\core_ERP\BTG-GASIGY-COMBINED\API\UserPanel\Core\obj\Debug\net9.0\Core.pdb
+D:\core_ERP\BTG-GASIGY-COMBINED\API\UserPanel\Core\obj\Debug\net9.0\ref\Core.dll

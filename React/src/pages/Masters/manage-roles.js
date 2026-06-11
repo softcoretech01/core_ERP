@@ -125,10 +125,9 @@ const ManageRole = () => {
   const renderHeader = () => (
     <div className="row align-items-center g-3 clear-spa">
       <div className="col-12 col-lg-3">
-        <Button className="btn btn-danger btn-label" onClick={clearFilter} outlined>
-          <i className="mdi mdi-filter-off label-icon" />
-          Clear
-        </Button>
+        <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
       </div>
       <div className="col-12 col-lg-3">
         <input
@@ -458,25 +457,18 @@ const ManageRole = () => {
                     selectedFilterType ? "col-lg-5" : "col-lg-9"
                   } d-flex justify-content-end flex-wrap gap-2`}
                 >
-                  <button type="button" className="btn btn-info" onClick={searchData}>
-                    <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i>{" "}
-                    Search
+                  <button type="button" className="btn btn-info btn-icon" onClick={searchData} title="Search">
+                    <i className="bx bx-search-alt"></i>
                   </button>
-                  <button
-                    type="button"
-                    className="btn btn-danger"
-                    onClick={cancelFilter}
-                  >
-                    <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>{" "}
-                    Cancel
+                  <button type="button"
+                    className="btn btn-danger btn-icon"
+                    onClick={cancelFilter} title="Cancel">
+                    <i className="bx bx-window-close"></i>
                   </button>
-                  <button
-                    type="button"
-                    className="btn btn-success"
-                    onClick={linkAddAccessRights}
-                  >
-                    <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>{" "}
-                    New
+                  <button type="button"
+                    className="btn btn-success btn-icon"
+                    onClick={linkAddAccessRights} title="New">
+                    <i className="bx bx-plus"></i>
                   </button>
                 </div>
               </div>

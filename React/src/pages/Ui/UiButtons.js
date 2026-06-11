@@ -30,7 +30,7 @@ class UiButtons extends Component {
 
   render() {
     //meta title
-    document.title = "Buttons | BTG Gas & Dashboard Template";
+    document.title = "Buttons | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">
@@ -224,48 +224,24 @@ class UiButtons extends Component {
                     <p className="mb-3 card-title-desc">Add icon in button.</p>
 
                     <div className="button-items mt-4">
-                      <button
-                        type="button"
-                        className="btn btn-primary"
-                      >
-                        <i className="bx bx-smile font-size-16 align-middle me-2"></i>
-                        Primary
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-success"
-                      >
-                        <i className="bx bx-check-double font-size-16 align-middle me-2"></i>
-                        Success
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-warning"
-                      >
-                        <i className="bx bx-error font-size-16 align-middle me-2"></i>
-                        Warning
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-danger"
-                      >
-                        <i className="bx bx-block font-size-16 align-middle me-2"></i>
-                        Danger
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-dark"
-                      >
-                        <i className="bx bx-loader bx-spin font-size-16 align-middle me-2"></i>
-                        Loading
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-light"
-                      >
-                        <i className="bx bx-hourglass bx-spin font-size-16 align-middle me-2"></i>
-                        Loading
-                      </button>
+                      <button type="button"
+                        className="btn btn-primary btn-icon"
+                       title="Primary"><i className="bx bx-smile font-size-16 align-middle"></i></button>
+                      <button type="button"
+                        className="btn btn-success btn-icon"
+                       title="Success"><i className="bx bx-check-double font-size-16 align-middle"></i></button>
+                      <button type="button"
+                        className="btn btn-warning btn-icon"
+                       title="Warning"><i className="bx bx-error font-size-16 align-middle"></i></button>
+                      <button type="button"
+                        className="btn btn-danger btn-icon"
+                       title="Danger"><i className="bx bx-block font-size-16 align-middle"></i></button>
+                      <button type="button"
+                        className="btn btn-dark btn-icon"
+                       title="Loading"><i className="bx bx-loader bx-spin font-size-16 align-middle"></i></button>
+                      <button type="button"
+                        className="btn btn-light btn-icon"
+                       title="Loading"><i className="bx bx-hourglass bx-spin font-size-16 align-middle"></i></button>
                     </div>
                   </CardBody>
                 </Card>
@@ -287,20 +263,17 @@ class UiButtons extends Component {
                               className="btn-group btn-group-example mb-3"
                               role="group"
                             >
-                              <button
-                                type="button"
+                              <button type="button"
                                 className="btn btn-outline-primary w-sm"
                               >
                                 Left
                               </button>
-                              <button
-                                type="button"
+                              <button type="button"
                                 className="btn btn-outline-primary w-sm"
                               >
                                 Middle
                               </button>
-                              <button
-                                type="button"
+                              <button type="button"
                                 className="btn btn-outline-primary w-sm"
                               >
                                 Right
@@ -312,14 +285,12 @@ class UiButtons extends Component {
                                 className="btn-group btn-group-example mb-3"
                                 role="group"
                               >
-                                <button
-                                  type="button"
+                                <button type="button"
                                   className="btn btn-primary w-xs"
                                 >
                                   <i className="mdi mdi-thumb-up"></i>
                                 </button>
-                                <button
-                                  type="button"
+                                <button type="button"
                                   className="btn btn-danger w-xs"
                                 >
                                   <i className="mdi mdi-thumb-down"></i>
@@ -332,20 +303,17 @@ class UiButtons extends Component {
                                 className="btn-group btn-group-example"
                                 role="group"
                               >
-                                <button
-                                  type="button"
+                                <button type="button"
                                   className="btn btn-outline-secondary w-xs"
                                 >
                                   <i className="bx bx-menu-alt-right"></i>
                                 </button>
-                                <button
-                                  type="button"
+                                <button type="button"
                                   className="btn btn-outline-secondary w-xs"
                                 >
                                   <i className="bx bx-menu"></i>
                                 </button>
-                                <button
-                                  type="button"
+                                <button type="button"
                                   className="btn btn-outline-secondary w-xs"
                                 >
                                   <i className="bx bx-menu-alt-left"></i>
@@ -361,45 +329,24 @@ class UiButtons extends Component {
                           <h5 className="font-size-15 mb-3">Example 2</h5>
 
                           <div className="button-items">
-                            <button
-                              type="button"
-                              className="btn btn-primary btn-label"
-                            >
-                              <i className="bx bx-smile label-icon"></i> Primary
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-success btn-label"
-                            >
-                              <i className="bx bx-check-double label-icon"></i>
-                              Success
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-warning btn-label"
-                            >
-                              <i className="bx bx-error label-icon "></i>
-                              Warning
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-danger btn-label"
-                            >
-                              <i className="bx bx-block label-icon "></i>Danger
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-dark btn-label"
-                            >
-                              <i className="bx bx-loader label-icon "></i>Dark
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-light btn-label"
-                            >
-                              <i className="bx bx-hourglass label-icon "></i>
-                              Light
-                            </button>
+                            <button type="button"
+                              className="btn btn-primary  btn-icon"
+                             title="Primary"><i className="bx bx-smile label-icon"></i></button>
+                            <button type="button"
+                              className="btn btn-success  btn-icon"
+                             title="Success"><i className="bx bx-check-double label-icon"></i></button>
+                            <button type="button"
+                              className="btn btn-warning  btn-icon"
+                             title="Warning"><i className="bx bx-error label-icon"></i></button>
+                            <button type="button"
+                              className="btn btn-danger  btn-icon"
+                             title="Danger"><i className="bx bx-block label-icon"></i></button>
+                            <button type="button"
+                              className="btn btn-dark  btn-icon"
+                             title="Dark"><i className="bx bx-loader label-icon"></i></button>
+                            <button type="button"
+                              className="btn btn-light  btn-icon"
+                             title="Light"><i className="bx bx-hourglass label-icon"></i></button>
                           </div>
                         </div>
                       </div>
@@ -409,34 +356,18 @@ class UiButtons extends Component {
                           <h5 className="font-size-15 mb-3">Example 3</h5>
 
                           <div className="button-items">
-                            <button
-                              type="button"
-                              className="btn btn-primary w-sm"
-                            >
-                              <i className="mdi mdi-download d-block font-size-16"></i>
-                              Download
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-light w-sm"
-                            >
-                              <i className="mdi mdi-upload d-block font-size-16"></i>
-                              Upload
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-success w-sm"
-                            >
-                              <i className="mdi mdi-pencil d-block font-size-16"></i>
-                              Edit
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-danger w-sm"
-                            >
-                              <i className="mdi mdi-trash-can d-block font-size-16"></i>
-                              Delete
-                            </button>
+                            <button type="button"
+                              className="btn btn-primary w-sm btn-icon"
+                             title="Download"><i className="mdi mdi-download d-block font-size-16"></i></button>
+                            <button type="button"
+                              className="btn btn-light w-sm btn-icon"
+                             title="Upload"><i className="mdi mdi-upload d-block font-size-16"></i></button>
+                            <button type="button"
+                              className="btn btn-success w-sm btn-icon"
+                             title="Edit"><i className="mdi mdi-pencil d-block font-size-16"></i></button>
+                            <button type="button"
+                              className="btn btn-danger w-sm btn-icon"
+                             title="Delete"><i className="mdi mdi-trash-can d-block font-size-16"></i></button>
                           </div>
                         </div>
                       </div>
@@ -498,26 +429,22 @@ class UiButtons extends Component {
                     </p>
 
                     <div className="button-items">
-                      <button
-                        type="button"
+                      <button type="button"
                         className="btn btn-primary w-xs"
                       >
                         Xs
                       </button>
-                      <button
-                        type="button"
+                      <button type="button"
                         className="btn btn-danger w-sm"
                       >
                         Small
                       </button>
-                      <button
-                        type="button"
+                      <button type="button"
                         className="btn btn-warning w-md"
                       >
                         Medium
                       </button>
-                      <button
-                        type="button"
+                      <button type="button"
                         className="btn btn-success w-lg"
                       >
                         Large

@@ -152,18 +152,18 @@ export const deleteOrder = order =>
 // get cart data
 export const getCartData = () => get(url.GET_CART_DATA)
 
-// get customers
+// get clients
 export const getCustomers = () => get(url.GET_CUSTOMERS)
 
-// add customer
-export const addNewCustomer = customer => post(url.ADD_NEW_CUSTOMER, customer)
+// add client
+export const addNewCustomer = client => post(url.ADD_NEW_CUSTOMER, client)
 
-// update customer
-export const updateCustomer = customer => put(url.UPDATE_CUSTOMER, customer)
+// update client
+export const updateCustomer = client => put(url.UPDATE_CUSTOMER, client)
 
-// delete customer
-export const deleteCustomer = customer =>
-  del(url.DELETE_CUSTOMER, { headers: { customer } })
+// delete client
+export const deleteCustomer = client =>
+  del(url.DELETE_CUSTOMER, { headers: { client } })
 
 // get shops
 export const getShops = () => get(url.GET_SHOPS)

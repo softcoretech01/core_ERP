@@ -53,7 +53,7 @@ class CryptoWallet extends Component {
   render() {
 
     //meta title
-    document.title = "Buy/Sell | BTG Gas & Dashboard Template";
+    document.title = "Buy/Sell | BTG Gas & Overview Template";
 
     return (
       <React.Fragment>
@@ -310,7 +310,7 @@ class CryptoWallet extends Component {
                                     />
 
                                     <span className="input-group-text">
-                                      USD Amount
+                                      USD Value
                                     </span>
                                   </InputGroup>
                                 </Col>
@@ -455,7 +455,7 @@ class CryptoWallet extends Component {
                                     />
 
                                     <span className="input-group-text">
-                                      USD Amount
+                                      USD Value
                                     </span>
                                   </InputGroup>
                                 </Col>

@@ -90,7 +90,7 @@ class CryptoWallet extends Component {
   render() {
 
     //meta title
-    document.title = "KYC Application | BTG Gas & Dashboard Template";
+    document.title = "KYC Application | BTG Gas & Overview Template";
 
     return (
       <React.Fragment>

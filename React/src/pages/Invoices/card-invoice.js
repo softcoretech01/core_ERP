@@ -70,7 +70,7 @@ class CardInvoice extends Component {
                             placement="top"
                             target="amountTooltip"
                           >
-                            Amount
+                            Value
                           </UncontrolledTooltip>
                         </h5>
                       </li>{" "}

@@ -20,7 +20,7 @@ class UiTypography extends Component {
 
   render() {
     //meta title
-    document.title = "Typography | BTG Gas & Dashboard Template";
+    document.title = "Typography | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">
@@ -283,7 +283,7 @@ class UiTypography extends Component {
               <Col className="col-12">
                 <Card>
                   <CardBody>
-                    <CardTitle className="h4">Description list alignment</CardTitle>
+                    <CardTitle className="h4">Details list alignment</CardTitle>
                     <p className="card-title-desc">
                       Align terms and descriptions horizontally by using our
                       grid system’s predefined classNamees (or semantic mixins).
@@ -293,7 +293,7 @@ class UiTypography extends Component {
                     </p>
 
                     <dl className="row mb-0">
-                      <dt className="col-sm-3">Description lists</dt>
+                      <dt className="col-sm-3">Details lists</dt>
                       <dd className="col-sm-9">
                         A description list is perfect for defining terms.
                       </dd>

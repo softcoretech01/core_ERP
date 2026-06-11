@@ -572,7 +572,7 @@ word-break: break-word;
 </div>
       <table class="info-table">
         <tr>
-          <td class="label">Category Type</td><td>${detail.header?.claimcategory || ''}</td>
+          <td class="label">Group Type</td><td>${detail.header?.claimcategory || ''}</td>
           <td class="label">Application Date</td><td>${detail.header?.ApplicationDatevw || ''}</td>
         </tr>
         <tr>
@@ -619,8 +619,8 @@ word-break: break-word;
           <tr>
             <th>#</th>
             <th>Claim Type</th>
-            <th>Description</th>
-            <th>Amount</th>
+            <th>Details</th>
+            <th>Value</th>
             <th>Expense Date</th>
             <th>Purpose</th>
           </tr>
@@ -632,7 +632,7 @@ word-break: break-word;
     `;
 
     const remarksSection = `
-      <div class="section-title">Remarks</div>
+      <div class="section-title">Notes</div>
       <div class="remarks-box">
         ${detail.header?.Remarks || ''}
       </div>
@@ -1444,7 +1444,7 @@ word-break: break-word;
               <table className="table table-sm table-bordered align-middle mb-2">
                 <thead>
                   <tr className="table-secondary">
-                    <th>Category</th>
+                    <th>Group</th>
                     {currencies.map(curr => (
                       <th key={curr} className="text-center">{curr}</th>
                     ))}
@@ -1644,8 +1644,8 @@ word-break: break-word;
                 );
               }}
             />
-            <Column field="claimcategory" header="Claim Category"></Column>
-            <Column field="totalamountinidr" header="Amount" body={(row) => formatAmount(row.totalamountinidr)}></Column>
+            <Column field="claimcategory" header="Claim Group"></Column>
+            <Column field="totalamountinidr" header="Value" body={(row) => formatAmount(row.totalamountinidr)}></Column>
             <Column field="transactioncurrency" header="Currency"></Column>
 
           </DataTable>
@@ -1674,8 +1674,7 @@ word-break: break-word;
                   ["HOD", selectedDetail.header?.HOD_Name],
                   ["Trans Currency ", selectedDetail.header?.transactioncurrency],
                   ["Attachment ", selectedDetail.header?.AttachmentName ? (
-                    <button
-                      type="button"
+                    <button type="button"
                       className="btn d-flex align-items-center justify-content-between"
                       onClick={handleDownloadFile}
                       key="attachment"
@@ -1723,8 +1722,8 @@ word-break: break-word;
               <DataTable value={selectedDetail.details}>
                 <Column headerStyle={{ textAlign: 'center' }} header="#" body={(_, { rowIndex }) => rowIndex + 1} />
                 <Column headerStyle={{ textAlign: 'center' }} field="claimtype" header="Claim Type" />
-                <Column headerStyle={{ textAlign: 'center' }} field="PaymentDescription" header="Claim & Payment Description" />
-                <Column style={{ textAlign: "right" }} field="TotalAmount" header="Amount"
+                <Column headerStyle={{ textAlign: 'center' }} field="PaymentDescription" header="Claim & Payment Details" />
+                <Column style={{ textAlign: "right" }} field="TotalAmount" header="Value"
                   body={(rowData) =>
                     rowData.TotalAmount?.toLocaleString('en-US', {
                       style: 'decimal',
@@ -1737,7 +1736,7 @@ word-break: break-word;
 
               <Row className="mt-3">
                 <Col>
-                  <Label>Remarks</Label>
+                  <Label>Notes</Label>
                   <Input type="textarea" rows="2" disabled value={selectedDetail.header?.Remarks} />
                 </Col>
               </Row>
@@ -1812,8 +1811,7 @@ word-break: break-word;
         </ModalBody>
         <ModalFooter>
           {access?.canPrint && (
-            <button
-              type="button"
+            <button type="button"
               className="btn btn-primary"
               onClick={() => handleDetailsPrint()}
             >
@@ -1891,10 +1889,10 @@ word-break: break-word;
                 </span>
               )}
             />
-            <Column field="ClaimCategory" header="Category" />
+            <Column field="ClaimCategory" header="Group" />
             <Column field="PaymentMethod" header="Payment Method" />
             <Column field="curr" header="Currency" />
-            <Column field="amount" header="Amount"
+            <Column field="amount" header="Value"
               body={(row) => parseFloat(row.amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               style={{ textAlign: "right" }}
             />

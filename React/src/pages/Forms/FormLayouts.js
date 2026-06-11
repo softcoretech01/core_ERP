@@ -19,7 +19,7 @@ import Breadcrumbs from "../../components/Common/Breadcrumb";
 class FormLayouts extends Component {
   render() {
     //meta title
-    document.title = "Form Layouts | BTG Gas & Dashboard Template";
+    document.title = "Form Layouts | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

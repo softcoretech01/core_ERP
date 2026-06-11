@@ -172,9 +172,9 @@ const ManageOrders = () => {
         return (
             <div className="row align-items-center g-3 clear-spa">
                 <div className="col-12 col-lg-6">
-                    <Button className="btn btn-danger btn-label" onClick={clearFilter} >
-                        <i className="mdi mdi-filter-off label-icon" /> Clear
-                    </Button>
+                    <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
                 </div>
                 <div className="col-12 col-lg-3 text-end">
                     <span className="me-4"><Tag value="S" severity={getSeverity("Saved")} /> Saved</span>
@@ -745,7 +745,7 @@ const ManageOrders = () => {
 
 
                                             <div className="col-12 col-lg-4 col-md-4 col-sm-4 text-center">
-                                                <label htmlFor="SO_ID" className="form-label mb-0">Customer</label></div>
+                                                <label htmlFor="SO_ID" className="form-label mb-0">Client</label></div>
                                             <div className="col-12 col-lg-8 col-md-8 col-sm-8">
                                                 <Select
                                                     name="FCustomerId"
@@ -820,14 +820,12 @@ const ManageOrders = () => {
                                     </div>
                                 </div> */}
                                 <div className="col-12 col-lg-5 text-end button-items">
-                                    <button type="button" className="btn btn-info" onClick={searchData}> <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search</button>
-                                    <button type="button" className="btn btn-danger" onClick={cancelFilter}><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel</button>
-                                    <button type="button" className="btn btn-secondary" onClick={calldownload}> <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i> Export</button>
-                                    <button type="button" className="btn btn-primary" onClick={handlePrint}>
-                                        <i className="bx bx-printer label-icon font-size-16 align-middle me-2"></i> Print
-                                    </button>
+                                    <button type="button" className="btn btn-info btn-icon" onClick={searchData} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                                    <button type="button" className="btn btn-danger btn-icon" onClick={cancelFilter} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                    <button type="button" className="btn btn-secondary btn-icon" onClick={calldownload} title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
+                                    <button type="button" className="btn btn-primary btn-icon" onClick={handlePrint} title="Print"><i className="bx bx-printer label-icon font-size-16 align-middle"></i></button>
 
-                                    <button type="button" className="btn btn-success" onClick={dAddOrder}><i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>New</button>
+                                    <button type="button" className="btn btn-success btn-icon" onClick={dAddOrder} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                                 </div>
                             </div>
                         </Card>
@@ -838,9 +836,9 @@ const ManageOrders = () => {
                                     emptyMessage="No order found." onFilter={(e) => setFilters(e.filters)} className='blue-bg' sortField="ReqDate" sortOrder={-1} >
                                     <Column field="SO_Number" header="System Seq. No." filter filterPlaceholder="Search by System Seq. No." style={{ width: '155px' }} className="text-center" />
                                     <Column field="SO_Date" header="SO Date" filter className="text-center" filterPlaceholder="Search by SO Date" />
-                                    {/* <Column field="customername" header="Customer Name" filter filterPlaceholder="Search by customer name" className="text-left" /> */}
+                                    {/* <Column field="customername" header="Client Name" filter filterPlaceholder="Search by customer name" className="text-left" /> */}
 
-                                    <Column field="customername" header="Customer Name" filter filterPlaceholder="Search by customer name"
+                                    <Column field="customername" header="Client Name" filter filterPlaceholder="Search by customer name"
                                         body={CustomerBodyTemplate}
                                         className="text-left" />
 
@@ -877,9 +875,9 @@ const ManageOrders = () => {
                                             <tr>
                                                 <th>System Seq. No.</th>
                                                 <th>SO Date</th>
-                                                <th>Customer Name</th>
+                                                <th>Client Name</th>
                                                 <th>Gas Code</th>
-                                                <th>Gas Description</th>
+                                                <th>Gas Details</th>
                                                 <th>Qty</th>
                                                 <th>Delivery Address</th>
                                                 <th>Delivery Instruction</th>

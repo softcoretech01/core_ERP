@@ -40,7 +40,7 @@ class ProjectsGrid extends Component {
 
   render() {
     //meta title
-    document.title = "Project Grid | BTG Gas & Dashboard Template";
+    document.title = "Project Grid | BTG Gas & Overview Template";
 
     const { projects } = this.props;
     const { page, totalPage } = this.state;

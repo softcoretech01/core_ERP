@@ -238,7 +238,7 @@ const AddGLMaster = () => {
 
                                             <Col md="4">
                                                 <FormGroup>
-                                                    <Label>GL Description</Label>
+                                                    <Label>GL Details</Label>
                                                     <Field
                                                         name="glDescription"
                                                         type="text"
@@ -266,7 +266,7 @@ const AddGLMaster = () => {
 
                                             <Col md="4">
                                                 <FormGroup>
-                                                    <Label>Category</Label>
+                                                    <Label>Group</Label>
                                                     <Select
                                                         options={categories}
                                                         value={selectedCategory}

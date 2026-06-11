@@ -252,7 +252,7 @@ class ContactsList extends Component {
 
   render() {
     //meta title
-    document.title = "User List | BTG Gas & Dashboard Template";
+    document.title = "User List | BTG Gas & Overview Template";
 
     // const { users } = this.state
     const { SearchBar } = Search;
@@ -324,14 +324,12 @@ class ContactsList extends Component {
                                 </Col>
                                 <Col sm="8">
                                   <div className="text-sm-end">
-                                    <Button
+                                    <button type="button"
                                       color="primary"
-                                      className="font-16 btn-block btn btn-primary"
-                                      onClick={this.handleUserClicks}
-                                    >
-                                      <i className="mdi mdi-plus-circle-outline me-1" />
-                                      Create New User
-                                    </Button>
+                                      className="font-16 btn-block btn btn-primary btn-icon"
+                                      onClick={this.handleUserClicks} title="Create New User">
+                                        <i className="mdi mdi-plus-circle-outline"></i>
+                                    </button>
                                   </div>
                                 </Col>
                               </Row>
@@ -550,8 +548,7 @@ class ContactsList extends Component {
                                               <Row>
                                                 <Col>
                                                   <div className="text-end">
-                                                    <button
-                                                      type="submit"
+                                                    <button type="submit"
                                                       className="btn btn-success save-user"
                                                     >
                                                       Save

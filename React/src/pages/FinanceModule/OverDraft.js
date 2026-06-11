@@ -211,23 +211,20 @@ const AddOverDraft = () => {
                           <Col md="8"></Col>
                           <Col md="4" className="text-end mb-3">
                             <div className="button-items">
-                              <button
-                                type="submit"
+                              <button type="submit"
                                 className="btn btn-info me-2"
                                 onClick={() => handleSaveOrUpdate(values, resetForm, 0)}
                               >
                                 <i className="bx bx-save label-icon font-size-16 align-middle me-2"></i>
                                 {overDraftData ? "Update" : "Save"}
                               </button>
-                              <button
-                                type="submit"
+                              <button type="submit"
                                 className="btn btn-success me-2"
                                 onClick={() => handleSaveOrUpdate(values, resetForm, 1)}
                               >
                                 Post
                               </button>
-                              <button
-                                type="button"
+                              <button type="button"
                                 className="btn btn-danger"
                                 onClick={() => history.push("/ManageOverDraft")}
                                 disabled={isSubmitting}
@@ -474,7 +471,7 @@ const AddOverDraft = () => {
 
                           <Col md="4">
                             <FormGroup>
-                              <Label>OverDraft Amount</Label>
+                              <Label>OverDraft Value</Label>
                               <Input
                                 type="text"
                                 name="odAmount"
@@ -532,7 +529,7 @@ const AddOverDraft = () => {
 
                           <Col md="4">
                             <FormGroup>
-                              <Label>OverDraft Amount (IDR)</Label>
+                              <Label>OverDraft Value (IDR)</Label>
                               <Input type="text" value={values.odAmountIDR ? formatDisplay(values.odAmountIDR) : ""}
                                 disabled />
                             </FormGroup>
@@ -551,7 +548,7 @@ const AddOverDraft = () => {
 
                           <Col md="4">
                             <FormGroup>
-                              <Label>Final Settlement Amount</Label>
+                              <Label>Final Settlement Value</Label>
                               <Input
                                 type="text"
                                 name="finalSettlementAmount"
@@ -607,7 +604,7 @@ const AddOverDraft = () => {
                           </Col>
                           <Col md="4">
                             <FormGroup>
-                              <Label>Final Settlement Amount (IDR)</Label>
+                              <Label>Final Settlement Value (IDR)</Label>
                               <Input type="text" value={values.finalSettlementAmountIDR ? formatDisplay(values.finalSettlementAmountIDR) : ""}
                                 disabled />
                             </FormGroup>

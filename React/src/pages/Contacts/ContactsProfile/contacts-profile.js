@@ -54,7 +54,7 @@ class ContactsProfile extends Component {
 
   render() {
     //meta title
-    document.title = "Profile | BTG Gas & Dashboard Template";
+    document.title = "Profile | BTG Gas & Overview Template";
 
     const { userProfile } = this.props;
 

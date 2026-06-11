@@ -6,15 +6,14 @@ import { Col, Container, Row, Alert, Label } from "reactstrap";
 import { Formik, Field, Form, ErrorMessage } from "formik";
 import * as Yup from "yup";
 
-// import images
-import logodark from "../../assets/images/logo-dark.png";
-import logolight from "../../assets/images/logo-light.png";
+// Custom branding
+// import CarouselPage from "./CarouselPage";
 import CarouselPage from "./CarouselPage";
 
 class Login2 extends Component {
   render() {
     //meta title
-    document.title="Login 2 | BTG Gas & Dashboard Template";
+    document.title="Sign In 2 | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div>
@@ -27,19 +26,10 @@ class Login2 extends Component {
                   <div className="w-100">
                     <div className="d-flex flex-column h-100">
                       <div className="mb-4 mb-md-5">
-                        <Link to="dashboard" className="d-block auth-logo">
-                          <img
-                            src={logodark}
-                            alt=""
-                            height="18"
-                            className="auth-logo-dark"
-                          />
-                          <img
-                            src={logolight}
-                            alt=""
-                            height="18"
-                            className="auth-logo-light"
-                          />
+                        <Link to="/" className="d-block auth-logo" style={{ textDecoration: 'none' }}>
+                          <h2 className="m-0" style={{ fontWeight: '800', letterSpacing: '1px', color: '#4a3b32' }}>
+                            core<span style={{ color: '#c99a5c' }}>ERP</span>
+                          </h2>
                         </Link>
                       </div>
 
@@ -146,8 +136,7 @@ class Login2 extends Component {
                                 </div>
 
                                 <div className="mt-3 d-grid">
-                                  <button
-                                    className="btn btn-primary btn-block"
+                                  <button className="btn btn-primary btn-block"
                                     type="submit"
                                   >
                                     {" "}

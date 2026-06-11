@@ -182,7 +182,7 @@ class CryptoExchange extends Component {
   render() {
 
     //meta title
-    document.title = "Exchange | BTG Gas & Dashboard Template";
+    document.title = "Exchange | BTG Gas & Overview Template";
 
     return (
       <React.Fragment>
@@ -371,10 +371,10 @@ class CryptoExchange extends Component {
 
                           <div>
                             <div>
-                              <Label>Add Amount :</Label>
+                              <Label>Add Value :</Label>
                               <InputGroup className="mb-3">
                                 <Label className="input-group-text">
-                                  Amount
+                                  Value
                                 </Label>
                                 <select
                                   className="form-select"
@@ -419,10 +419,10 @@ class CryptoExchange extends Component {
 
                           <div>
                             <div>
-                              <Label>Add Amount :</Label>
+                              <Label>Add Value :</Label>
                               <InputGroup className="mb-3">
                                 <Label className="input-group-text">
-                                  Amount
+                                  Value
                                 </Label>
                                 <select
                                   className="form-select"
@@ -481,10 +481,10 @@ class CryptoExchange extends Component {
                             </div>
 
                             <div>
-                              <Label>Add Amount :</Label>
+                              <Label>Add Value :</Label>
                               <InputGroup className="mb-3">
                                 <Label className="input-group-text">
-                                  Amount
+                                  Value
                                 </Label>
                                 <select
                                   className="form-select"
@@ -545,10 +545,10 @@ class CryptoExchange extends Component {
                             <th colSpan="3">Sell</th>
                           </tr>
                           <tr>
-                            <th scope="col">Amount</th>
+                            <th scope="col">Value</th>
                             <th scope="col">Total</th>
                             <th scope="col">Price</th>
-                            <th scope="col">Amount</th>
+                            <th scope="col">Value</th>
                             <th scope="col">Total</th>
                             <th scope="col">Price</th>
                           </tr>

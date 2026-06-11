@@ -390,7 +390,7 @@ class DatatableTables extends Component {
     const { SearchBar } = Search;
 
     //meta title
-    document.title = "Data Tables | BTG Gas & Dashboard Template";
+    document.title = "Data Tables | BTG Gas & Overview Template";
 
     return (
       <React.Fragment>

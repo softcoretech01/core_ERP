@@ -7,7 +7,7 @@ import Breadcrumbs from "../../components/Common/Breadcrumb"
 class PagesStarter extends Component {
   render() {
     //meta title
-    document.title = "Starter Page | BTG Gas & Dashboard Template";
+    document.title = "Starter Page | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

@@ -3,7 +3,7 @@ import { Container, Row, Col, Card, CardBody, CardTitle } from "reactstrap";
 
 class WarehouseDashboard extends Component {
   render() {
-    document.title = "Warehouse Dashboard | BTG Gas & Dashboard Template";
+    document.title = "Warehouse Overview | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">
@@ -12,9 +12,9 @@ class WarehouseDashboard extends Component {
               <Col lg={12}>
                 <Card>
                   <CardBody>
-                    <CardTitle className="mb-4 h4">Warehouse Dashboard</CardTitle>
+                    <CardTitle className="mb-4 h4">Warehouse Overview</CardTitle>
                     <p className="text-muted">
-                      Dashboard content for warehouse management will be displayed here.
+                      Overview content for warehouse management will be displayed here.
                     </p>
                   </CardBody>
                 </Card>

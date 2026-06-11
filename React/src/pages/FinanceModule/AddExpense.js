@@ -461,24 +461,21 @@ const AddExpense = () => {
                 <CardBody>
                   <Row className="mb-3">
                     <Col className="d-flex justify-content-end gap-2">
-                      <button
-                        type="button"
+                      <button type="button"
                         className="btn btn-primary"
                         disabled={isSubmitting}
                         onClick={() => handleSave(values, false, validateForm, setTouched, () => setFieldValue('items', [{ category: null, expenseType: null, expenseDescription: "", whom: "", amount: "", amountIDR: "" }]))}
                       >
                         <i className="bx bx-check me-1"></i> {isEditMode ? "Update" : "Save"}
                       </button>
-                      <button
-                        type="button"
+                      <button type="button"
                         className="btn btn-success"
                         disabled={isSubmitting || !!values.IsSubmitted}
                         onClick={() => handleSave(values, true, validateForm, setTouched, () => setFieldValue('items', [{ category: null, expenseType: null, expenseDescription: "", whom: "", amount: "", amountIDR: "" }]))}
                       >
                         <i className="bx bx-save me-1"></i> Post
                       </button>
-                      <button
-                        type="button"
+                      <button type="button"
                         className="btn btn-danger"
                         onClick={() => history.push("/pettyCash")}
                       >
@@ -540,12 +537,12 @@ const AddExpense = () => {
                         <Table bordered hover className="align-middle">
                           <thead className="table-light text-center">
                             <tr>
-                              <th style={{ width: "15%" }}>Category</th>
+                              <th style={{ width: "15%" }}>Group</th>
                               <th style={{ width: "15%" }}>Expense Type</th>
-                              <th style={{ width: "25%" }}>Description</th>
+                              <th style={{ width: "25%" }}>Details</th>
                               <th style={{ width: "20%" }}>Whom</th>
-                              <th style={{ width: "12%" }}>Amount</th>
-                              <th style={{ width: "13%" }}>Amount (IDR)</th>
+                              <th style={{ width: "12%" }}>Value</th>
+                              <th style={{ width: "13%" }}>Value (IDR)</th>
 
                             </tr>
                           </thead>

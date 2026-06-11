@@ -28,7 +28,7 @@ class TasksList extends Component {
 
     //meta title
     document.title =
-      "Task List | BTG Gas & Dashboard Template";
+      "Task List | BTG Gas & Overview Template";
 
     const { tasks } = this.props
     const recentTasks = tasks.find(task => task.title === "Recent Tasks")

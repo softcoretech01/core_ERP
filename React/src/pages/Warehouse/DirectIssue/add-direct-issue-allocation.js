@@ -48,7 +48,7 @@ const AddDirectIssueAllocation = () => {
 
   // Initialize with auto-generated values
   useEffect(() => {
-    document.title = "Direct Issue | BTG Gas & Dashboard Template";
+    document.title = "Direct Issue | BTG Gas & Overview Template";
   }, []);
 
   const handleDepartmentChange = (e) => {
@@ -215,27 +215,21 @@ const AddDirectIssueAllocation = () => {
                   <div className="d-flex justify-content-between align-items-center mb-4">
                     <CardTitle className="mb-0 h4">Direct Issue</CardTitle>
                     <div className="d-flex gap-2">
-                      <Button
+                      <button type="button"
                         color="primary"
                         onClick={handleSave}
                         disabled={loading}
-                      >
-                        <i className="bx bx-check me-2"></i>Save
-                      </Button>
-                      <Button
+                       title="Save" className="btn-icon"><i className="bx bx-check"></i></button>
+                      <button type="button"
                         color="success"
                         onClick={handlePost}
                         disabled={loading}
-                      >
-                        <i className="bx bx-lock me-2"></i>Post
-                      </Button>
-                      <Button
+                       title="Post" className="btn-icon"><i className="bx bx-lock"></i></button>
+                      <button type="button"
                         color="danger"
                         onClick={handleClose}
                         disabled={loading}
-                      >
-                        <i className="bx bx-x me-2"></i>Close
-                      </Button>
+                       title="Close" className="btn-icon"><i className="bx bx-x"></i></button>
                     </div>
                   </div>
 

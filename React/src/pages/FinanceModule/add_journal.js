@@ -274,12 +274,12 @@ const AddJournal = () => {
                                             />
                                         </Col>
                                         <Col md="6">
-                                            <Label>Description</Label>
+                                            <Label>Details</Label>
                                             <Input
                                                 type="text"
                                                 value={description}
                                                 onChange={(e) => setDescription(e.target.value)}
-                                                placeholder="Enter Journal Description"
+                                                placeholder="Enter Journal Details"
                                             />
                                         </Col>
                                     </Row>
@@ -300,7 +300,7 @@ const AddJournal = () => {
                                                 id="partyCustomer"
                                             />
                                             <label className="form-check-label" htmlFor="partyCustomer">
-                                                Customer
+                                                Client
                                             </label>
                                         </div>
                                         <div className="form-check">
@@ -355,8 +355,8 @@ const AddJournal = () => {
                                             <tr>
                                                 <th style={{ width: '150px' }}>Type</th>
                                                 <th style={{ width: '250px' }}>GL Code</th>
-                                                <th>Description</th>
-                                                <th>Amount</th>
+                                                <th>Details</th>
+                                                <th>Value</th>
                                                 <th>Reference No</th>
                                                 <th style={{ width: '40px' }} className="text-center">
                                                     <i className="bx bx-plus text-primary" style={{ cursor: 'pointer', fontSize: '18px' }} onClick={addRow}></i>

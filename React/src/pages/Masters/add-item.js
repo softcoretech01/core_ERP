@@ -231,21 +231,16 @@ const AddItems = () => {
                                         <div className="row align-items-center g-3 justify-content-end mb-3">
                                             <div className="col-md-12 button-items d-flex gap-2 justify-content-end">
 
-                                            <button
-                                                type="submit"
+                                            <button type="submit"
                                                 className="btn btn-info"                                                
                                             >
                                                 <i className="bx bx-comment-check label-icon font-size-16 align-middle me-2" ></i>{isEditMode ? "Update" : "Save"}
 
                                             </button>
-                                            <button
-                                                type="button"
-                                                className="btn btn-danger"
+                                            <button type="button"
+                                                className="btn btn-danger btn-icon"
                                                 onClick={handleCancel}
-                                            >
-                                                <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>
-                                                Close
-                                            </button>
+                                             title="Close"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
 
                                             </div>
                                         </div>
@@ -288,10 +283,10 @@ const AddItems = () => {
                                             {/* Item Description */}
                                             <Col md="4">
                                                 <FormGroup>
-                                                <Label htmlFor="itemDescription">Item Description </Label>
+                                                <Label htmlFor="itemDescription">Item Details </Label>
                                                 <Field
                                                     name="itemDescription"
-                                                    placeholder="Enter Item Description"
+                                                    placeholder="Enter Item Details"
                                                     type="text"
                                                     maxLength="200"
                                                     className={`form-control ${errors.itemDescription && touched.itemDescription ? "is-invalid" : ""}`}
@@ -324,14 +319,14 @@ const AddItems = () => {
                                            <Col md="4">
                                                 <FormGroup>
                                                 <Label htmlFor="itemCategory">
-                                                    Item Category <span className="text-danger">*</span>
+                                                    Item Group <span className="text-danger">*</span>
                                                 </Label>
                                                 <div className="d-flex align-items-center">
                                                     <div style={{ flex: 1 }}>
                                                     <Select
                                                         name="itemCategory"
                                                         options={itemCategories}
-                                                        placeholder="Select Item Category"
+                                                        placeholder="Select Item Group"
                                                         isClearable
                                                         value={itemCategories.find(option => option.value === values.itemCategory)}
                                                         onChange={(selectedOption) => {
@@ -354,8 +349,7 @@ const AddItems = () => {
                                                         }}
                                                     />
                                                     </div>
-                                                    {/* <button
-                                                    type="button"
+                                                    {/* <button type="button"
                                                     className="btn btn-primary"
                                                     style={{
                                                         height: "38px",
@@ -412,8 +406,7 @@ const AddItems = () => {
                                                         }}
                                                         />
                                                     </div>
-                                                    {/* <button
-                                                        type="button"
+                                                    {/* <button type="button"
                                                         className="btn btn-primary"
                                                         style={{
                                                         height: "38px",                 // match dropdown height

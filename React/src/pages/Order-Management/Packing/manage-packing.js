@@ -222,7 +222,7 @@ const ManagePacking = () => {
             <tr><td>DO Number System Generated</td><td>${data.DONo || "-"}</td></tr>
             <tr><td>DO Date</td><td>${data.DO_Date ? new Date(data.DO_Date).toLocaleDateString() : "-"}</td></tr>
             <tr><td>(Insert from PDL)</td><td></td></tr>
-            <tr><td>Customer Name</td><td>${data.customername || "-"}</td></tr>
+            <tr><td>Client Name</td><td>${data.customername || "-"}</td></tr>
             <tr><td>Packer Name</td><td>${data.PackerName || "-"}</td></tr>
             <tr><td>Date of Delivery</td><td>${data.deliverdate || data.ReqDeliveryDate || "-"}</td></tr>
             <tr><td>PDL Number</td><td>${data.PackNo || "-"}</td></tr>
@@ -235,7 +235,7 @@ const ManagePacking = () => {
             <thead>
               <tr>
                 <th style="min-width: 60px;">GasCode</th>
-                <th style="min-width: 80px;">Description</th>
+                <th style="min-width: 80px;">Details</th>
                 <th style="min-width: 50px;">Volume</th>
                 <th style="min-width: 50px;">Pressure</th>
                 <th style="min-width: 40px;">UOM</th>
@@ -913,9 +913,9 @@ const ManagePacking = () => {
   const renderHeader = () => (
     <div className="row align-items-center g-3 clear-spa">
       <div className="col-12 col-lg-1">
-        <Button className="btn btn-danger" onClick={clearFilter}>
-          <i className="mdi mdi-filter-off label-icon" /> Clear
-        </Button>
+        <button type="button" className="btn btn-danger btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
       </div>
       <div className="col-12 col-lg-8 text-end">
         {/* <span className="me-5">
@@ -2018,8 +2018,7 @@ const ManagePacking = () => {
                 {/* Buttons */}
                 <div className={`col-12 ${SelectedFilter > 0 ? 'col-lg-6' : 'col-lg-9'} text-end`}>
                   <div className="d-flex flex-wrap justify-content-end gap-2">
-                    <button
-                      type="button"
+                    <button type="button"
                       className="btn  btn-info text-white"
                       onClick={() => {
                         if (SelectedFilter > 0 && filterSearchValue) {
@@ -2030,25 +2029,13 @@ const ManagePacking = () => {
                     >
                       <i className="bx bx-search-alt font-size-16 align-middle me-1"></i> Search
                     </button>
-                    <button type="button" className="btn  btn-danger text-white" onClick={cancelFilter}>
-                      <i className="bx bx-window-close font-size-14 align-middle me-1"></i> Cancel
-                    </button>
-                    <button type="button" className="btn  btn-secondary text-white" onClick={ExportAll}>
-                      <i className="bx bx-export font-size-16 align-middle me-1"></i> Export
-                    </button>
-                    {/* <button type="button" className="btn  btn-success text-white" onClick={handleAddPacking}>
-                      <i className="bx bx-plus font-size-16 align-middle me-1"></i> New
-                    </button> */}
-                    {/* <button type="button" className="btn  btn-info text-white">
-                      <i className="bx bx-cog font-size-16 align-middle me-1"></i> Generate Invoice
-                    </button> */}
-                    <button type="button" onClick={SaveACKData} className="btn  btn-info text-white">
-                      <i className="bx bx-check-circle font-size-16 align-middle me-1"></i> ACK
-                    </button>
+                    <button type="button" className="btn  btn-danger text-white btn-icon" onClick={cancelFilter} title="Cancel"><i className="bx bx-window-close font-size-14 align-middle"></i></button>
+                    <button type="button" className="btn  btn-secondary text-white btn-icon" onClick={ExportAll} title="Export"><i className="bx bx-export font-size-16 align-middle"></i></button>
+                    {/* <button type="button" className="btn  btn-success text-white btn-icon" onClick={handleAddPacking} title="New"><i className="bx bx-plus font-size-16 align-middle"></i></button> */}
+                    {/* <button type="button" className="btn  btn-info text-white btn-icon" title="Generate Invoice"><i className="bx bx-cog font-size-16 align-middle"></i></button> */}
+                    <button type="button" onClick={SaveACKData} className="btn  btn-info text-white btn-icon" title="ACK"><i className="bx bx-check-circle font-size-16 align-middle"></i></button>
 
-                    <button type="button" className="btn btn-primary" onClick={handlePrint}>
-                      <i className="bx bx-printer label-icon font-size-16 align-middle me-2"></i> Print
-                    </button>
+                    <button type="button" className="btn btn-primary btn-icon" onClick={handlePrint} title="Print"><i className="bx bx-printer label-icon font-size-16 align-middle"></i></button>
                   </div>
                 </div>
               </div>
@@ -2286,8 +2273,7 @@ const ManagePacking = () => {
             {uploadtype == "upload" ? "" : "ACK"} Upload File for{" "}
             {selectedRowData?.PackNo}
           </h5>
-          <button
-            type="button"
+          <button type="button"
             className="btn-close"
             onClick={() => setModalOpen(false)}
           ></button>
@@ -2315,15 +2301,13 @@ const ManagePacking = () => {
           )}
         </div>
         <div className="modal-footer">
-          <button
-            type="button"
+          <button type="button"
             className="btn btn-secondary"
             onClick={() => setModalOpen(false)}
           >
             Cancel
           </button>
-          <button
-            type="button"
+          <button type="button"
             className="btn btn-success"
             onClick={handleUpload}
           >
@@ -2347,8 +2331,7 @@ const ManagePacking = () => {
             Barcode for{" "}
             {selectedBarcodeData?.PackNo}
           </h5>
-          <button
-            type="button"
+          <button type="button"
             className="btn-close"
             onClick={() => setBarcodeOpen(false)}
           ></button>
@@ -2459,8 +2442,7 @@ const ManagePacking = () => {
           </div>
         </div>
         <div className="modal-footer">
-          <button
-            type="button"
+          <button type="button"
             className="btn btn-secondary"
             onClick={() => {
               setBarcodeOpen(false);
@@ -2473,8 +2455,7 @@ const ManagePacking = () => {
           >
             Cancel
           </button>
-          <button
-            type="button"
+          <button type="button"
             className="btn btn-success"
 
             onClick={() => opeConfirmationnModal(1)}
@@ -2619,8 +2600,7 @@ const ManagePacking = () => {
             Invoice detail for PDL No.{" : "}
             {selectedPackingRecord?.PackNo}
           </h5>
-          <button
-            type="button"
+          <button type="button"
             className="btn-close"
             onClick={() => {
               setautoInvoiceStatusOpen(false); setselectedPackingRecord(null);
@@ -2638,7 +2618,7 @@ const ManagePacking = () => {
                   <thead>
                     <tr>
                       <th className="text-center">S.No.</th>
-                      <th className="text-center">Customer </th>
+                      <th className="text-center">Client </th>
                       <th className="text-center">DO No.</th>
                       <th className="text-center">ACK Status</th>
                       <th className="text-center">Invoice Status</th>
@@ -2694,11 +2674,8 @@ const ManagePacking = () => {
         </div>
         <div className="modal-footer">
 
-          <button type="button" className="btn  btn-info text-white" disabled={checkedInvoiceItems.length === 0} onClick={generateinvoice}>
-            <i className="bx bx-cog font-size-16 align-middle me-1"></i> Generate Invoice
-          </button>
-          <button
-            type="button"
+          <button type="button" className="btn  btn-info text-white btn-icon" disabled={checkedInvoiceItems.length === 0} onClick={generateinvoice} title="Generate Invoice"><i className="bx bx-cog font-size-16 align-middle"></i></button>
+          <button type="button"
             className="btn btn-danger"
             onClick={() => {
               setautoInvoiceStatusOpen(false);
@@ -2720,8 +2697,7 @@ const ManagePacking = () => {
             Invoice Log for DO No{" : "}
             {selectedrowforinvoice?.dono}
           </h5>
-          <button
-            type="button"
+          <button type="button"
             className="btn-close"
             onClick={() => setInvoiceStatusOpen(false)}
           ></button>
@@ -2734,7 +2710,7 @@ const ManagePacking = () => {
                 <table border="1" cellPadding="8" cellSpacing="0" width="100%">
                   <thead>
                     <tr>
-                      <th className="text-center">Customer </th>
+                      <th className="text-center">Client </th>
                       <th className="text-center">Invoice No.</th>
                       <th className="text-center">Invoice Status</th>
                       <th className="text-center">Invoice Date</th>
@@ -2765,8 +2741,7 @@ const ManagePacking = () => {
           </div>
         </div>
         <div className="modal-footer">
-          <button
-            type="button"
+          <button type="button"
             className="btn btn-secondary"
             onClick={() => setInvoiceStatusOpen(false)}
           >

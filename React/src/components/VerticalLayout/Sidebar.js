@@ -25,23 +25,15 @@ class Sidebar extends Component {
     return (
       <React.Fragment>
         <div className="vertical-menu">
-          <div className="navbar-brand-box">
-            <Link to="/" className="logo logo-dark">
-              <span className="logo-sm">
-                <img src={logo} alt="" style={{ height: '30PX' }}/>
-              </span>
-              <span className="logo-lg">
-                <img src={logoDark} alt="" style={{ height: '69px' }}/>
-              </span>
+          <div className="navbar-brand-box" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '70px' }}>
+            <Link to="/" className="logo logo-dark" style={{ textDecoration: 'none' }}>
+              <span className="logo-sm" style={{ fontSize: "18px", fontWeight: "800", color: "#4a3b32", fontFamily: "'Inter', sans-serif" }}>C</span>
+              <span className="logo-lg" style={{ fontSize: "22px", fontWeight: "800", color: "#4a3b32", fontFamily: "'Inter', sans-serif", letterSpacing: "1px" }}>Core<span style={{ color: "#c99a5c" }}>ERP</span></span>
             </Link>
 
-            <Link to="/" className="logo logo-light">
-              <span className="logo-sm">
-                <img src={logoLightSvg} alt="" style={{ height: '30PX' }}/>
-              </span>
-              <span className="logo-lg">
-                <img src={logoLightPng} alt="" style={{ height: '69px' }}/>
-              </span>
+            <Link to="/" className="logo logo-light" style={{ textDecoration: 'none' }}>
+              <span className="logo-sm" style={{ fontSize: "18px", fontWeight: "800", color: "#ffffff", fontFamily: "'Inter', sans-serif" }}>C</span>
+              <span className="logo-lg" style={{ fontSize: "22px", fontWeight: "800", color: "#ffffff", fontFamily: "'Inter', sans-serif", letterSpacing: "1px" }}>Core<span style={{ color: "#c99a5c" }}>ERP</span></span>
             </Link>
           </div>
           <div data-simplebar className="h-100">

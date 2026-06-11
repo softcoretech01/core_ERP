@@ -25,7 +25,7 @@ class UiDropdown extends Component {
 
   render() {
     //meta title
-    document.title = "Dropdowns | BTG Gas & Dashboard Template";
+    document.title = "Dropdowns | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

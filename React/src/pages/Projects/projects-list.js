@@ -121,7 +121,7 @@ class ProjectsList extends Component {
   render() {
 
      //meta title
-     document.title = "Project List | BTG Gas & Dashboard Template";
+     document.title = "Project List | BTG Gas & Overview Template";
 
     const { projects } = this.props;
     const { isEdit, deleteModal } = this.state;
@@ -366,7 +366,7 @@ class ProjectsList extends Component {
                                   </div>
                                   <div className="mb-3">
                                     <Label className="form-label">
-                                      Description
+                                      Details
                                     </Label>
                                     <Field
                                       name="description"
@@ -454,8 +454,7 @@ class ProjectsList extends Component {
                               <Row>
                                 <Col>
                                   <div className="text-end">
-                                    <button
-                                      type="submit"
+                                    <button type="submit"
                                       className="btn btn-success save-user"
                                     >
                                       Save

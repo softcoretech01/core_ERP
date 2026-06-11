@@ -78,7 +78,7 @@ class DragDropTables extends Component {
     };
 
     //meta title
-    document.title = "Drag & Drop Tables | BTG Gas & Dashboard Template";
+    document.title = "Drag & Drop Tables | BTG Gas & Overview Template";
 
     return (
       <React.Fragment>

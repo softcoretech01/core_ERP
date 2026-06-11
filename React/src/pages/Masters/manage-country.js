@@ -179,10 +179,9 @@ const ManageCountry = () => {
         return (
             <div className="row align-items-center g-3 clear-spa">
                 <div className="col-12 col-lg-3">
-                    <Button className="btn btn-danger btn-label" onClick={clearFilter} outlined >
-                        <i className="mdi mdi-filter-off label-icon" />
-                        Clear
-                    </Button>
+                    <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
                 </div>
                 <div className="col-12 col-lg-3">
                     <input className="form-control" type="text" value={globalFilterValue} onChange={onGlobalFilterChange} placeholder="Keyword Search" />
@@ -355,10 +354,10 @@ const ManageCountry = () => {
                                     </div>
                                 </div>
                                 <div className="col-12 col-lg-4 text-end button-items">
-                                    <button type="button" className="btn btn-info" onClick={handleSearch} > <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search</button>
-                                    <button type="button" className="btn btn-danger" onClick={handleSearchCancel}><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel</button>
+                                    <button type="button" className="btn btn-info btn-icon" onClick={handleSearch}  title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                                    <button type="button" className="btn btn-danger btn-icon" onClick={handleSearchCancel} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
 
-                                    <button type="button" className="btn btn-success" onClick={handleNew}><i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>New</button>
+                                    <button type="button" className="btn btn-success btn-icon" onClick={handleNew} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                                 </div>
                             </div>
                         </Card>
@@ -426,9 +425,7 @@ const ManageCountry = () => {
                                                                 <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i>
                                                                 {selectedRow?.CountryId && selectedRow.CountryId > 0 ? "Update" : "Save"}
                                                             </Button>
-                                                            <Button type="button" className="btn btn-danger" onClick={toggleModal}>
-                                                                <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel
-                                                            </Button>
+                                                            <button type="button"  className="btn btn-danger btn-icon" onClick={toggleModal} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                                                         </div>
                                                     </div>
                                                 </Form>

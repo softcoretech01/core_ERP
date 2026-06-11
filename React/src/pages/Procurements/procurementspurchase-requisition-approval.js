@@ -899,11 +899,11 @@ const PurchaseRequisitionApproval = ({ selectedType, setSelectedType }) => {
         <th>Date</th>
         <th>Name</th>
         <th>Department</th>
-        <th>Amount</th>
+        <th>Value</th>
         <th>Currency</th>
         <th>GM</th>
         <th>Director</th>
-        <th>Remarks</th>
+        <th>Notes</th>
       </tr>`;
 
     const tableRows = data
@@ -1184,20 +1184,11 @@ const PurchaseRequisitionApproval = ({ selectedType, setSelectedType }) => {
 
                 <div className="text-end button-items">
                   <label style={{ color: "red" }}>Please click Save button to approve the selected rows</label>
-                  <button type="button" className="btn btn-primary" onClick={handleSave}>
+                  <button type="button" className="btn btn-primary btn-icon" onClick={handleSave} title="Save"><i className="bx bx-check-circle label-icon font-size-16 align-middle"></i></button>
+                  <button type="button" className="btn btn-danger btn-icon" onClick={cleardata} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                  <button type="button" className="btn btn-secondary btn-icon" onClick={exportToExcel} title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
 
-                    <i className="bx bx-check-circle label-icon font-size-16 align-middle me-2"></i> Save
-                  </button>
-                  <button type="button" className="btn btn-danger" onClick={cleardata}>
-                    <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i> Cancel
-                  </button>
-                  <button type="button" className="btn btn-secondary" onClick={exportToExcel}>
-                    <i className="bx bx-export label-icon font-size-16 align-middle me-2" ></i> Export
-                  </button>
-
-                  {/* <button className="btn btn-primary" >
-                    <i className="bx bx-printer label-icon font-size-16 align-middle me-2"></i> Print
-                  </button> */}
+                  {/* <button className="btn btn-primary btn-icon"  title="Print"><i className="bx bx-printer label-icon font-size-16 align-middle"></i></button> */}
 
                 </div>
               </Col>
@@ -1270,7 +1261,7 @@ const PurchaseRequisitionApproval = ({ selectedType, setSelectedType }) => {
         </div>
       </Dialog>
       <Dialog
-        header="Remarks"
+        header="Notes"
         visible={showModal}
         onHide={() => setShowModal(false)}
         style={{ width: '50vw', maxWidth: '600px' }}
@@ -1370,7 +1361,7 @@ const PurchaseRequisitionApproval = ({ selectedType, setSelectedType }) => {
 
 
       <Dialog
-        header="Remarks"
+        header="Notes"
         visible={showModalPPP}
         onHide={() => setShowModalPPP(false)}
         style={{ width: '50vw', maxWidth: '600px' }}
@@ -1483,7 +1474,7 @@ const PurchaseRequisitionApproval = ({ selectedType, setSelectedType }) => {
             <Column field="SupplierName" header="Supplier" />
             <Column
               field="NetAmount"
-              header="Total Amount"
+              header="Total Value"
               body={(rowData) =>
                 rowData.NetAmount?.toLocaleString('en-US', {
                   style: 'decimal',
@@ -1521,7 +1512,7 @@ const PurchaseRequisitionApproval = ({ selectedType, setSelectedType }) => {
                 />
               )}
             />
-            <Column header="Remarks" body={(rowData) => rowData.comment} />
+            <Column header="Notes" body={(rowData) => rowData.comment} />
           </DataTable>
         </ModalBody>
         <ModalFooter>
@@ -1640,9 +1631,7 @@ const PurchaseRequisitionApproval = ({ selectedType, setSelectedType }) => {
           />
         </ModalBody>
         <ModalFooter>
-          <Button color="primary" onClick={handleGMSendReply}>
-            <i className="bx bx-send me-1"></i> Send Reply
-          </Button>
+          <button type="button" color="primary" onClick={handleGMSendReply} title="Send Reply" className="btn-icon"><i className="bx bx-send"></i></button>
           <Button color="secondary" onClick={toggleRemarkModal}>Close</Button>
         </ModalFooter>
       </Modal>
@@ -1664,8 +1653,7 @@ const PurchaseRequisitionApproval = ({ selectedType, setSelectedType }) => {
                   ["HOD", selectedDetail.header?.HOD_Name],
                   ["Trans Currency ", selectedDetail.header?.transactioncurrency],
                   ["Attachment ", selectedDetail.header?.AttachmentName ? (
-                    <button
-                      type="button"
+                    <button type="button"
                       className="btn d-flex align-items-center justify-content-between"
                       onClick={handleDownloadFile}
                       key="attachment"
@@ -1712,8 +1700,8 @@ const PurchaseRequisitionApproval = ({ selectedType, setSelectedType }) => {
               <DataTable value={selectedDetail.details}>
                 <Column headerStyle={{ textAlign: 'center' }} header="#" body={(_, { rowIndex }) => rowIndex + 1} />
                 <Column headerStyle={{ textAlign: 'center' }} field="claimtype" header="Claim Type" />
-                <Column headerStyle={{ textAlign: 'center' }} field="PaymentDescription" header="Claim & Payment Description" />
-                <Column style={{ textAlign: "right" }} field="TotalAmount" header="Amount"
+                <Column headerStyle={{ textAlign: 'center' }} field="PaymentDescription" header="Claim & Payment Details" />
+                <Column style={{ textAlign: "right" }} field="TotalAmount" header="Value"
                   body={(rowData) =>
                     rowData.TotalAmount?.toLocaleString('en-US', {
                       style: 'decimal',
@@ -1726,7 +1714,7 @@ const PurchaseRequisitionApproval = ({ selectedType, setSelectedType }) => {
 
               <Row className="mt-3">
                 <Col>
-                  <Label>Remarks</Label>
+                  <Label>Notes</Label>
                   <Input type="textarea" rows="2" disabled value={selectedDetail.header?.Remarks} />
                 </Col>
               </Row>
@@ -1940,9 +1928,9 @@ const ApprovalTable = ({
     return (
       <div className="row align-items-center g-3 clear-spa">
         <div className="col-12 col-lg-6">
-          <Button className="btn btn-danger btn-label" onClick={clearFilter} >
-            <i className="mdi mdi-filter-off label-icon" /> Clear
-          </Button>
+          <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
         </div>
         <div className="col-12 col-lg-3 text-end">
           <span className="me-4">
@@ -2078,7 +2066,7 @@ const ApprovalTable = ({
         <Column
           field="NetAmount"
           filter
-          header="Total Amount"
+          header="Total Value"
           body={(rowData) =>
             rowData.NetAmount?.toLocaleString('en-US', {
               style: 'decimal',
@@ -2088,7 +2076,7 @@ const ApprovalTable = ({
           style={{ textAlign: 'right' }}
         />
         <Column header="History" body={(rowData) => (
-          <span onClick={() => handleShowHistoryRemarks(rowData)} title="View Remarks" style={{ cursor: 'pointer' }}>
+          <span onClick={() => handleShowHistoryRemarks(rowData)} title="View Notes" style={{ cursor: 'pointer' }}>
             <i className="mdi mdi-comment-text-outline" style={{ fontSize: '1.5rem', color: '#17a2b8' }}></i>
           </span>
 
@@ -2105,7 +2093,7 @@ const ApprovalTable = ({
               <div className="d-flex gap-2">
                 <Button
                   icon="pi pi-check"
-                  className={`btn-circle p-button-rounded ${gmApproved ? 'p-button-success' : 'p-button-outlined'}`}
+                  className={`btn-circle p-button-rounded ${gmApproved ? 'p-button-success' : 'p-button-'}`}
                   onClick={() => handleClick1('approve', rowData.id)}
 
                   tooltipOptions={{ position: 'top' }}
@@ -2113,7 +2101,7 @@ const ApprovalTable = ({
                 />
                 <Button
                   icon="pi pi-comment"
-                  className={`btn-circle p-button-rounded ${action1[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-outlined'}`}
+                  className={`btn-circle p-button-rounded ${action1[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-'}`}
                   onClick={() => {
                     console.log("[GM Discussion Click] Clicked on discuss button for rowData:", rowData);
                     // handleClick1('discuss', rowData.id); // Don't set state immediately
@@ -2147,7 +2135,7 @@ const ApprovalTable = ({
                   <div className="d-flex gap-2 justify-content-center">
                     <Button
                       icon="pi pi-comment"
-                      className={`btn-circle p-button-rounded ${isDiscussed ? 'p-button-warning' : 'p-button-outlined'}`}
+                      className={`btn-circle p-button-rounded ${isDiscussed ? 'p-button-warning' : 'p-button-'}`}
                       onClick={() => {
                         console.log("[GM View Director Discussion Click] Clicked for rowData:", rowData);
                         handleDirectorDiscuss(rowData);
@@ -2165,7 +2153,7 @@ const ApprovalTable = ({
                   <div className="d-flex gap-2">
                     <Button
                       icon="pi pi-check"
-                      className={`btn-circle p-button-rounded ${action2[rowData.id] === 'approve' ? 'p-button-success' : 'p-button-outlined'
+                      className={`btn-circle p-button-rounded ${action2[rowData.id] === 'approve' ? 'p-button-success' : 'p-button-'
                         }`}
                       onClick={() => handleClick2('approve', rowData.id)}
                       tooltip="Approve"
@@ -2174,7 +2162,7 @@ const ApprovalTable = ({
                     />
                     <Button
                       icon="pi pi-comment"
-                      className={`btn-circle p-button-rounded ${action2[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-outlined'
+                      className={`btn-circle p-button-rounded ${action2[rowData.id] === 'discuss' ? 'p-button-warning' : 'p-button-'
                         }`}
                       onClick={() => {
                         console.log("[Director Discussion Click] Clicked on discuss button for rowData:", rowData);
@@ -2295,7 +2283,7 @@ const ApprovalTable = ({
                 />
                 <Column field="taxname" header="Tax" />
                 <Column field="TaxPerc" header="Tax %" />
-                <Column field="TaxValue" header="Tax Amount"
+                <Column field="TaxValue" header="Tax Value"
                   body={(rowData) =>
                     rowData.TaxValue?.toLocaleString('en-US', {
                       style: 'decimal',
@@ -2305,7 +2293,7 @@ const ApprovalTable = ({
                   footer={selectedDetail.Header?.HeaderTaxValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 />
                 <Column field="vatPerc" header="VAT %" />
-                <Column field="vatValue" header="VAT Amount"
+                <Column field="vatValue" header="VAT Value"
                   body={(rowData) =>
                     rowData.vatValue?.toLocaleString('en-US', {
                       style: 'decimal',
@@ -2314,7 +2302,7 @@ const ApprovalTable = ({
                   }
                   footer={selectedDetail.Header?.HeaderVatValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 />
-                <Column field="NetTotal" header="Total Amount" bodyStyle={{ color: "#ff5a00" }}
+                <Column field="NetTotal" header="Total Value" bodyStyle={{ color: "#ff5a00" }}
                   body={(rowData) =>
                     rowData.NetTotal?.toLocaleString('en-US', {
                       style: 'decimal',
@@ -2327,7 +2315,7 @@ const ApprovalTable = ({
 
               <Row className="mt-3">
                 <Col>
-                  <Label>PM Remarks</Label>
+                  <Label>PM Notes</Label>
                   <Card className="p-2 bg-light border">
                     <div style={{ whiteSpace: "pre-wrap" }}>
                       {selectedDetail.Header?.Memoremarks || "No pm remarks"}
@@ -2338,7 +2326,7 @@ const ApprovalTable = ({
 
               <Row className="mt-3">
                 <Col>
-                  <Label>Remarks</Label>
+                  <Label>Notes</Label>
                   <Card className="p-2 bg-light border">
                     <div style={{ whiteSpace: "pre-wrap" }}>
                       {selectedDetail.Header?.Remarks || "No remarks"}
@@ -2367,7 +2355,7 @@ const ApprovalTable = ({
 
       {/* History Remarks Dialog */}
       <Dialog
-        header="Remarks"
+        header="Notes"
         visible={historyRemarksVisible}
         onHide={() => setHistoryRemarksVisible(false)}
         style={{ width: '30vw', maxWidth: '400px' }}

@@ -46,7 +46,7 @@ class CryptoWallet extends Component {
   render() {
 
     //meta title
-    document.title = "Wallet | BTG Gas & Dashboard Template";
+    document.title = "Wallet | BTG Gas & Overview Template";
 
     const {
       wallet,

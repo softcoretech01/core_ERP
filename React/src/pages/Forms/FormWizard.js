@@ -60,7 +60,7 @@ class FormWizard extends Component {
 
   render() {
     //meta title
-    document.title = "Form Wizard | BTG Gas & Dashboard Template";
+    document.title = "Form Wizard | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="page-content">

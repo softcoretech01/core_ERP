@@ -75,7 +75,7 @@ const EditOpeningAllocation = () => {
                 finalName: openingData.finalName || "",
             });
         }
-        document.title = "Opening Allocation | BTG Gas & Dashboard Template";
+        document.title = "Opening Allocation | BTG Gas & Overview Template";
     }, [location]);
 
     const generateShelfNumber = (floor, position, rack, height) => {
@@ -238,27 +238,21 @@ const EditOpeningAllocation = () => {
                                     <div className="d-flex justify-content-between align-items-center mb-4">
                                         <CardTitle className="mb-0 h4">Opening Allocation Form</CardTitle>
                                         <div className="d-flex gap-2">
-                                            <Button
+                                            <button type="button"
                                                 color="primary"
                                                 onClick={handleSave}
                                                 disabled={loading}
-                                            >
-                                                <i className="bx bx-comment-check label-icon font-size-16 align-middle me-2"></i>Save
-                                            </Button>
-                                            <Button
+                                             title="Save" className="btn-icon"><i className="bx bx-comment-check label-icon font-size-16 align-middle"></i></button>
+                                            <button type="button"
                                                 color="success"
                                                 onClick={handlePost}
                                                 disabled={loading}
-                                            >
-                                                <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i>Post
-                                            </Button>
-                                            <Button
+                                             title="Post" className="btn-icon"><i className="bx bxs-save label-icon font-size-16 align-middle"></i></button>
+                                            <button type="button"
                                                 color="danger"
                                                 onClick={handleCancel}
                                                 disabled={loading}
-                                            >
-                                                <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Close
-                                            </Button>
+                                             title="Close" className="btn-icon"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                                         </div>
                                     </div>
 
@@ -439,7 +433,7 @@ const EditOpeningAllocation = () => {
                                                 <Col lg="4">
                                                     <FormGroup className="mb-0">
                                                         <Label htmlFor="description" className="form-label">
-                                                            Description
+                                                            Details
                                                         </Label>
                                                         <Input
                                                             type="textarea"
@@ -491,14 +485,12 @@ const EditOpeningAllocation = () => {
                                                                 placeholder="Auto-generated"
                                                                 style={{ height: "38px", fontSize: "0.95rem", flex: "0.6" }}
                                                             />
-                                                            <Button
+                                                            <button type="button"
                                                                 color="info"
                                                                 onClick={generateBarcode}
                                                                 style={{ whiteSpace: "nowrap", padding: "0.4rem 1rem", fontSize: "0.9rem", minWidth: "120px" }}
                                                                 title="Generate Barcode"
-                                                            >
-                                                                <i className="bx bx-barcode me-2"></i>Generate
-                                                            </Button>
+                                                             className="btn-icon"><i className="bx bx-barcode"></i></button>
                                                         </div>
                                                     </FormGroup>
                                                 </Col>

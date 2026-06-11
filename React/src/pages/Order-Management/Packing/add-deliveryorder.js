@@ -117,7 +117,7 @@ const AddDeliveryorder = () => {
                                         <Row>
                                             <Col md="4">
                                                 <FormGroup>
-                                                    <Label>Customer</Label>
+                                                    <Label>Client</Label>
                                                     <Input type="text" value={item.label} disabled />
                                                 </FormGroup>
                                             </Col>
@@ -151,8 +151,7 @@ const AddDeliveryorder = () => {
                                         <div className="accordion accordion-flush" id="accordionFlushExample"> 
                                             <div className="accordion-item">
                                                 <h2 className="accordion-header" id="headingFlushOne" style={{backgroundColor:"#cee3f8"}}>
-                                                    <button
-                                                        className={`accordion-button fw-medium ${!activeAccord.col1 ? "collapsed" : ""}`}
+                                                    <button className={`accordion-button fw-medium ${!activeAccord.col1 ? "collapsed" : ""}`}
                                                         type="button"
                                                         onClick={() =>showAccord("col1")}
                                                         style={{ cursor: "pointer" }}
@@ -200,7 +199,7 @@ const AddDeliveryorder = () => {
                                                                                                 <div className="col-12 col-lg-8 col-md-8 col-sm-8 text-left">CYL</div> 
                                                                                             </div>
                                                                                             <div className="d-flex align-items-center gap-2">
-                                                                                                <div className="col-12 col-lg-4 col-md-4 col-sm-4 text-left"><strong>Description:</strong></div> 
+                                                                                                <div className="col-12 col-lg-4 col-md-4 col-sm-4 text-left"><strong>Details:</strong></div> 
                                                                                                 <div className="col-12 col-lg-8 col-md-8 col-sm-8 text-left">{item.description}</div> 
                                                                                             </div> 
                                                                                         </div>
@@ -261,8 +260,7 @@ const AddDeliveryorder = () => {
                                             </div>
                                             <div className="accordion-item">
                                                 <h2 className="accordion-header" id="headingFlushTwo" style={{backgroundColor:"#f6f6f9"}}>
-                                                    <button
-                                                        className={`accordion-button fw-medium ${!activeAccord.col2 ? "collapsed" : ""}`}
+                                                    <button className={`accordion-button fw-medium ${!activeAccord.col2 ? "collapsed" : ""}`}
                                                         type="button"
                                                         onClick={() =>showAccord("col2")}
                                                         style={{ cursor: "pointer" }}
@@ -324,8 +322,7 @@ const AddDeliveryorder = () => {
                                             </div>
                                             <div className="accordion-item">
                                                 <h2 className="accordion-header" id="headingFlushthree" style={{backgroundColor:"#cee3f8"}}>
-                                                    <button
-                                                        className={`accordion-button fw-medium ${!activeAccord.col3 ? "collapsed" : ""}`}
+                                                    <button className={`accordion-button fw-medium ${!activeAccord.col3 ? "collapsed" : ""}`}
                                                         type="button"
                                                         onClick={() =>showAccord("col3")}
                                                         style={{ cursor: "pointer" }}

@@ -606,18 +606,10 @@ const BankBook = () => {
 
                     <Col lg="5" className="text-end">
                         <div className="d-flex justify-content-end gap-2">
-                            <button type="button" className="btn btn-info" onClick={fetchBankBook}>
-                                <i className="bx bx-search-alt font-size-16 align-middle me-2"></i> Search
-                            </button>
-                            <button type="button" className="btn btn-danger" onClick={handleCancelFilters}>
-                                <i className="bx bx-window-close font-size-14 align-middle me-2"></i> Cancel
-                            </button>
-                            <button type="button" className="btn btn-primary" onClick={handlePrint}>
-                                <i className="bx bx-printer font-size-16 align-middle me-2"></i> Print
-                            </button>
-                            <button type="button" className="btn btn-secondary" onClick={exportToExcel}>
-                                <i className="bx bx-export font-size-16 align-middle me-2"></i> Export
-                            </button>
+                            <button type="button" className="btn btn-info btn-icon" onClick={fetchBankBook} title="Search"><i className="bx bx-search-alt font-size-16 align-middle"></i></button>
+                            <button type="button" className="btn btn-danger btn-icon" onClick={handleCancelFilters} title="Cancel"><i className="bx bx-window-close font-size-14 align-middle"></i></button>
+                            <button type="button" className="btn btn-primary btn-icon" onClick={handlePrint} title="Print"><i className="bx bx-printer font-size-16 align-middle"></i></button>
+                            <button type="button" className="btn btn-secondary btn-icon" onClick={exportToExcel} title="Export"><i className="bx bx-export font-size-16 align-middle"></i></button>
                         </div>
                     </Col>
                 </Row>
@@ -732,8 +724,7 @@ const BankBook = () => {
                                         return (
                                             <div className="d-flex align-items-center gap-1">
                                                 {!isDisabled && (
-                                                    <button
-                                                        type="button"
+                                                    <button type="button"
                                                         className={`btn btn-sm p-0 px-1 ${isDivide ? 'btn-warning' : 'btn-light border'}`}
                                                         style={{ fontSize: '11px', height: '24px', minWidth: '22px', fontWeight: 'bold' }}
                                                         onClick={() => toggleRateDirection(rowData.rowKey, rowData.rateDirection)}
@@ -1010,7 +1001,7 @@ const BankBook = () => {
 
                                                 <Column
                                                     field="Amount"
-                                                    header="Amount"
+                                                    header="Value"
                                                     body={(r) => Math.abs(r.Amount || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}
                                                     className="text-end"
                                                 />
@@ -1056,7 +1047,7 @@ const BankBook = () => {
                                             {claimDetailData.IsClaim ? (
                                                 <>
                                                     <div className="metadata-grid">
-                                                        <div className="metadata-item"><span className="metadata-label">Category Type</span><span className="metadata-value">: {claimDetailData.CategoryType}</span></div>
+                                                        <div className="metadata-item"><span className="metadata-label">Group Type</span><span className="metadata-value">: {claimDetailData.CategoryType}</span></div>
                                                         <div className="metadata-item"><span className="metadata-label">Application Date</span><span className="metadata-value">: {claimDetailData.Date ? formatPrintDate(claimDetailData.Date) : "-"}</span></div>
                                                         <div className="metadata-item"><span className="metadata-label">Claim Number</span><span className="metadata-value">: {claimDetailData.ApplicationNo}</span></div>
 
@@ -1069,7 +1060,7 @@ const BankBook = () => {
                                                         <div className="metadata-item"><span className="metadata-label">Supplier</span><span className="metadata-value">: {claimDetailData.Supplier}</span></div>
 
                                                         <div className="metadata-item"><span className="metadata-label">Cost Center</span><span className="metadata-value">: {claimDetailData.CostCenter}</span></div>
-                                                        <div className="metadata-item"><span className="metadata-label">Claim Amount in TC</span><span className="metadata-value">: {claimDetailData.ClaimAmtInTC?.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span></div>
+                                                        <div className="metadata-item"><span className="metadata-label">Claim Value in TC</span><span className="metadata-value">: {claimDetailData.ClaimAmtInTC?.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span></div>
                                                         <div className="metadata-item"></div>
                                                     </div>
 
@@ -1081,8 +1072,8 @@ const BankBook = () => {
                                                     >
                                                         <Column header="#" body={(rowData, options) => options.rowIndex + 1} style={{ width: '50px' }} />
                                                         <Column field="claimtype" header="Claim Type" />
-                                                        <Column field="Purpose" header="Claim & Payment Description" body={(r) => r.Purpose || r.ClaimAndPaymentDesc || "-"} />
-                                                        <Column field="Amount" header="Amount" className="text-end" body={(r) => r.Amount?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
+                                                        <Column field="Purpose" header="Claim & Payment Details" body={(r) => r.Purpose || r.ClaimAndPaymentDesc || "-"} />
+                                                        <Column field="Amount" header="Value" className="text-end" body={(r) => r.Amount?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
                                                         <Column field="ExpenseDate" header="Expense Date" body={(r) => r.ExpenseDate ? formatPrintDate(r.ExpenseDate) : "-"} />
                                                         <Column field="Purpose" header="Purpose" />
                                                     </DataTable>
@@ -1108,7 +1099,7 @@ const BankBook = () => {
                                                                 </tr>
                                                             )}
                                                             <tr>
-                                                                <th>Amount</th>
+                                                                <th>Value</th>
                                                                 <td className="fw-bold fs-6">
                                                                     {claimDetailData.Currency || 'IDR'} {parseFloat(claimDetailData.TotalAmount || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}
                                                                 </td>
@@ -1151,7 +1142,7 @@ const BankBook = () => {
                                                                 )} />
                                                                 <Column field="invoice_date" header="Date" />
                                                                 <Column
-                                                                    header="Invoice Amount"
+                                                                    header="Invoice Value"
                                                                     className="text-end"
                                                                     body={(r) => parseFloat(r.total_amount || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}
                                                                 />
@@ -1198,7 +1189,7 @@ const BankBook = () => {
                             <div className="mb-4">
                                 <Row className="mb-2">
                                     <Col md={6} className="d-flex">
-                                        <span className="fw-bold me-2" style={{ minWidth: '120px' }}>Customer</span>
+                                        <span className="fw-bold me-2" style={{ minWidth: '120px' }}>Client</span>
                                         <span>: {invoiceDetails.CustomerName}</span>
                                     </Col>
                                     <Col md={6} className="d-flex">
@@ -1208,7 +1199,7 @@ const BankBook = () => {
                                 </Row>
                                 <Row className="mb-2">
                                     <Col md={6} className="d-flex">
-                                        <span className="fw-bold me-2" style={{ minWidth: '120px' }}>Total Amount</span>
+                                        <span className="fw-bold me-2" style={{ minWidth: '120px' }}>Total Value</span>
                                         <span>: {invoiceDetails.TotalAmount?.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>
                                     </Col>
                                     <Col md={6} className="d-flex">
@@ -1224,7 +1215,7 @@ const BankBook = () => {
                                 responsiveLayout="scroll"
                             >
 
-                                <Column field="GasName" header="Description" body={(r) => r.GasName || r.ItemName || "Item"} />
+                                <Column field="GasName" header="Details" body={(r) => r.GasName || r.ItemName || "Item"} />
                                 <Column field="PickedQty" header="Qty" className="text-end" />
                                 <Column field="UnitPrice" header="Unit Price" className="text-end" body={(r) => r.UnitPrice?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
                                 <Column field="TotalPrice" header="Total" className="text-end" body={(r) => r.TotalPrice?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />

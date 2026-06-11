@@ -92,17 +92,13 @@ const TrialBalanceDetailed = () => {
     return (
         <div className="page-content">
             <Container fluid>
-                <Breadcrumbs title="Reports" breadcrumbItem="Trial Balance (Detailed)" />
+                <Breadcrumbs title="Analytics" breadcrumbItem="Trial Balance (Detailed)" />
 
                 <Row>
                     <Col lg="12">
                         <div className="d-flex justify-content-end mb-3 button-items">
-                            <Button color="success" disabled={!balanced || !hasData}>
-                                <i className="bx bxs-save me-2"></i> Save Trial Balance
-                            </Button>
-                            <Button color="success" disabled={!balanced || !hasData}>
-                                <i className="bx bxs-check-shield me-2"></i> Post Trial Balance
-                            </Button>
+                            <button type="button" color="success" disabled={!balanced || !hasData} title="Save Trial Balance" className="btn-icon"><i className="bx bxs-save"></i></button>
+                            <button type="button" color="success" disabled={!balanced || !hasData} title="Post Trial Balance" className="btn-icon"><i className="bx bxs-check-shield"></i></button>
                             <Button color="secondary" onClick={() => window.history.back()}>
                                 <i className="bx bx-window-close me-2 border-danger" /> Cancel
                             </Button>

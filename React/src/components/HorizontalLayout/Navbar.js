@@ -340,10 +340,10 @@ class Navbar extends Component {
                             {this.props.t("Orders")}
                           </Link>
                           <Link
-                            to="/ecommerce-customers"
+                            to="/ecommerce-clients"
                             className="dropdown-item"
                           >
-                            {this.props.t("Customers")}
+                            {this.props.t("Clients")}
                           </Link>
                           <Link to="/ecommerce-cart" className="dropdown-item">
                             {this.props.t("Cart")}

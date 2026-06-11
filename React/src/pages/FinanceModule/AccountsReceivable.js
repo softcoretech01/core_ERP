@@ -557,8 +557,7 @@ const paymentBodyTemplate = (rowData) => (
 
   const actionBodyTemplate = (rowData) => (
     <div className="d-flex gap-2 align-items-center">
-        <button
-            type="button"
+        <button type="button"
             className="btn btn-success btn-sm text-white shadow-none"
             onClick={openReceipt}
             style={{ 
@@ -571,8 +570,7 @@ const paymentBodyTemplate = (rowData) => (
         </button>
 
         {rowData.receipt_id > 0 && rowData.flag === 0 && (
-            <button 
-                type="button"
+            <button type="button"
                 className="btn btn-primary btn-sm text-white shadow-none"
                 onClick={() => handleEditReceipt(rowData)}
                 title="Edit Receipt"
@@ -600,7 +598,7 @@ const paymentBodyTemplate = (rowData) => (
       <div className="col-12 col-lg-12 mt-1">
           <div className="d-flex align-items-center gap-2">
               <div className="col-12 col-lg-4 col-md-4 col-sm-4 text-center">
-                  <label htmlFor="Search_Type" className="form-label mb-0">Customer</label></div>
+                  <label htmlFor="Search_Type" className="form-label mb-0">Client</label></div>
               <div className="col-12 col-lg-8 col-md-8 col-sm-8">
 
     <Select
@@ -611,7 +609,7 @@ const paymentBodyTemplate = (rowData) => (
         if (!option) return;
         getinvoice(option.value);
       }}
-      placeholder="Select Customer"
+      placeholder="Select Client"
       value={selectedCustomer}
     />
         </div>
@@ -622,8 +620,7 @@ const paymentBodyTemplate = (rowData) => (
 
   <Col md="6" lg="8" className="text-end">
   <div className={`col-12  col-lg-12 d-flex justify-content-end flex-wrap gap-2`} >
-<button
-    type="button"
+<button type="button"
     className="btn btn-danger"
     onClick={() => {
         setSelectedCustomer(null);
@@ -635,8 +632,7 @@ const paymentBodyTemplate = (rowData) => (
     <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>{" "}
     Cancel
 </button>
-<button
-    type="button"
+<button type="button"
     className="btn btn-secondary"
     onClick={() => exportToCSV()}
 >
@@ -678,9 +674,9 @@ const paymentBodyTemplate = (rowData) => (
                     <Column header="S.No." body={(_, { rowIndex }) => rowIndex + 1} />
                     <Column field="invoiceNo" header="Ref No." sortable />
                     <Column field="invDate" header="Ref Date" body={d => d.invDate ? new Intl.DateTimeFormat("en-GB").format(d.invDate) : ""} sortable />
-                    <Column field="customerName" header="Customer Name" sortable />
+                    <Column field="customerName" header="Client Name" sortable />
                     <Column field="CurrencyCode" header="Currency" sortable />
-                    <Column field="invAmount" header="Invoice Amount" sortable
+                    <Column field="invAmount" header="Invoice Value" sortable
                       body={(rowData) =>
                         rowData.invAmount?.toLocaleString('en-US', {
                             style: 'decimal',
@@ -688,7 +684,7 @@ const paymentBodyTemplate = (rowData) => (
                         })
                     }
                     />
-                      <Column field="invoice_amt_idr" header="Invoice Amount (IDR)" sortable
+                      <Column field="invoice_amt_idr" header="Invoice Value (IDR)" sortable
                       body={(rowData) =>
                         rowData.invoice_amt_idr?.toLocaleString('en-US', {
                             style: 'decimal',
@@ -696,7 +692,7 @@ const paymentBodyTemplate = (rowData) => (
                         })
                     }
                     />
-                      <Column field="advance_payment" header="Advance Amount" sortable
+                      <Column field="advance_payment" header="Advance Value" sortable
                       body={(rowData) =>
                         rowData.advance_payment?.toLocaleString('en-US', {
                             style: 'decimal',
@@ -712,7 +708,7 @@ const paymentBodyTemplate = (rowData) => (
                         })
                     }
                    />
-                    <Column field="balanceAmount" header="Balance Amount" sortable
+                    <Column field="balanceAmount" header="Balance Value" sortable
                       body={(rowData) =>
                         rowData.balanceAmount?.toLocaleString('en-US', {
                             style: 'decimal',
@@ -901,11 +897,11 @@ const paymentBodyTemplate = (rowData) => (
                         <Col md="12">
                           <Card body className="w-100 border">
                             <FormGroup>
-                              <Label>Cash Amount</Label>
+                              <Label>Cash Value</Label>
                               <Input
                                 type="text"
                                 name="cashAmount"
-                                placeholder="Amount"
+                                placeholder="Value"
                                 value={values.cashAmount  ? formatDisplay(values.cashAmount) : ""}
                                 onChange={(e) => {let value = e.target.value;
                                   value = value.replace(/,/g, "");
@@ -985,11 +981,11 @@ const paymentBodyTemplate = (rowData) => (
                         <Row className="pt-3">
                           <Col md="4">
                             <FormGroup>
-                              <Label className="required-label">Amount</Label>
+                              <Label className="required-label">Value</Label>
                               <Input
                                 type="text"
                                 name="bankAmount"
-                                placeholder="Amount"
+                                placeholder="Value"
                                 value={values.bankAmount ? formatDisplay(values.bankAmount) : ""}
                                 onChange={(e) => {
                                   let value = e.target.value.replace(/,/g, "");
@@ -1097,7 +1093,7 @@ const paymentBodyTemplate = (rowData) => (
                                 ].find((o) => o.value === values.contraAmount) || null
                               }
                               onChange={(option) => setFieldValue("contraAmount", option?.value || "")}
-                              placeholder="Select Credit Amount"
+                              placeholder="Select Credit Value"
                             />
                             {errors.contraAmount && touched.contraAmount && (
                               <div className="text-danger small mt-1">{errors.contraAmount}</div>

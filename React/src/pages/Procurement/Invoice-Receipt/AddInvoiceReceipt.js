@@ -779,8 +779,7 @@ const AddInvoiceReceipt = () => {
 
   const uploadBody = (rowData) => (
 
-    <button type="button" className="btn btn-success ">
-      <i className="fa fa-paperclip label-icon font-size-14 align-middle me-2"></i>Add</button>
+    <button type="button" className="btn btn-success  btn-icon" title="Add"><i className="fa fa-paperclip label-icon font-size-14 align-middle"></i></button>
 
   );
   const handleCancel = () => {
@@ -1427,8 +1426,7 @@ const AddInvoiceReceipt = () => {
                   <div className="row align-items-center g-3 justify-content-end mb-3">
                     <div className="col-md-12 button-items d-flex gap-2 justify-content-end">
 
-                      <button
-                        type="button"
+                      <button type="button"
                         className="btn btn-info"
                         onClick={() => formikRef.current.submitForm()}
                         disabled={isRestrictedUser}
@@ -1436,17 +1434,11 @@ const AddInvoiceReceipt = () => {
                         <i className="bx bx-comment-check label-icon font-size-16 align-middle me-2" ></i>{isEditMode ? "Update" : "Save"}
 
                       </button>
-                      <button type="button" className="btn btn-primary me-2" onClick={handleGenerateSPC} title="Generate Supplier Payment Claim" disabled={isRestrictedUser}>
-                        <i className="bx bxs-file label-icon font-size-16 align-middle me-2"></i>Generate SPC
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-danger"
+                      <button type="button" className="btn btn-primary me-2 btn-icon" onClick={handleGenerateSPC} title="Generate Supplier Payment Claim" disabled={isRestrictedUser}><i className="bx bxs-file label-icon font-size-16 align-middle"></i></button>
+                      <button type="button"
+                        className="btn btn-danger btn-icon"
                         onClick={handleCancel}
-                      >
-                        <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>
-                        Close
-                      </button>
+                       title="Close"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
 
                     </div>
                   </div>
@@ -1486,8 +1478,7 @@ const AddInvoiceReceipt = () => {
 
                     <Col md="2">
                       <FormGroup>
-                        <button
-                          type="button"
+                        <button type="button"
                           className="btn btn-primary"
                           onClick={() => handleSearch(dueFromDate, dueToDate)}
                         >
@@ -1795,8 +1786,7 @@ const AddInvoiceReceipt = () => {
 
                                 {/* Upload Invoice */}
                                 <td>
-                                  <button
-                                    type="button"
+                                  <button type="button"
                                     className="btn btn-success"
                                     onClick={() => handleOpenUpload(index, values)}
                                   >
@@ -1918,7 +1908,7 @@ const AddInvoiceReceipt = () => {
               <DataTable value={selectedDetail.Details}>
                 <Column header="#" body={(_, { rowIndex }) => rowIndex + 1} />
                 <Column field="pono" header="PO No." />
-                <Column field="itemDescription" header="Item Description" />
+                <Column field="itemDescription" header="Item Details" />
                 <Column field="UOM" header="UOM" />
                 <Column field="dono" header="DO No." />
                 <Column field="dodate" header="DO Date" body={(row) => row.dodate?.split("T")[0]} />
@@ -1948,7 +1938,7 @@ const AddInvoiceReceipt = () => {
   //         <Row className="mb-2 align-items-center">
 
   //         <Col md="2">
-  //   <label className="form-label fw-bold">Category</label>
+  //   <label className="form-label fw-bold">Group</label>
   //   <Select
   //     value={{ label: category, value: category }}
   //     onChange={(opt) =>{ setCategory(opt.value);  setInvoices([]);}}
@@ -1956,7 +1946,7 @@ const AddInvoiceReceipt = () => {
   //       { label: "PO", value: "PO" },
   //       { label: "GRN", value: "GRN" }
   //     ]}
-  //     placeholder="Select Category"
+  //     placeholder="Select Group"
   //     menuPortalTarget={document.body}
   //   />
   // </Col>

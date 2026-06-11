@@ -13,7 +13,7 @@ import lightlogo from "../../assets/images/logo-light.png"
 class PagesMaintenance extends Component {
   render() {
     //meta title
-    document.title = "Maintenance | BTG Gas & Dashboard Template";
+    document.title = "Maintenance | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <section className="my-5 pt-sm-5">

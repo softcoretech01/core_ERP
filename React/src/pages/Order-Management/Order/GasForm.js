@@ -190,7 +190,7 @@ const GasForm = ({ soData, gascoderows, setGascoderows, colKey, UOMList, address
                     )}
                     <th className="text-center " style={{ width: "10%" }}>PO No.</th>
                     <th className="text-center">Gas Code</th>
-                    <th className="text-center">Gas Description</th>
+                    <th className="text-center">Gas Details</th>
                     <th className="text-center" style={{ width: "8%" }}>Volume</th>
                     <th className="text-center" style={{ width: "5%" }}>Pressure</th>
                     <th className="text-center required-label" style={{ width: "8%" }}>SO Qty</th>
@@ -366,9 +366,7 @@ const GasForm = ({ soData, gascoderows, setGascoderows, colKey, UOMList, address
                             </div>
                         </ModalBody>
                         <ModalFooter>
-                            <Button type="button" className="btn btn-info" onClick={saveAddressdet}>
-                                <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i>Save
-                            </Button>
+                            <button type="button"  className="btn btn-info btn-icon" onClick={saveAddressdet} title="Save"><i className="bx bxs-save label-icon font-size-16 align-middle"></i></button>
                             <Button type="button" color="secondary" onClick={toggleModal}>
                                 Close
                             </Button>

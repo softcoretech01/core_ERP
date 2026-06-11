@@ -26,7 +26,7 @@ export default class TwostepVerification extends Component {
   render() {
     //meta title
     document.title =
-      "Two Step Verification | BTG Gas & Dashboard Template";
+      "Two Step Verification | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="account-pages my-5 pt-sm-5">
@@ -48,7 +48,7 @@ export default class TwostepVerification extends Component {
                       className="auth-logo-light mx-auto"
                     />
                   </Link>
-                  <p className="mt-3">React Admin & Dashboard Template</p>
+                  <p className="mt-3">React Admin & Overview Template</p>
                 </div>
               </Col>
             </Row>

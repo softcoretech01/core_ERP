@@ -213,7 +213,7 @@ class Calender extends Component {
   render() {
 
     //meta title
-    document.title="Calendar | BTG Gas & Dashboard Template";
+    document.title="Calendar | BTG Gas & Overview Template";
 
     const { events, categories } = this.props;
     const { onAddNewEvent, onUpdateEvent } = this.props;
@@ -236,14 +236,12 @@ class Calender extends Component {
                   <CardBody>
                     <Row>
                       <Col lg={3}>
-                        <Button
+                        <button type="button"
                           color="primary"
-                          className="font-16 btn-block btn btn-primary"
-                          onClick={this.togglecategory}
-                        >
-                          <i className="mdi mdi-plus-circle-outline me-1" />
-                          Create New Event
-                        </Button>
+                          className="font-16 btn-block btn btn-primary btn-icon"
+                          onClick={this.togglecategory} title="Create New Event">
+                                        <i className="mdi mdi-plus-circle-outline"></i>
+                                    </button>
 
                         <div id="external-events" className="mt-3">
                           <p className="text-muted">
@@ -397,7 +395,7 @@ class Calender extends Component {
                                     <Col xs={12}>
                                       <div className="mb-3">
                                         <Label className="form-label">
-                                          Select Category
+                                          Select Group
                                         </Label>
                                         <Field
                                           name="category"
@@ -435,16 +433,14 @@ class Calender extends Component {
                                   <Row>
                                     <Col>
                                       <div className="text-end">
-                                        <button
-                                          type="button"
+                                        <button type="button"
                                           className="btn btn-light me-2"
                                           onClick={this.toggle}
                                         >
                                           Close
                                         </button>
                                         {!!isEdit && (
-                                          <button
-                                            type="button"
+                                          <button type="button"
                                             className="btn btn-danger me-2"
                                             onClick={() =>
                                               this.setState({
@@ -455,8 +451,7 @@ class Calender extends Component {
                                             Delete
                                           </button>
                                         )}
-                                        <button
-                                          type="submit"
+                                        <button type="submit"
                                           className="btn btn-success save-event"
                                         >
                                           Save
@@ -542,7 +537,7 @@ class Calender extends Component {
                                     <Col xs={12}>
                                       <div className="mb-3">
                                         <Label className="form-label">
-                                          Select Category
+                                          Select Group
                                         </Label>
                                         <Field
                                           name="event_category"
@@ -581,15 +576,13 @@ class Calender extends Component {
                                   <Row>
                                     <Col>
                                       <div className="text-end">
-                                        <button
-                                          type="button"
+                                        <button type="button"
                                           className="btn btn-light me-2"
                                           onClick={this.togglecategory}
                                         >
                                           Close
                                         </button>
-                                        <button
-                                          type="submit"
+                                        <button type="submit"
                                           className="btn btn-success save-event"
                                         >
                                           Save

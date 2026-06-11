@@ -139,10 +139,9 @@ const ManageUnits = () => {
         return (
             <div className="row align-items-center g-3 clear-spa">
                 <div className="col-12 col-lg-3">
-                    <Button className="btn btn-danger btn-label" onClick={clearFilter} outlined >
-                        <i className="mdi mdi-filter-off label-icon" />
-                        Clear
-                    </Button>
+                    <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
                 </div>
                 <div className="col-12 col-lg-3">
                     <input className="form-control" type="text" value={globalFilterValue} onChange={onGlobalFilterChange} placeholder="Keyword Search" />
@@ -335,12 +334,10 @@ const ManageUnits = () => {
                                     </div>
                                 </div>
                                 <div className="col-12 col-lg-4 text-end button-items d-flex justify-content-end gap-2">
-                                    <button type="button" className="btn btn-info" onClick={handleSearch}> <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search</button>
-                                    <button type="button" className="btn btn-danger" onClick={handleSearchCancel}><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel</button>
+                                    <button type="button" className="btn btn-info btn-icon" onClick={handleSearch} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                                    <button type="button" className="btn btn-danger btn-icon" onClick={handleSearchCancel} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
 
-                                    <button type="button" className="btn btn-success" onClick={handleNew}>
-                                        <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>New
-                                    </button>
+                                    <button type="button" className="btn btn-success btn-icon" onClick={handleNew} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                                 </div>
                             </div>
                         </Card>
@@ -350,7 +347,7 @@ const ManageUnits = () => {
                             <Card>
                                 <DataTable value={filteredUnits} paginator showGridlines rows={10} loading={loading} dataKey="UOMCode" filters={filters} globalFilterFields={["UOMCode", "UOMDescription"]} header={header} emptyMessage="No unit's found." onFilter={(e) => setFilters(e.filters)} >
                                     <Column field="UOMCode" header="UOM Code" filter filterPlaceholder="Search by UOM Code" />
-                                    <Column field="UOMDescription" header="UOM Description" filter filterPlaceholder="Search by UOM Description" />
+                                    <Column field="UOMDescription" header="UOM Details" filter filterPlaceholder="Search by UOM Details" />
                                     <Column field="IsActive" header="Active" showFilterMatchModes={false} body={actionBodyTemplate2} className="text-center" headerClassName="text-center" style={{ width: '8%' }} />
                                     <Column field="Action" header="Action" body={actionBodyTemplate} className="text-center" style={{ width: '8%' }} />
                                 </DataTable>
@@ -414,7 +411,7 @@ const ManageUnits = () => {
                                                         </Col>
                                                         <Col md="12">
                                                             <FormGroup>
-                                                                <Label className="required-label">UOM Description</Label>
+                                                                <Label className="required-label">UOM Details</Label>
                                                                 <Field name="uomDescription" as="textarea" className={`form-control ${errors.uomDescription && touched.uomDescription ? "is-invalid" : ""}`} />
                                                                 <ErrorMessage name="uomDescription" component="div" className="text-danger" />
                                                             </FormGroup>
@@ -422,9 +419,8 @@ const ManageUnits = () => {
                                                     </Row>
                                                     <div className="row align-items-center g-3 justify-content-end">
                                                         <div className="col-md-12 button-items">
-                                                            <button type="button" className="btn btn-danger fa-pull-right" onClick={toggleModal2}><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel</button>
-                                                            <button type="submit" className="btn btn-info fa-pull-right"><i className="bx bx-comment-check label-icon font-size-16 align-middle me-2"></i>
-                                                                {selectedRow?.UOMId && selectedRow.UOMId > 0 ? "Update" : "Save"}</button>
+                                                            <button type="button" className="btn btn-danger fa-pull-right btn-icon" onClick={toggleModal2} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                                            <button type="submit" className="btn btn-info fa-pull-right btn-icon" title="Save/Update"><i className="bx bx-comment-check label-icon font-size-16 align-middle"></i></button>
                                                         </div>
                                                     </div>
                                                 </Form>

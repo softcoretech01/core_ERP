@@ -92,10 +92,10 @@ class BuySell extends Component {
                     </FormGroup>
 
                     <div>
-                      <Label>Add Amount :</Label>
+                      <Label>Add Value :</Label>
                       <InputGroup className="mb-3">
 
-                        <Label className="input-group-text">Amount</Label>
+                        <Label className="input-group-text">Value</Label>
                         <select
                           defaultValue="1"
                           className="form-select"
@@ -149,9 +149,9 @@ class BuySell extends Component {
                     </FormGroup>
 
                     <div>
-                      <Label>Add Amount :</Label>
+                      <Label>Add Value :</Label>
                       <InputGroup className="mb-3">
-                        <Label className="input-group-text">Amount</Label>
+                        <Label className="input-group-text">Value</Label>
                         <select
                           defaultValue="1"
                           className="form-select"

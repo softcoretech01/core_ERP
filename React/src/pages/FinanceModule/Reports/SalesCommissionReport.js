@@ -228,7 +228,7 @@ const SalesCommissionReport = () => {
     return (
         <div className="page-content">
             <Container fluid>
-                <Breadcrumbs title="Reports" breadcrumbItem="Sales Commission Report" />
+                <Breadcrumbs title="Analytics" breadcrumbItem="Sales Commission Report" />
 
                 <Row>
                     <Col lg="12">
@@ -239,7 +239,7 @@ const SalesCommissionReport = () => {
                                 <Row className="mb-3">
                                     <Col md="4" className="d-flex align-items-center">
                                         <Label className="me-2" style={{ minWidth: "100px" }}>
-                                            Customer:
+                                            Client:
                                         </Label>
                                         <Select
                                             options={customers}
@@ -322,15 +322,9 @@ const SalesCommissionReport = () => {
 
                                     {/* RIGHT SIDE → BUTTONS */}
                                     <Col md="6" className="d-flex justify-content-end">
-                                        <button className="btn btn-info me-2" onClick={handleSearch}>
-                                            <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i>
-                                            Search
-                                        </button>
+                                        <button className="btn btn-info me-2 btn-icon" onClick={handleSearch} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
 
-                                        <button className="btn btn-secondary me-2" onClick={handleCancel}>
-                                            <i className="bx bx-x-circle label-icon font-size-16 align-middle me-2"></i>
-                                            Cancel
-                                        </button>
+                                        <button className="btn btn-secondary me-2 btn-icon" onClick={handleCancel} title="Cancel"><i className="bx bx-x-circle label-icon font-size-16 align-middle"></i></button>
 
 
                                     </Col>
@@ -424,7 +418,7 @@ const SalesCommissionReport = () => {
                                                     {/* HEADER */}
                                                     <Row className="mb-3">
                                                         <Col md="6">
-                                                            <strong>Customer:</strong> {selectedRow.customerName}
+                                                            <strong>Client:</strong> {selectedRow.customerName}
                                                         </Col>
                                                         <Col md="6">
                                                             <strong>Invoice Date:</strong> {formatDate(selectedRow.date)}

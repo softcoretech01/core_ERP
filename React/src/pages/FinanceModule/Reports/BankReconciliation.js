@@ -195,8 +195,8 @@ const BankReconciliation = () => {
             <Button color="danger" onClick={resetFilters} className="me-2">Reset</Button>
            
         
-            <Button color="info" className="me-2" onClick={handlePrint}><i className="bx bx-printer me-1"></i> Print</Button>
-            <Button color="secondary" onClick={exportToExcel}><i className="bx bx-export me-1"></i> Export</Button>
+            <button type="button" color="info" className="me-2 btn-icon" onClick={handlePrint} title="Print"><i className="bx bx-printer"></i></button>
+            <button type="button" color="secondary" onClick={exportToExcel} title="Export" className="btn-icon"><i className="bx bx-export"></i></button>
           </Col>
         </Row>
 
@@ -223,7 +223,7 @@ const BankReconciliation = () => {
                   <Column field="receipt_no" header="Receipt No" sortable filter />
                   <Column field="receipt_date" header="Date" body={(r) => r.receipt_date?.toLocaleDateString() || "-"} sortable />
                   <Column field="invoice_no" header="Invoice No" filter sortable />
-                  <Column field="customer_name" header="Customer" filter sortable />
+                  <Column field="customer_name" header="Client" filter sortable />
                   <Column field="bank_name" header="Bank" sortable />
                   <Column field="deposit_account_number" header="Account No" />
                   <Column field="receipt_applied_amount" header="Applied Amt" body={(r) => r.receipt_applied_amount.toLocaleString()} className="text-end" sortable />
@@ -242,7 +242,7 @@ const BankReconciliation = () => {
                         <th>Receipt No</th>
                         <th>Date</th>
                         <th>Invoice</th>
-                        <th>Customer</th>
+                        <th>Client</th>
                         <th>Bank</th>
                         <th>Account</th>
                         <th>Applied</th>

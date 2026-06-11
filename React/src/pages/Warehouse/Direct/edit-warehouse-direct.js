@@ -65,7 +65,7 @@ const EditWarehouseDirect = () => {
                 description: directData.description || "",
             });
         }
-        document.title = "Direct Allocation | BTG Gas & Dashboard Template";
+        document.title = "Direct Allocation | BTG Gas & Overview Template";
     }, [location]);
 
     const handleInputChange = (e) => {
@@ -190,27 +190,21 @@ const EditWarehouseDirect = () => {
                                     <div className="d-flex justify-content-between align-items-center mb-4">
                                         <CardTitle className="mb-0 h4">Direct Allocation Form</CardTitle>
                                         <div className="d-flex gap-2">
-                                            <Button
+                                            <button type="button"
                                                 color="primary"
                                                 onClick={handleSave}
                                                 disabled={loading}
-                                            >
-                                                <i className="bx bx-comment-check label-icon font-size-16 align-middle me-2"></i>Save
-                                            </Button>
-                                            <Button
+                                             title="Save" className="btn-icon"><i className="bx bx-comment-check label-icon font-size-16 align-middle"></i></button>
+                                            <button type="button"
                                                 color="success"
                                                 onClick={handlePost}
                                                 disabled={loading}
-                                            >
-                                                <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i>Post
-                                            </Button>
-                                            <Button
+                                             title="Post" className="btn-icon"><i className="bx bxs-save label-icon font-size-16 align-middle"></i></button>
+                                            <button type="button"
                                                 color="danger"
                                                 onClick={handleCancel}
                                                 disabled={loading}
-                                            >
-                                                <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Close
-                                            </Button>
+                                             title="Close" className="btn-icon"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                                         </div>
                                     </div>
 
@@ -306,7 +300,7 @@ const EditWarehouseDirect = () => {
                                                 <Col lg="12">
                                                     <FormGroup className="mb-0">
                                                         <Label htmlFor="description" className="form-label">
-                                                            Description
+                                                            Details
                                                         </Label>
                                                         <Input
                                                             type="textarea"

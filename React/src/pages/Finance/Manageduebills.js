@@ -82,8 +82,8 @@ const Manageduebills = () => {
                         <th>PO #</th>
                         <th>Supplier Name</th>
                         <th>Currency</th>
-                        <th>Payable Amount</th>
-                        <th>Already Paid Amount</th>
+                        <th>Payable Value</th>
+                        <th>Already Paid Value</th>
                         <th>Payment Type</th>
                     </tr>
                 </thead>
@@ -124,8 +124,8 @@ const Manageduebills = () => {
                         <th>Invoice #</th>
                         <th>Supplier Name</th>
                         <th>Currency</th>
-                        <th>Payable Amount</th>
-                        <th>Already Paid Amount</th>
+                        <th>Payable Value</th>
+                        <th>Already Paid Value</th>
                         <th>Payment Type</th>
                     </tr>
                 </thead>
@@ -164,8 +164,8 @@ const Manageduebills = () => {
                             <Input type="checkbox" />
                         </th>
                         <th>Applicant Name</th>
-                        <th>Claim Amount</th>
-                        <th>Advance Amount</th>
+                        <th>Claim Value</th>
+                        <th>Advance Value</th>
                         <th>Payment Type</th>
                     </tr>
                 </thead>
@@ -202,7 +202,7 @@ const Manageduebills = () => {
                             <Input type="checkbox" />
                         </th>
                         <th>Applicant Name</th>
-                        <th>Claim Amount</th>
+                        <th>Claim Value</th>
                         <th>Transaction Currency</th>
                         <th>Payment Type</th>
                     </tr>
@@ -239,7 +239,7 @@ const Manageduebills = () => {
                         <CardBody>
                             <Row className="mb-4">
                                 <Col md={4}>
-                                    <Label for="paymentType">Select Payment Category</Label>
+                                    <Label for="paymentType">Select Payment Group</Label>
                                     <Input
                                         type="select"
                                         name="paymentType"
@@ -256,26 +256,11 @@ const Manageduebills = () => {
                                     </Input>
                                 </Col>
                                 <Col className="text-end col-12 col-lg-8 button-items mt-4">
-                                    <button type="button" className="btn btn-info me-2" onClick={searchData}>
-                                        <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i>
-                                        Search
-                                    </button>
-                                    <button type="button" className="btn btn-danger me-2" onClick={cancelFilter}>
-                                        <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>
-                                        Cancel
-                                    </button>
-                                    <button type="button" className="btn btn-secondary me-2" onClick={calldownload}>
-                                        <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i>
-                                        Export
-                                    </button>
-                                    <button type="button" className="btn btn-primary me-2" onClick={handlePrint}>
-                                        <i className="bx bx-printer label-icon font-size-16 align-middle me-2"></i>
-                                        Print
-                                    </button>
-                                    <button type="button" className="btn btn-success" onClick={dAddOrder}>
-                                        <i className="bx  label-icon font-size-16 align-middle me-2"></i>
-                                        Generate Voucher
-                                    </button>
+                                    <button type="button" className="btn btn-info me-2 btn-icon" onClick={searchData} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                                    <button type="button" className="btn btn-danger me-2 btn-icon" onClick={cancelFilter} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                    <button type="button" className="btn btn-secondary me-2 btn-icon" onClick={calldownload} title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
+                                    <button type="button" className="btn btn-primary me-2 btn-icon" onClick={handlePrint} title="Print"><i className="bx bx-printer label-icon font-size-16 align-middle"></i></button>
+                                    <button type="button" className="btn btn-success btn-icon" onClick={dAddOrder} title="Generate Voucher"><i className="bx label-icon font-size-16 align-middle"></i></button>
                                 </Col>
                             </Row>
                             {renderPaymentSection()}

@@ -4,7 +4,7 @@ module.exports = function (app) {
     app.use(
         '/api',
         createProxyMiddleware({
-            target: 'https://btg.sogfusion.com',
+            target: 'https://coreerp.sogfusion.com',
             changeOrigin: true,
         })
     );

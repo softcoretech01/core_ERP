@@ -75,9 +75,9 @@ const AddPurchaseRequisition = () => {
                                             <Form>
                                                 <div className="row align-items-center g-3 justify-content-end">
                                                     <div className="col-md-12 button-items">
-                                                        <button type="button" className="btn btn-danger fa-pull-right" onClick={handleCancel}><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel</button>
-                                                        {/* <button type="button" className="btn btn-success fa-pull-right"><i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i>Post</button> */}
-                                                        <button type="button" className="btn btn-info fa-pull-right" onClick={handleCancel}><i className="bx bx-comment-check label-icon font-size-16 align-middle me-2"></i>Save</button>
+                                                        <button type="button" className="btn btn-danger fa-pull-right btn-icon" onClick={handleCancel} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
+                                                        {/* <button type="button" className="btn btn-success fa-pull-right btn-icon" title="Post"><i className="bx bxs-save label-icon font-size-16 align-middle"></i></button> */}
+                                                        <button type="button" className="btn btn-info fa-pull-right btn-icon" onClick={handleCancel} title="Save"><i className="bx bx-comment-check label-icon font-size-16 align-middle"></i></button>
                                                     </div>
                                                 </div>
                                                 <Row className="mb-3">
@@ -218,7 +218,7 @@ const AddPurchaseRequisition = () => {
 
                                                     <Col md="4">
                                                         <FormGroup>
-                                                            <Label htmlFor="deliveryAddress">BTG  Delivery Address</Label>
+                                                            <Label htmlFor="deliveryAddress">CoreERP  Delivery Address</Label>
                                                             <Field
                                                                 name="deliveryAddress"
                                                                 placeholder="Delivery Address"

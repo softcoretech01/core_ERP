@@ -1059,7 +1059,7 @@ const ARBookReport = () => {
   return (
     <div className="page-content">
       <Container fluid>
-        <Breadcrumbs title="Reports" breadcrumbItem="AR Book" />
+        <Breadcrumbs title="Analytics" breadcrumbItem="AR Book" />
         <Row>
           <Col lg="12">
             <Card>
@@ -1080,7 +1080,7 @@ const ARBookReport = () => {
                         htmlFor="customerSummaryCheck"
                         style={{ color: "#b22222", cursor: "pointer", fontSize: "14px" }}
                       >
-                        Customer Summary
+                        Client Summary
                       </label>
                     </div>
                   </Col>
@@ -1090,7 +1090,7 @@ const ARBookReport = () => {
                 {!customerSummary && (
                   <Row className="mb-3">
                     <Col md="4" className="d-flex align-items-center mb-2">
-                      <Label className="me-2 mb-0" style={{ minWidth: "80px" }}>Customer:</Label>
+                      <Label className="me-2 mb-0" style={{ minWidth: "80px" }}>Client:</Label>
                       <Select options={customers} onChange={setSelectedCustomer} value={selectedCustomer} isClearable className="flex-grow-1" />
                     </Col>
 
@@ -1140,14 +1140,10 @@ const ARBookReport = () => {
 
                     <div className="text-end">
                       {customerSummary ? (
-                        <button type="button" className="btn btn-secondary" onClick={exportSummaryToExcel}>
-                          <i className="bx bx-export label-icon font-size-16 align-middle me-2"></i> Export
-                        </button>
+                        <button type="button" className="btn btn-secondary btn-icon" onClick={exportSummaryToExcel} title="Export"><i className="bx bx-export label-icon font-size-16 align-middle"></i></button>
                       ) : (
                         <>
-                          <button type="button" className="btn btn-info me-2" onClick={fetchARBook} disabled={loadingData}>
-                            <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search
-                          </button>
+                          <button type="button" className="btn btn-info me-2 btn-icon" onClick={fetchARBook} disabled={loadingData} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
                           <button type="button" className="btn btn-primary" onClick={() => handleSOAPrint({ customerName: selectedCustomer?.label, customerId: selectedCustomer?.value }, true)}>
                             <i className="bx bx-printer label-icon font-size-16 align-middle me-2"></i> Print
                           </button>
@@ -1209,14 +1205,13 @@ const ARBookReport = () => {
                         ) : null
                       }
                     >
-                      <Column field="customerName" header="Customer Name" sortable filter filterPlaceholder="Search Customer" />
+                      <Column field="customerName" header="Client Name" sortable filter filterPlaceholder="Search Client" />
                       <Column field="IDR" header="IDR Balance" body={(r) => r.IDR ? <b>{r.IDR.toLocaleString('en-US', { minimumFractionDigits: 2 })}</b> : ""} className="text-end" sortable />
                       {summaryCurrencies.map(cur => (
                         <Column key={cur} field={cur} header={`${cur} Balance`} body={(r) => r[cur] ? <b>{r[cur].toLocaleString('en-US', { minimumFractionDigits: 2 })}</b> : ""} className="text-end" sortable />
                       ))}
                       <Column header="SOA" body={(r) => (
-                        <button
-                          className="btn btn-success btn-sm"
+                        <button className="btn btn-success btn-sm"
                           onClick={() => handleSOAPrint(r, true)}
                           title="Print Statement of Account"
                         >
@@ -1271,7 +1266,7 @@ const ARBookReport = () => {
                           className="text-end"
                         />
                       )}
-                      <Column field="invoiceAmount" header="Invoice Amount (A)" sortable body={(r) => r.invoiceAmount > 0 ? <span className="text-primary fw-bold" style={{ cursor: 'pointer', textDecoration: 'underline' }} onClick={() => handleInvoiceClick(r)} title="View Invoice Details">{r.invoiceAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span> : ""} className="text-end" />
+                      <Column field="invoiceAmount" header="Invoice Value (A)" sortable body={(r) => r.invoiceAmount > 0 ? <span className="text-primary fw-bold" style={{ cursor: 'pointer', textDecoration: 'underline' }} onClick={() => handleInvoiceClick(r)} title="View Invoice Details">{r.invoiceAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span> : ""} className="text-end" />
                       <Column field="receiptAmount" header="Receipt (C)" sortable body={(r) => {
                         const renderLink = (rec, idx) => (
                           <div key={idx}>
@@ -1363,7 +1358,7 @@ const ARBookReport = () => {
               <div className="mb-4">
                 <Row className="mb-2">
                   <Col md={6} className="d-flex">
-                    <span style={popupLabelStyle}>Customer</span>
+                    <span style={popupLabelStyle}>Client</span>
                     <span>: {invoiceDetails.CustomerName}</span>
                   </Col>
                   <Col md={6} className="d-flex">
@@ -1373,7 +1368,7 @@ const ARBookReport = () => {
                 </Row>
                 <Row className="mb-2">
                   <Col md={6} className="d-flex">
-                    <span style={popupLabelStyle}>Total Amount</span>
+                    <span style={popupLabelStyle}>Total Value</span>
                     <span>: {invoiceDetails.TotalAmount?.toLocaleString()}</span>
                   </Col>
                   <Col md={6} className="d-flex">
@@ -1409,7 +1404,7 @@ const ARBookReport = () => {
                 className="p-datatable-sm p-datatable-gridlines"
                 responsiveLayout="scroll"
               >
-                <Column field="GasName" header="Description" body={(r) => r.GasName || r.ItemName || "Item"} />
+                <Column field="GasName" header="Details" body={(r) => r.GasName || r.ItemName || "Item"} />
                 <Column field="PickedQty" header="Qty" className="text-end" />
                 <Column field="UnitPrice" header="Unit Price" className="text-end" body={(r) => r.UnitPrice?.toLocaleString()} />
                 <Column field="TotalPrice" header="Total" className="text-end" body={(r) => r.TotalPrice?.toLocaleString()} />
@@ -1459,7 +1454,7 @@ const ARBookReport = () => {
               <div className="mb-4">
                 <Row className="mb-2">
                   <Col md={6} className="d-flex">
-                    <span style={popupLabelStyle}>Customer</span>
+                    <span style={popupLabelStyle}>Client</span>
                     <span>: {selectedReceipt.customer_name || selectedCustomer?.label}</span>
                   </Col>
                   <Col md={6} className="d-flex">
@@ -1470,7 +1465,7 @@ const ARBookReport = () => {
 
                 <Row className="mb-2">
                   <Col md={6} className="d-flex">
-                    <span style={popupLabelStyle}>Total Amount</span>
+                    <span style={popupLabelStyle}>Total Value</span>
                     <span>: {parseFloat(selectedReceipt.mergedTotalAmount || selectedReceipt.totalReceiptAmount || selectedReceipt.receipt_amount || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>
                   </Col>
                   <Col md={6} className="d-flex">
@@ -1516,7 +1511,7 @@ const ARBookReport = () => {
                     <Column field="po_no" header="PO No" style={{ width: '15%' }} />
                     <Column
                       field="total_amount"
-                      header="Invoice Amount"
+                      header="Invoice Value"
                       body={(rowData) => (
                         <span className="text-primary">
                           {parseFloat(rowData.total_amount || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}
@@ -1526,7 +1521,7 @@ const ARBookReport = () => {
                     />
                     <Column
                       field="allocated_here"
-                      header="Allocated Amount"
+                      header="Allocated Value"
                       body={(rowData) => (
                         <span className="fw-bold text-success">
                           {parseFloat(rowData.allocated_here || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}
@@ -1575,7 +1570,7 @@ const ARBookReport = () => {
               <div className="mb-4">
                 <Row className="mb-2">
                   <Col md={6} className="d-flex">
-                    <span style={popupLabelStyle}>Customer</span>
+                    <span style={popupLabelStyle}>Client</span>
                     <span>: {selectedCustomer?.label || noteDetails.CustomerName || noteDetails.CustomerId}</span>
                   </Col>
                   <Col md={6} className="d-flex">
@@ -1585,7 +1580,7 @@ const ARBookReport = () => {
                 </Row>
                 <Row className="mb-2">
                   <Col md={6} className="d-flex">
-                    <span style={popupLabelStyle}>Total Amount</span>
+                    <span style={popupLabelStyle}>Total Value</span>
                     <span className="fw-bold">: {(noteDetails.Amount || noteDetails.DebitAmount || noteDetails.CreditAmount || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })} {noteDetails.CurrencyCode || 'IDR'}</span>
                   </Col>
                   <Col md={6} className="d-flex">
@@ -1611,10 +1606,10 @@ const ARBookReport = () => {
                   style={{ width: '50px' }}
                   className="text-center"
                 />
-                <Column field="Description" header="Description" style={{ width: '70%' }} body={(r) => r.Description || r.description} />
+                <Column field="Description" header="Details" style={{ width: '70%' }} body={(r) => r.Description || r.description} />
                 <Column
                   field="Amount"
-                  header="Amount"
+                  header="Value"
                   className="text-end"
                   body={(r) => <span className="fw-bold">{(r.Amount || r.amount || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>}
                   style={{ width: '30%' }}

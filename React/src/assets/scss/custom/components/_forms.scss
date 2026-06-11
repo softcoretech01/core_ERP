@@ -11,6 +11,24 @@
   }
 }
 
+// Mandatory field indicator
+label.mandatory::after, 
+.required-field::after {
+  content: " *";
+  color: #f46a6a;
+  font-weight: bold;
+}
+
+// Modern Form Controls
+.form-control {
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  &:focus {
+    box-shadow: 0 0 0 0.15rem rgba(212, 175, 55, 0.25); // Gold shadow
+    border-color: #D4AF37;
+  }
+}
+
 .form-check {
   position: relative;
   text-align: left /*rtl: right*/;

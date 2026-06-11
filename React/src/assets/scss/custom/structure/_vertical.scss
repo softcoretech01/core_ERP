@@ -48,7 +48,7 @@
   }
 
   .navbar-brand-box {
-    background-color: #cee3f8;
+    background-color: #5d4337;
     position: fixed;
     top: 0px;
     z-index: 99;
@@ -377,7 +377,7 @@
 
 body[data-sidebar="dark"] {
   .vertical-menu {
-    background: $sidebar-dark-bg;
+    background: linear-gradient(180deg, $sidebar-dark-bg 0%, shade-color($sidebar-dark-bg, 20%) 100%);
   }
 
   #sidebar-menu {
@@ -420,7 +420,7 @@ body[data-sidebar="dark"] {
     // Side menu
     .vertical-menu {
       .navbar-brand-box {
-        background: $sidebar-dark-bg;
+        background: transparent;
       }
       // Sidebar Menu
       #sidebar-menu {
@@ -447,7 +447,7 @@ body[data-sidebar="dark"] {
           }
 
           ul {
-            background-color: $sidebar-dark-bg;
+            background-color: shade-color($sidebar-dark-bg, 10%);
           }
         }
 
@@ -464,10 +464,13 @@ body[data-sidebar="dark"] {
       }
     }
   }
+  
   .mm-active {
-    color: $sidebar-dark-menu-item-active-color !important;
     > a {
       color: $sidebar-dark-menu-item-active-color !important;
+      background-color: rgba($secondary, 0.15) !important;
+      border-radius: 8px;
+      margin: 0 10px;
       i {
         color: $sidebar-dark-menu-item-active-color !important;
       }
@@ -599,12 +602,15 @@ body[data-sidebar="greatwhale"] {
     > a {
       color: $white !important;
       i {
-        color: $white !important;
+        color: #c99a5c !important;
       }
     }
     > i,
     .active {
       color: $white !important;
+      i {
+        color: #c99a5c !important;
+      }
     }
   }
 
@@ -616,9 +622,9 @@ body[data-sidebar="greatwhale"] {
         }
 
         a {
-          color: rgba($white, 1.6);
+          color: rgba($white, 0.8);
           i {
-            color: rgba($white, 1.6);
+            color: #c99a5c;
           }
           &.waves-effect {
             .waves-ripple {
@@ -638,9 +644,15 @@ body[data-sidebar="greatwhale"] {
         ul.sub-menu {
           li {
             a {
-              color: rgba($white, 0.5);
+              color: rgba($white, 0.6);
+              i {
+                color: #c99a5c;
+              }
               &:hover {
                 color: $white;
+                i {
+                  color: lighten(#c99a5c, 10%);
+                }
               }
             }
           }
@@ -668,6 +680,9 @@ body[data-sidebar="greatwhale"] {
             &.mm-active {
               .active {
                 color: $sidebar-menu-item-active-color !important;
+                i {
+                  color: #c99a5c !important;
+                }
               }
             }
 
@@ -676,6 +691,9 @@ body[data-sidebar="greatwhale"] {
                 a {
                   &:hover {
                     color: $sidebar-menu-item-active-color;
+                    i {
+                      color: #c99a5c;
+                    }
                   }
                 }
                 &.mm-active {
@@ -683,7 +701,12 @@ body[data-sidebar="greatwhale"] {
                   > a {
                     color: $sidebar-menu-item-active-color !important;
                     i {
-                      color: $sidebar-menu-item-active-color !important;
+                      color: #c99a5c !important;
+                    }
+                  }
+                  .active {
+                    i {
+                      color: #c99a5c !important;
                     }
                   }
                 }
@@ -738,21 +761,21 @@ body[data-sidebar="colored"] {
 
 body[data-sidebar="winter"] {
   .vertical-menu {
-    background-image: linear-gradient(to right, #3e90e2, #34c38f);
+    background-image: linear-gradient(to right, #8c583c, #34c38f);
     background-repeat: repeat-x;
   }
 
   &.vertical-collpsed {
     .vertical-menu {
       .navbar-brand-box {
-        background-image: linear-gradient(to right, #3e90e2, #34c38f);
+        background-image: linear-gradient(to right, #8c583c, #34c38f);
         background-repeat: repeat-x;
       }
       #sidebar-menu {
         > ul {
           > li {
             &:hover > a {
-              background-image: linear-gradient(to right, #3e90e2, #34c38f);
+              background-image: linear-gradient(to right, #8c583c, #34c38f);
               background-repeat: repeat-x;
             }
           }
@@ -763,7 +786,7 @@ body[data-sidebar="winter"] {
 
   &[data-sidebar-size="small"] {
     .menu-title {
-      background-image: linear-gradient(to right, #3e90e2, #34c38f);
+      background-image: linear-gradient(to right, #8c583c, #34c38f);
     }
   }
 }
@@ -772,21 +795,21 @@ body[data-sidebar="winter"] {
 
 body[data-sidebar="ladylip"] {
   .vertical-menu {
-    background-image: linear-gradient(to right, #3e90e2, #f46a6a);
+    background-image: linear-gradient(to right, #8c583c, #f46a6a);
     background-repeat: repeat-x;
   }
 
   &.vertical-collpsed {
     .vertical-menu {
       .navbar-brand-box {
-        background-image: linear-gradient(to right, #3e90e2, #f46a6a);
+        background-image: linear-gradient(to right, #8c583c, #f46a6a);
         background-repeat: repeat-x;
       }
       #sidebar-menu {
         > ul {
           > li {
             &:hover > a {
-              background-image: linear-gradient(to right, #3e90e2, #f46a6a);
+              background-image: linear-gradient(to right, #8c583c, #f46a6a);
               background-repeat: repeat-x;
             }
           }
@@ -796,7 +819,7 @@ body[data-sidebar="ladylip"] {
   }
   &[data-sidebar-size="small"] {
     .menu-title {
-      background-image: linear-gradient(to right, #3e90e2, #f46a6a);
+      background-image: linear-gradient(to right, #8c583c, #f46a6a);
     }
   }
 }
@@ -805,21 +828,21 @@ body[data-sidebar="ladylip"] {
 
 body[data-sidebar="plumplate"] {
   .vertical-menu {
-    background-image: linear-gradient(to right, #3e90e2, #f1b44c);
+    background-image: linear-gradient(to right, #8c583c, #f1b44c);
     background-repeat: repeat-x;
   }
 
   &.vertical-collpsed {
     .vertical-menu {
       .navbar-brand-box {
-        background-image: linear-gradient(to right, #3e90e2, #f1b44c);
+        background-image: linear-gradient(to right, #8c583c, #f1b44c);
         background-repeat: repeat-x;
       }
       #sidebar-menu {
         > ul {
           > li {
             &:hover > a {
-              background-image: linear-gradient(to right, #3e90e2, #f1b44c);
+              background-image: linear-gradient(to right, #8c583c, #f1b44c);
               background-repeat: repeat-x;
             }
           }
@@ -829,7 +852,7 @@ body[data-sidebar="plumplate"] {
   }
   &[data-sidebar-size="small"] {
     .menu-title {
-      background-image: linear-gradient(to right, #3e90e2, #f1b44c);
+      background-image: linear-gradient(to right, #8c583c, #f1b44c);
     }
   }
 }
@@ -870,7 +893,7 @@ body[data-sidebar="strongbliss"] {
 //greatwhale
 body[data-sidebar="greatwhale"] {
   .vertical-menu {
-    background-image: linear-gradient(to right, darken($primary, 15%), #50a5f1);
+    background-image: linear-gradient(to right, darken($primary, 15%), #c59b27);
     background-repeat: repeat-x;
   }
 
@@ -880,7 +903,7 @@ body[data-sidebar="greatwhale"] {
         background-image: linear-gradient(
           to right,
           darken($primary, 15%),
-          #50a5f1
+          #c59b27
         );
         background-repeat: repeat-x;
       }
@@ -891,7 +914,7 @@ body[data-sidebar="greatwhale"] {
               background-image: linear-gradient(
                 to right,
                 darken($primary, 15%),
-                #50a5f1
+                #c59b27
               );
               background-repeat: repeat-x;
             }
@@ -902,7 +925,7 @@ body[data-sidebar="greatwhale"] {
   }
   &[data-sidebar-size="small"] {
     .menu-title {
-      background-image: linear-gradient(to right, #3e90e2, #50a5f1);
+      background-image: linear-gradient(to right, #8c583c, #c59b27);
     }
   }
 }
@@ -994,21 +1017,21 @@ body[data-sidebar-image="img4"] {
   background-color: $primary;
 }
 .gradient-winter {
-  background-image: linear-gradient(to right, #3e90e2, #34c38f);
+  background-image: linear-gradient(to right, #8c583c, #34c38f);
   background-repeat: repeat-x;
 }
 .gradient-lady-lip {
-  background-image: linear-gradient(to right, #3e90e2, #f46a6a);
+  background-image: linear-gradient(to right, #8c583c, #f46a6a);
   background-repeat: repeat-x;
 }
 .gradient-plum-plate {
-  background-image: linear-gradient(to right, #3e90e2, #f1b44c);
+  background-image: linear-gradient(to right, #8c583c, #f1b44c);
 }
 .gradient-strong-bliss {
   background-image: linear-gradient(to right, #f46a6a, #f1b44c);
 }
 .gradient-strong-great-whale {
-  background-image: linear-gradient(to right, darken($primary, 10%), #50a5f1);
+  background-image: linear-gradient(to right, darken($primary, 10%), #c59b27);
 }
 
 .actions:hover{

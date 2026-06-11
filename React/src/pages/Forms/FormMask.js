@@ -115,7 +115,7 @@ class FormMask extends Component {
     );
 
     //meta title
-    document.title = "Form Mask | BTG Gas & Dashboard Template";
+    document.title = "Form Mask | BTG Gas & Overview Template";
 
     return (
       <React.Fragment>

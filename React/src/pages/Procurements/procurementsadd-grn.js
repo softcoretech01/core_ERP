@@ -651,8 +651,7 @@ const ProcurementsAddGRN = () => {
                       <div className="row align-items-center g-3 justify-content-end mb-3">
                         <div className="col-md-12 button-items d-flex gap-2 justify-content-end">
 
-                          <button
-                            type="button"
+                          <button type="button"
                             className="btn btn-info"
                             onClick={() => handleSubmit(values, 0)}
                             disabled={isSubmitting || isRestrictedUser}
@@ -660,23 +659,18 @@ const ProcurementsAddGRN = () => {
                             <i className="bx bx-comment-check label-icon font-size-16 align-middle me-2" ></i>{isEditMode ? "Update" : "Save"}
 
                           </button>
-                          <button
-                            type="button"
+                          <button type="button"
                             className="btn btn-success fa-pull-right"
                             onClick={() => handleSubmit(values, 1)}// Post  
                             disabled={isSubmitting || isRestrictedUser}
                           >
                             <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i>Post
                           </button>
-                          <button
-                            type="button"
-                            className="btn btn-danger"
+                          <button type="button"
+                            className="btn btn-danger btn-icon"
                             onClick={handleCancel}
                             disabled={isSubmitting}
-                          >
-                            <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>
-                            Close
-                          </button>
+                           title="Close"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
 
                         </div>
                       </div>
@@ -841,7 +835,7 @@ const ProcurementsAddGRN = () => {
                                   onChange={handleSelectAll} />
                               </th>
                               <th>PO No.</th>
-                              <th>Item Description</th>
+                              <th>Item Details</th>
                               {/* <th>Item Code</th> */}
                               {/* <th>Dept</th> */}
 

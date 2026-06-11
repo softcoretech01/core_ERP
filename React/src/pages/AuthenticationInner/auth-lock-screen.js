@@ -15,7 +15,7 @@ import avatar from "../../assets/images/users/avatar-1.jpg";
 class LockScreen extends Component {
   render() {
     //meta title
-    document.title="Lock Screen | BTG Gas & Dashboard Template";
+    document.title="Lock Screen | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="home-btn d-none d-sm-block">

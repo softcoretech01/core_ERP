@@ -6536,23 +6536,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\kabil\\.nuget\\packages\\": {},
+    "C:\\Users\\L E G I O N\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\kabil\\OneDrive\\ドキュメント\\Test2\\BTG-GASIFY-COMBINED\\API\\UserPanel\\UserPanel\\UserPanel.csproj",
+      "projectUniqueName": "D:\\core_ERP\\BTG-GASIGY-COMBINED\\API\\UserPanel\\UserPanel\\UserPanel.csproj",
       "projectName": "UserPanel",
-      "projectPath": "C:\\Users\\kabil\\OneDrive\\ドキュメント\\Test2\\BTG-GASIFY-COMBINED\\API\\UserPanel\\UserPanel\\UserPanel.csproj",
-      "packagesPath": "C:\\Users\\kabil\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\kabil\\OneDrive\\ドキュメント\\Test2\\BTG-GASIFY-COMBINED\\API\\UserPanel\\UserPanel\\obj\\",
+      "projectPath": "D:\\core_ERP\\BTG-GASIGY-COMBINED\\API\\UserPanel\\UserPanel\\UserPanel.csproj",
+      "packagesPath": "C:\\Users\\L E G I O N\\.nuget\\packages\\",
+      "outputPath": "D:\\core_ERP\\BTG-GASIGY-COMBINED\\API\\UserPanel\\UserPanel\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\kabil\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\L E G I O N\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -6567,11 +6567,11 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "C:\\Users\\kabil\\OneDrive\\ドキュメント\\Test2\\BTG-GASIFY-COMBINED\\API\\UserPanel\\Application\\Application.csproj": {
-              "projectPath": "C:\\Users\\kabil\\OneDrive\\ドキュメント\\Test2\\BTG-GASIFY-COMBINED\\API\\UserPanel\\Application\\Application.csproj"
+            "D:\\core_ERP\\BTG-GASIGY-COMBINED\\API\\UserPanel\\Application\\Application.csproj": {
+              "projectPath": "D:\\core_ERP\\BTG-GASIGY-COMBINED\\API\\UserPanel\\Application\\Application.csproj"
             },
-            "C:\\Users\\kabil\\OneDrive\\ドキュメント\\Test2\\BTG-GASIFY-COMBINED\\API\\UserPanel\\Infrastructure\\Infrastructure.csproj": {
-              "projectPath": "C:\\Users\\kabil\\OneDrive\\ドキュメント\\Test2\\BTG-GASIFY-COMBINED\\API\\UserPanel\\Infrastructure\\Infrastructure.csproj"
+            "D:\\core_ERP\\BTG-GASIGY-COMBINED\\API\\UserPanel\\Infrastructure\\Infrastructure.csproj": {
+              "projectPath": "D:\\core_ERP\\BTG-GASIGY-COMBINED\\API\\UserPanel\\Infrastructure\\Infrastructure.csproj"
             }
           }
         }
@@ -6638,6 +6638,24 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
+        "downloadDependencies": [
+          {
+            "name": "Microsoft.AspNetCore.App.Ref",
+            "version": "[9.0.11, 9.0.11]"
+          },
+          {
+            "name": "Microsoft.NETCore.App.Host.win-x64",
+            "version": "[9.0.11, 9.0.11]"
+          },
+          {
+            "name": "Microsoft.NETCore.App.Ref",
+            "version": "[9.0.11, 9.0.11]"
+          },
+          {
+            "name": "Microsoft.WindowsDesktop.App.Ref",
+            "version": "[9.0.11, 9.0.11]"
+          }
+        ],
         "frameworkReferences": {
           "Microsoft.AspNetCore.App": {
             "privateAssets": "none"
@@ -6646,7 +6664,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.101/PortableRuntimeIdentifierGraph.json"
       }
     }
   },

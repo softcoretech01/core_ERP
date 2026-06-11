@@ -140,9 +140,9 @@ function* fetchShops() {
   }
 }
 
-function* onAddNewCustomer({ payload: customer }) {
+function* onAddNewCustomer({ payload: client }) {
   try {
-    const response = yield call(addNewCustomer, customer)
+    const response = yield call(addNewCustomer, client)
     yield put(addCustomerSuccess(response))
   } catch (error) {
 
@@ -150,18 +150,18 @@ function* onAddNewCustomer({ payload: customer }) {
   }
 }
 
-function* onUpdateCustomer({ payload: customer }) {
+function* onUpdateCustomer({ payload: client }) {
   try {
-    const response = yield call(updateCustomer, customer)
+    const response = yield call(updateCustomer, client)
     yield put(updateCustomerSuccess(response))
   } catch (error) {
     yield put(updateCustomerFail(error.message || error.toString() || 'An error occurred'))
   }
 }
 
-function* onDeleteCustomer({ payload: customer }) {
+function* onDeleteCustomer({ payload: client }) {
   try {
-    const response = yield call(deleteCustomer, customer)
+    const response = yield call(deleteCustomer, client)
     yield put(deleteCustomerSuccess(response))
   } catch (error) {
     yield put(deleteCustomerFail(error.message || error.toString() || 'An error occurred'))

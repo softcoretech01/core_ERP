@@ -519,7 +519,7 @@ const ProcurementAddDnCn = () => {
                     <CardBody>
                         <div className="d-flex justify-content-between align-items-center mb-4">
                             <h4 className="card-title">Supplier Debit Note</h4>
-                            <Button color="primary" style={{ color: "white" }} onClick={addDebitRow}><i className="bx bx-plus"></i> Add Line</Button>
+                            <button type="button" color="primary" style={{ color: "white" }} onClick={addDebitRow} title="Add Line" className="btn-icon"><i className="bx bx-plus"></i></button>
                         </div>
 
                         {/* Debit Header */}
@@ -573,8 +573,8 @@ const ProcurementAddDnCn = () => {
                                         <th style={{ width: '140px', minWidth: '140px' }}>UOM</th>
                                         <th style={{ width: '90px', minWidth: '90px' }}>Qty</th>
                                         <th style={{ width: '120px', minWidth: '120px' }}>Unit Price</th>
-                                        <th style={{ width: '140px', minWidth: '140px' }}>Total Amount</th>
-                                        <th style={{ minWidth: '220px' }}>Description</th>
+                                        <th style={{ width: '140px', minWidth: '140px' }}>Total Value</th>
+                                        <th style={{ minWidth: '220px' }}>Details</th>
                                         {debitRows.length > 1 && <th style={{ width: '40px', minWidth: '40px' }}></th>}
                                     </tr>
                                 </thead>
@@ -686,7 +686,7 @@ const ProcurementAddDnCn = () => {
                     <CardBody>
                         <div className="d-flex justify-content-between align-items-center mb-4">
                             <h4 className="card-title">Supplier Credit Note</h4>
-                            <Button color="primary" style={{ color: "white" }} onClick={addCreditRow}><i className="bx bx-plus"></i> Add Line</Button>
+                            <button type="button" color="primary" style={{ color: "white" }} onClick={addCreditRow} title="Add Line" className="btn-icon"><i className="bx bx-plus"></i></button>
                         </div>
 
                         {/* Credit Header */}
@@ -740,8 +740,8 @@ const ProcurementAddDnCn = () => {
                                         <th style={{ width: '140px', minWidth: '140px' }}>UOM</th>
                                         <th style={{ width: '90px', minWidth: '90px' }}>Qty</th>
                                         <th style={{ width: '120px', minWidth: '120px' }}>Unit Price</th>
-                                        <th style={{ width: '140px', minWidth: '140px' }}>Total Amount</th>
-                                        <th style={{ minWidth: '220px' }}>Description</th>
+                                        <th style={{ width: '140px', minWidth: '140px' }}>Total Value</th>
+                                        <th style={{ minWidth: '220px' }}>Details</th>
                                         {creditRows.length > 1 && <th style={{ width: '40px', minWidth: '40px' }}></th>}
                                     </tr>
                                 </thead>

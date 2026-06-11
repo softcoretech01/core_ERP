@@ -70,7 +70,7 @@ class EcommerceProductDetail extends Component {
   render() {
 
     //meta title
-    document.title = "Product Details | BTG Gas & Dashboard Template";
+    document.title = "Item Details | BTG Gas & Overview Template";
 
     const { product } = this.props
 
@@ -78,7 +78,7 @@ class EcommerceProductDetail extends Component {
       <React.Fragment>
         <div className="page-content">
           <Container fluid>
-            <Breadcrumbs title="Ecommerce" breadcrumbItem="Product Details" />
+            <Breadcrumbs title="Ecommerce" breadcrumbItem="Item Details" />
             {!isEmpty(product) && (
               <Row>
                 <Col>
@@ -210,14 +210,12 @@ class EcommerceProductDetail extends Component {
                                     <i className="bx bx-cart me-2" /> Add to
                                     cart
                                   </Button>
-                                  <Button
-                                    type="button"
+                                  <button type="button"
+                                    
                                     color="success"
-                                    className="ml-1 btn  mt-2"
-                                  >
-                                    <i className="bx bx-shopping-bag me-2" />
-                                    Buy now
-                                  </Button>
+                                    className="ml-1 btn  mt-2 btn-icon" title="Buy now">
+                                        <i className="bx bx-shopping-bag"></i>
+                                    </button>
                                 </div>
                               </Col>
                             </Row>

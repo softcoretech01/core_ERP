@@ -532,9 +532,9 @@ const AddOrders = forwardRef(function AddOrdersForm(props, ref) {
                                         </div>
                                         <div className="col-12 col-lg-4 justify-content-end text-end me-1 mt-1">
                                             <div className="button-items">
-                                                <button type="button" className="btn btn-info" onClick={(e) => openModal2(e, "save")} disabled={isSubmitting}><i className="bx bx-comment-check label-icon font-size-16 align-middle me-2"></i>Save</button>
+                                                <button type="button" className="btn btn-info btn-icon" onClick={(e) => openModal2(e, "save")} disabled={isSubmitting} title="Save"><i className="bx bx-comment-check label-icon font-size-16 align-middle"></i></button>
                                                 <button type="button" className="btn btn-success" onClick={(e) => openModal2(e, "post")} disabled={isSubmitting}><i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i>Post</button>
-                                                <button type="button" className="btn btn-danger" onClick={handleCancel} disabled={isSubmitting}><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel</button>
+                                                <button type="button" className="btn btn-danger btn-icon" onClick={handleCancel} disabled={isSubmitting} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                                             </div>
                                         </div>
                                     </div>
@@ -591,7 +591,7 @@ const AddOrders = forwardRef(function AddOrdersForm(props, ref) {
                                         <Row>
                                             <Col md="4">
                                                 <FormGroup>
-                                                    <Label htmlFor="CustomerId" className="required-label">Customer</Label>
+                                                    <Label htmlFor="CustomerId" className="required-label">Client</Label>
                                                     <Select
                                                         name="CustomerId"
                                                         id="CustomerId"

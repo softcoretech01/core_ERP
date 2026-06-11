@@ -471,9 +471,7 @@ const AddCashBook = () => {
 
         return (
             <div className="d-flex justify-content-between align-items-center">
-                <Button color="danger" onClick={handleClearAll} className="btn-label" style={{ minWidth: '100px' }}>
-                    <i className="mdi mdi-filter-off label-icon font-size-16 align-middle me-2"></i> Clear
-                </Button>
+                <button type="button" color="danger" onClick={handleClearAll} className=" btn-icon" style={{ minWidth: '100px' }} title="Clear"><i className="mdi mdi-filter-off label-icon font-size-16 align-middle"></i></button>
                 <div className="d-flex align-items-center gap-3">
                     <div className="d-flex align-items-center gap-3 border-end pe-3">
                         <div className="d-flex align-items-center gap-1">
@@ -1436,13 +1434,11 @@ const AddCashBook = () => {
                     <Col lg="6" className="text-end">
                         <div className="d-flex gap-2 justify-content-end align-items-center">
                             {selectedVouchers.length >= 2 && (
-                                <button type="button" className="btn btn-primary btn-label" onClick={handleCombineVouchers}>
+                                <button type="button" className="btn btn-primary " onClick={handleCombineVouchers}>
                                     <i className="bx bx-git-merge label-icon font-size-16 align-middle me-2"></i> Combine ({selectedVouchers.length})
                                 </button>
                             )}
-                            <button type="button" className="btn btn-success" onClick={openNewModal}>
-                                <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>New
-                            </button>
+                            <button type="button" className="btn btn-success btn-icon" onClick={openNewModal} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                         </div>
                     </Col>
                 </Row>
@@ -1498,8 +1494,8 @@ const AddCashBook = () => {
                                 }}
                                 sortable filter filterPlaceholder="Search Party" style={{ width: '25%' }}
                             />
-                            <Column field="reference_no" header="Description" sortable filter filterPlaceholder="Search Desc" style={{ width: '10%' }} />
-                            <Column field="cash_amount" header="Amount" sortable className="text-end" body={(d) => {
+                            <Column field="reference_no" header="Details" sortable filter filterPlaceholder="Search Desc" style={{ width: '10%' }} />
+                            <Column field="cash_amount" header="Value" sortable className="text-end" body={(d) => {
                                 const val = parseFloat(d.cash_amount || 0);
                                 return val === 0 ? "" : val.toLocaleString('en-US', { minimumFractionDigits: 2 });
                             }} style={{ width: '10%' }} />
@@ -1554,11 +1550,11 @@ const AddCashBook = () => {
                                 <tr>
                                     <th style={{ width: '90px' }} className="text-center">Type</th>
                                     <th style={{ width: '110px' }} className="text-center">Date</th>
-                                    <th style={{ width: '110px' }}>Claim Category</th>
+                                    <th style={{ width: '110px' }}>Claim Group</th>
                                     <th style={{ width: '170px' }}>Party <span className="text-danger">*</span></th>
                                     <th style={{ width: '180px' }}>Claim No.</th>
-                                    <th style={{ width: '110px' }}>Description</th>
-                                    <th style={{ width: '110px' }} className="text-end">Amount</th>
+                                    <th style={{ width: '110px' }}>Details</th>
+                                    <th style={{ width: '110px' }} className="text-end">Value</th>
                                     <th style={{ width: '140px' }}>Sales Person</th>
                                     <th style={{ width: '45px' }} className="text-center">Del</th>
                                     <th style={{ width: '60px' }} className="text-center">Cancel</th>
@@ -1690,13 +1686,13 @@ const AddCashBook = () => {
                     </div>
 
                     <div className="d-flex justify-content-end gap-2 border-top pt-3 mt-3">
-                        <button type="button" className="btn btn-info btn-label" onClick={() => handleBatchSubmit("SAVE")}>
+                        <button type="button" className="btn btn-info " onClick={() => handleBatchSubmit("SAVE")}>
                             <i className="bx bx-comment-check label-icon font-size-16 align-middle me-2"></i> {editMode ? "Update" : "Save"}
                         </button>
-                        <button type="button" className="btn btn-success btn-label" onClick={() => handleBatchSubmit("POST")}>
+                        <button type="button" className="btn btn-success " onClick={() => handleBatchSubmit("POST")}>
                             <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i> Post
                         </button>
-                        <button type="button" className="btn btn-danger btn-label" onClick={() => setIsModalOpen(false)}>
+                        <button type="button" className="btn btn-danger " onClick={() => setIsModalOpen(false)}>
                             <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i> Close
                         </button>
                     </div>
@@ -1704,7 +1700,7 @@ const AddCashBook = () => {
 
                 {/* --- OUTSTANDING INVOICES MODAL (PREVIEW) --- */}
                 <Dialog
-                    header="Customer Preview"
+                    header="Client Preview"
                     visible={isPreviewOpen}
                     onHide={() => setIsPreviewOpen(false)}
                     className="modern-dialog"
@@ -1872,7 +1868,7 @@ const AddCashBook = () => {
                                                 <th style={{ width: '3%', backgroundColor: '#f2f2f2', color: '#000', fontWeight: 'bold', border: '1px solid #000', padding: '6px 8px' }} className="text-center">No</th>
                                                 <th style={{ width: '10%', backgroundColor: '#f2f2f2', color: '#000', fontWeight: 'bold', border: '1px solid #000', padding: '6px 8px' }} className="text-center">Claim No</th>
                                                 <th style={{ width: '62%', backgroundColor: '#f2f2f2', color: '#000', fontWeight: 'bold', border: '1px solid #000', padding: '6px 8px' }} className="text-center">Purpose</th>
-                                                <th style={{ width: '25%', backgroundColor: '#f2f2f2', color: '#000', fontWeight: 'bold', border: '1px solid #000', padding: '6px 8px' }} className="text-center">Amount IDR</th>
+                                                <th style={{ width: '25%', backgroundColor: '#f2f2f2', color: '#000', fontWeight: 'bold', border: '1px solid #000', padding: '6px 8px' }} className="text-center">Value IDR</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -1902,7 +1898,7 @@ const AddCashBook = () => {
                                     </Table>
 
                                     <div style={{ fontSize: '11.5px', marginTop: '20px', fontStyle: 'italic' }}>
-                                        <strong>Amount in Words :</strong> {numberToWords(Math.abs(parseFloat(printRecord?.cash_amount || 0)))} Rupiah Only
+                                        <strong>Value in Words :</strong> {numberToWords(Math.abs(parseFloat(printRecord?.cash_amount || 0)))} Rupiah Only
                                     </div>
 
                                     <div style={{ display: "flex", justifyContent: "space-between", marginTop: "40px" }}>
@@ -1960,7 +1956,7 @@ const AddCashBook = () => {
                                         <div style={{ width: '58%' }}>
                                             <div style={{ display: 'flex', alignItems: 'center', marginBottom: '14px' }}>
                                                 <div className="label" style={{ fontWeight: 'bold', color: '#1a2c5b', fontSize: '11px', marginRight: '8px', whiteSpace: 'nowrap' }}>
-                                                    Amount Rp :
+                                                    Value Rp :
                                                 </div>
                                                 <div style={{
                                                     border: '1px solid #1a2c5b',
@@ -2012,8 +2008,8 @@ const AddCashBook = () => {
                     </ModalBody>
                     <ModalFooter>
                         <Button color="secondary" onClick={() => setIsPrintModalOpen(false)}>Close</Button>
-                        <Button color="success" onClick={triggerDownload}><i className="bx bx-download me-1"></i> Download</Button>
-                        <Button color="info" onClick={triggerPrint}><i className="bx bx-printer me-1"></i> Print</Button>
+                        <button type="button" color="success" onClick={triggerDownload} title="Download" className="btn-icon"><i className="bx bx-download"></i></button>
+                        <button type="button" color="info" onClick={triggerPrint} title="Print" className="btn-icon"><i className="bx bx-printer"></i></button>
                     </ModalFooter>
                 </Modal>
 

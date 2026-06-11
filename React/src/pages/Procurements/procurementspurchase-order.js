@@ -720,9 +720,9 @@ const ProcurementsManagePurchaseOrder = () => {
     const renderHeader = () => (
         <div className="row align-items-center g-3 clear-spa">
             <div className="col-12 col-lg-2">
-                <Button className="btn btn-danger btn-label" onClick={clearFilter}>
-                    <i className="mdi mdi-filter-off label-icon" /> Clear
-                </Button>
+                <button type="button" className="btn btn-danger  btn-icon" onClick={clearFilter} title="Clear">
+                                        <i className="mdi mdi-filter-off"></i>
+                                    </button>
             </div>
             <div className="col-12 col-lg-8 text-end d-flex align-items-center justify-content-end gap-3 flex-wrap">
                 <div className="d-flex align-items-center gap-1 text-nowrap" style={{ whiteSpace: 'nowrap' }}>
@@ -1174,8 +1174,7 @@ const ProcurementsManagePurchaseOrder = () => {
     const actionPOPrintBodyTemplate = (rowData) => {
         const isCancelled = rowData.IsCancel === 1 || rowData.IsCancel === true;
         return (
-            <button
-                className={`btn ${isCancelled ? "btn-secondary" : "btn-success"}`}
+            <button className={`btn ${isCancelled ? "btn-secondary" : "btn-success"}`}
                 style={{ cursor: isCancelled ? "not-allowed" : "pointer", color: "white" }}
                 onClick={() => !isCancelled && fetchPOPrint(rowData.poid)}
                 disabled={isCancelled}
@@ -1250,8 +1249,7 @@ const ProcurementsManagePurchaseOrder = () => {
         const isDisabled = isGrnRaised || isCancelled;
 
         return (
-            <button
-                className={`btn ${isDisabled ? 'btn-secondary' : 'btn-danger'}`}
+            <button className={`btn ${isDisabled ? 'btn-secondary' : 'btn-danger'}`}
                 style={{ cursor: isDisabled ? "not-allowed" : "pointer", color: "white" }}
                 onClick={() => !isDisabled && handleDeletePO(rowData)}
                 disabled={isDisabled}
@@ -1413,8 +1411,7 @@ const ProcurementsManagePurchaseOrder = () => {
         const isDisabled = isCancelled || isClosed || isSubmitted;
 
         return (
-            <button
-                className={`btn ${btnClass}`}
+            <button className={`btn ${btnClass}`}
                 style={btnStyle}
                 onClick={() => !isDisabled && handleBlanketPOClick(rowData)}
                 disabled={isDisabled}
@@ -1795,19 +1792,19 @@ const ProcurementsManagePurchaseOrder = () => {
                                     {selectedFilterType?.some(f => f.value === "totalamount") && (
                                         <>
                                             <Col lg={3} md={6} sm={12}>
-                                                <Label className="form-label mb-1">Total Amount Start</Label>
+                                                <Label className="form-label mb-1">Total Value Start</Label>
                                                 <Input
                                                     type="number"
-                                                    placeholder="Min Amount"
+                                                    placeholder="Min Value"
                                                     value={filterAmountFrom}
                                                     onChange={(e) => setFilterAmountFrom(e.target.value)}
                                                 />
                                             </Col>
                                             <Col lg={3} md={6} sm={12}>
-                                                <Label className="form-label mb-1">Total Amount End</Label>
+                                                <Label className="form-label mb-1">Total Value End</Label>
                                                 <Input
                                                     type="number"
-                                                    placeholder="Max Amount"
+                                                    placeholder="Max Value"
                                                     value={filterAmountTo}
                                                     onChange={(e) => setFilterAmountTo(e.target.value)}
                                                 />
@@ -1889,16 +1886,10 @@ const ProcurementsManagePurchaseOrder = () => {
                                         <button type="button" className="btn btn-warning w-xs" onClick={fetchAdvancedData} disabled={isAdvancedLoading} style={{ width: "auto" }}>
                                             {isAdvancedLoading ? <i className="bx bx-loader bx-spin font-size-16 align-middle me-2"></i> : <i className="bx bx-list-ul label-icon font-size-16 align-middle me-2"></i>} ADVANCED SEARCH
                                         </button>
-                                        <button type="button" className="btn btn-info w-xs" onClick={searchData}>
-                                            <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search
-                                        </button>
-                                        <button type="button" className="btn btn-danger w-xs" onClick={cancelFilter}>
-                                            <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel
-                                        </button>
+                                        <button type="button" className="btn btn-info w-xs btn-icon" onClick={searchData} title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>
+                                        <button type="button" className="btn btn-danger w-xs btn-icon" onClick={cancelFilter} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                                         {!isRestrictedUser && (
-                                            <button type="button" className="btn btn-success w-xs" onClick={linkAddPurchaseOrder}>
-                                                <i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>New
-                                            </button>
+                                            <button type="button" className="btn btn-success w-xs btn-icon" onClick={linkAddPurchaseOrder} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                                         )}
                                     </Col>
                                 </Row>
@@ -1917,13 +1908,13 @@ const ProcurementsManagePurchaseOrder = () => {
                                                     <th className="fw-bold align-middle" style={{ backgroundColor: "#0069aa", color: "white" }}>No.</th>
                                                     <th className="fw-bold" style={{ backgroundColor: "#0069aa", color: "white" }}>PO Date<br /><span className="fw-normal" style={{ color: "#d9e9fa" }}>Required Date</span></th>
                                                     <th className="fw-bold align-middle" style={{ backgroundColor: "#0069aa", color: "white" }}>PO No</th>
-                                                    <th className="fw-bold" style={{ backgroundColor: "#0069aa", color: "white", width: "25%" }}>Supplier<br /><span className="fw-normal" style={{ color: "#d9e9fa" }}>Part Description</span></th>
+                                                    <th className="fw-bold" style={{ backgroundColor: "#0069aa", color: "white", width: "25%" }}>Supplier<br /><span className="fw-normal" style={{ color: "#d9e9fa" }}>Part Details</span></th>
                                                     <th className="fw-bold" style={{ backgroundColor: "#0069aa", color: "white", minWidth: "100px" }}>Payment Term<br /><span className="fw-normal" style={{ color: "#d9e9fa" }}>Unit</span></th>
                                                     <th className="fw-bold text-center align-middle" style={{ backgroundColor: "#0069aa", color: "white" }}>Qty</th>
                                                     <th className="fw-bold text-center align-middle" style={{ backgroundColor: "#0069aa", color: "white" }}>Ordered</th>
                                                     <th className="fw-bold text-center align-middle" style={{ backgroundColor: "#0069aa", color: "white" }}>Received</th>
                                                     <th className="fw-bold text-end align-middle" style={{ backgroundColor: "#0069aa", color: "white" }}>Unit Price</th>
-                                                    <th className="fw-bold text-end" style={{ backgroundColor: "#0069aa", color: "white", minWidth: "100px" }}>Sub Total<br /><span className="fw-normal" style={{ color: "#d9e9fa" }}>Amount</span></th>
+                                                    <th className="fw-bold text-end" style={{ backgroundColor: "#0069aa", color: "white", minWidth: "100px" }}>Sub Total<br /><span className="fw-normal" style={{ color: "#d9e9fa" }}>Value</span></th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -2042,7 +2033,7 @@ const ProcurementsManagePurchaseOrder = () => {
                                             className="text-left"
                                         />}
 
-                                        {visibleColumns.find(col => col.field === 'totalamount') && <Column style={{ textAlign: "right" }} field="totalamount" header="Total Amount"
+                                        {visibleColumns.find(col => col.field === 'totalamount') && <Column style={{ textAlign: "right" }} field="totalamount" header="Total Value"
                                             body={(rowData) =>
                                                 rowData.totalamount?.toLocaleString('en-US', {
                                                     style: 'decimal',
@@ -2067,7 +2058,7 @@ const ProcurementsManagePurchaseOrder = () => {
 
                                         {/* <Column
                                         field="totalamount"
-                                        header="Total Amount"
+                                        header="Total Value"
 
                                         // filter
                                         className="text-lg-end"
@@ -2322,12 +2313,8 @@ const ProcurementsManagePurchaseOrder = () => {
 
                                                     <div className="row align-items-center g-3 justify-content-end">
                                                         <div className="col-md-12 text-end button-items">
-                                                            <Button type="submit" className="btn btn-info">
-                                                                <i className="bx bxs-save label-icon font-size-16 align-middle me-2"></i> Save
-                                                            </Button>
-                                                            <Button type="button" className="btn btn-danger" onClick={toggleModal}>
-                                                                <i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i> Cancel
-                                                            </Button>
+                                                            <button type="button"  className="btn btn-info btn-icon" title="Save"><i className="bx bxs-save label-icon font-size-16 align-middle"></i></button>
+                                                            <button type="button"  className="btn btn-danger btn-icon" onClick={toggleModal} title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>
                                                         </div>
                                                     </div>
                                                 </Form>
@@ -2638,10 +2625,10 @@ const ProcurementsManagePurchaseOrder = () => {
                                 <thead>
                                     <tr>
                                         <th  >No.</th>
-                                        <th >Description</th>
+                                        <th >Details</th>
                                         <th >Quantity</th>
                                         <th >Unit Price</th>
-                                        <th >Amount</th>
+                                        <th >Value</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -2936,15 +2923,15 @@ const ProcurementsManagePurchaseOrder = () => {
                                 <Column field="DiscountValue" header="Discount" body={(row) => row.DiscountValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
                                 <Column field="taxname" header="Tax" />
                                 <Column field="TaxPerc" header="Tax %" />
-                                <Column field="TaxValue" header="Tax Amount" body={(row) => row.TaxValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
+                                <Column field="TaxValue" header="Tax Value" body={(row) => row.TaxValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
                                 <Column field="vatPerc" header="VAT %" />
-                                <Column field="vatValue" header="VAT Amount" body={(row) => row.vatValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
-                                <Column field="NetTotal" bodyStyle={{ color: "#ff5a00" }} header="Total Amount" body={(row) => row.NetTotal?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
+                                <Column field="vatValue" header="VAT Value" body={(row) => row.vatValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
+                                <Column field="NetTotal" bodyStyle={{ color: "#ff5a00" }} header="Total Value" body={(row) => row.NetTotal?.toLocaleString('en-US', { minimumFractionDigits: 2 })} />
                             </DataTable>
 
                             <Row className="mt-3">
                                 <Col>
-                                    <Label>PM Remarks</Label>
+                                    <Label>PM Notes</Label>
                                     <Card className="p-2 bg-light border">
                                         <div style={{ whiteSpace: "pre-wrap" }}>
                                             {selectedPRDetail.Header?.Memoremarks || "No pm remarks"}
@@ -2955,7 +2942,7 @@ const ProcurementsManagePurchaseOrder = () => {
 
                             <Row className="mt-3">
                                 <Col>
-                                    <Label>Remarks</Label>
+                                    <Label>Notes</Label>
                                     <Card className="p-2 bg-light border">
                                         <div style={{ whiteSpace: "pre-wrap" }}>
                                             {selectedPRDetail.Header?.Remarks || "No remarks"}
@@ -3101,7 +3088,7 @@ const ProcurementsManagePurchaseOrder = () => {
                                         <span>: {formatDate(selectedIRNDetail.Header?.due_dt)}</span>
                                     </div>
                                     <div className="d-flex mb-2">
-                                        <span className="bold-label">Net Amount</span>
+                                        <span className="bold-label">Net Value</span>
                                         <span className="fw-bold">: {selectedIRNDetail.Header?.net_amount?.toLocaleString("en-US", { minimumFractionDigits: 2 })}</span>
                                     </div>
                                     <div className="d-flex mb-2">
@@ -3156,7 +3143,7 @@ const ProcurementsManagePurchaseOrder = () => {
                             <DataTable value={selectedGRNDetail.Details || []} responsiveLayout="scroll" className="p-datatable-sm" rowClassName={() => "align-middle"}>
                                 <Column header="#" body={(_, { rowIndex }) => rowIndex + 1} headerStyle={{ backgroundColor: "#3e6e9e", color: "white", fontWeight: "bold", textAlign: "center", width: '3rem' }} />
                                 <Column field="pono" header="PO No." headerStyle={{ backgroundColor: "#3e6e9e", color: "white", fontWeight: "bold", textAlign: "center" }} />
-                                <Column field="itemDescription" header="Item Description" headerStyle={{ backgroundColor: "#3e6e9e", color: "white", fontWeight: "bold", textAlign: "center" }} />
+                                <Column field="itemDescription" header="Item Details" headerStyle={{ backgroundColor: "#3e6e9e", color: "white", fontWeight: "bold", textAlign: "center" }} />
                                 <Column field="dono" header="DO No." headerStyle={{ backgroundColor: "#3e6e9e", color: "white", fontWeight: "bold", textAlign: "center" }} />
                                 <Column field="dodate" header="DO Date" headerStyle={{ backgroundColor: "#3e6e9e", color: "white", fontWeight: "bold", textAlign: "center" }} body={(rowData) => formatDate(rowData.dodate)} />
                                 <Column field="poqty" header="PO Qty" headerStyle={{ backgroundColor: "#3e6e9e", color: "white", fontWeight: "bold", textAlign: "center" }} body={(rowData) => (rowData.poqty || 0).toLocaleString()} />
@@ -3196,8 +3183,7 @@ const ProcurementsManagePurchaseOrder = () => {
                                     ["Department", selectedClaimDetail.header?.DeptName || "N/A"],
                                     ["Applicant", selectedClaimDetail.header?.Applicant_Name || "N/A"],
                                     ["Attachment", selectedClaimDetail.header?.AttachmentName ? (
-                                        <button
-                                            key="att-btn"
+                                        <button key="att-btn"
                                             type="button"
                                             className="btn d-flex align-items-center justify-content-between p-0"
                                             onClick={() => Swal.fire("Info", "Attachment feature coming soon", "info")}
@@ -3242,15 +3228,15 @@ const ProcurementsManagePurchaseOrder = () => {
                                     )} />
                                 )}
                                 <Column field="claimtype" header="Claim Type" headerStyle={{ textAlign: 'center' }} />
-                                <Column field="PaymentDescription" header="Claim & Payment Description" headerStyle={{ textAlign: 'center' }} />
-                                <Column field="TotalAmount" header="Amount" style={{ textAlign: 'right' }} body={(r) => (r.TotalAmount || r.net_amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })} />
+                                <Column field="PaymentDescription" header="Claim & Payment Details" headerStyle={{ textAlign: 'center' }} />
+                                <Column field="TotalAmount" header="Value" style={{ textAlign: 'right' }} body={(r) => (r.TotalAmount || r.net_amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })} />
                                 <Column field="ExpenseDatevw" header="Expense Date" headerStyle={{ textAlign: 'center' }} body={(r) => r.ExpenseDatevw || formatDate(r.ExpenseDatevw || r.expensedate)} />
                                 <Column field="Purpose" header="Purpose" headerStyle={{ textAlign: 'center' }} />
                             </DataTable>
 
                             <Row className="mt-3">
                                 <Col md="12">
-                                    <Label className="bold">Remarks</Label>
+                                    <Label className="bold">Notes</Label>
                                     <Input type="textarea" rows="2" disabled value={selectedClaimDetail.header?.Remarks || ""} />
                                 </Col>
                             </Row>
@@ -3448,7 +3434,7 @@ const ProcurementsManagePurchaseOrder = () => {
                                             <th className="text-center" style={{ backgroundColor: "#0066a6", color: "white", borderColor: "#0066a6" }}>Qty</th>
                                             <th className="text-center" style={{ backgroundColor: "#0066a6", color: "white", borderColor: "#0066a6" }}>Uom</th>
                                             <th className="text-center" style={{ backgroundColor: "#0066a6", color: "white", borderColor: "#0066a6" }}>Unit Price</th>
-                                            <th className="text-center" style={{ backgroundColor: "#0066a6", color: "white", borderColor: "#0066a6" }}>Total Amount</th>
+                                            <th className="text-center" style={{ backgroundColor: "#0066a6", color: "white", borderColor: "#0066a6" }}>Total Value</th>
                                         </tr>
                                     </thead>
                                     <tbody>

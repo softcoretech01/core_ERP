@@ -22,7 +22,7 @@ import logo from "../../assets/images/logo.svg";
 class Recoverpw extends Component {
   render() {
     //meta title
-    document.title="Recover Password | BTG Gas & Dashboard Template";
+    document.title="Recover Password | BTG Gas & Overview Template";
     return (
       <React.Fragment>
         <div className="account-pages my-5 pt-sm-5">

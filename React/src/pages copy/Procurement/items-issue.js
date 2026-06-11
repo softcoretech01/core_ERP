@@ -46,8 +46,8 @@ const ManageItemsIssue = () => {
         setCustomers(customerData);
         
         const initialSwitchStates = {};
-        customerData.forEach(customer => {
-            initialSwitchStates[customer.Code] = customer.Active === 1;
+        customerData.forEach(client => {
+            initialSwitchStates[client.Code] = client.Active === 1;
         });
         setSwitchStates(initialSwitchStates);
     }, []);
@@ -88,10 +88,7 @@ const ManageItemsIssue = () => {
         return ( 
             <div className="row align-items-center g-3 clear-spa"> 
                 <div className="col-12 col-lg-3">
-                    <Button className="btn btn-danger btn-label" onClick={clearFilter} outlined >
-                        <i className="mdi mdi-filter-off label-icon" />
-                        Clear
-                    </Button>
+                    <Button className="btn btn-danger " onClick={clearFilter} title="Clear"><i className="bx bx-x font-size-16 align-middle"></i></Button>
                 </div>
                 <div className="col-12 col-lg-3">
                     <input className="form-control" type="text" value={globalFilterValue} onChange={onGlobalFilterChange} placeholder="Keyword Search" />
@@ -142,11 +139,11 @@ const ManageItemsIssue = () => {
         }));
 
         setCustomers(prevCustomers =>
-            prevCustomers.map(customer =>
-                customer.Code === selectedRow.Code ? { ...customer, Active: newStatus ? 1 : 0 } : customer
+            prevCustomers.map(client =>
+                client.Code === selectedRow.Code ? { ...client, Active: newStatus ? 1 : 0 } : client
             )
         );
-        console.log(`Customer ${selectedRow.Code} Active Status:`, newStatus ? 1 : 0);
+        console.log(`Client ${selectedRow.Code} Active Status:`, newStatus ? 1 : 0);
         setIsModalOpen(false);
     };
 
@@ -225,9 +222,9 @@ const ManageItemsIssue = () => {
                                     </div>
                                 </div> 
                                 <div className="col-12 col-lg-4 text-end button-items">
-                                    <button type="button" className="btn btn-info"> <i className="bx bx-search-alt label-icon font-size-16 align-middle me-2"></i> Search</button>                
-                                    <button type="button" className="btn btn-danger"><i className="bx bx-window-close label-icon font-size-14 align-middle me-2"></i>Cancel</button>                
-                                    <button type="button" className="btn btn-success" onClick={linkAddsupplier}><i className="bx bx-plus label-icon font-size-16 align-middle me-2"></i>New</button>
+                                    <button type="button" className="btn btn-info btn-icon" title="Search"><i className="bx bx-search-alt label-icon font-size-16 align-middle"></i></button>                
+                                    <button type="button" className="btn btn-danger btn-icon" title="Cancel"><i className="bx bx-window-close label-icon font-size-14 align-middle"></i></button>                
+                                    <button type="button" className="btn btn-success btn-icon" onClick={linkAddsupplier} title="New"><i className="bx bx-plus label-icon font-size-16 align-middle"></i></button>
                                 </div>
                             </div>
                         </Card>
@@ -267,8 +264,7 @@ const ManageItemsIssue = () => {
                                 Yes
                                 </Button>
                                 <Button color="danger" size="lg" className="btn btn-danger" onClick={() => setIsModalOpen(false)}>
-                                    Cancel
-                                </Button>
+                                    Cancel><i className="bx bx-x-circle font-size-16 align-middle"></i></Button>
                             </div>
                         </Col>
                     </Row>
